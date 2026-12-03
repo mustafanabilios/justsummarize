@@ -5,11 +5,17 @@ public enum PassageRetriever {
     public static func passages(from source: String, question: String, tokenBudget: Int, passageTokens: Int = 180) -> [String] {
         let all = Chunker(maxTokens: passageTokens).chunks(for: source)
         let queryTerms = Set(terms(in: question))
-        let ranked = all.enumerated().map { index, passage -> (index: Int, score: Int) in
-            let found = terms(in: passage).filter { queryTerms.contains($0) }
-            return (index, Set(found).count * 10 + min(found.count, 9))
+        var scored: [(index: Int, score: Int)] = []
+        for (index, passage) in all.enumerated() {
+            let found: [String] = terms(in: passage).filter { queryTerms.contains($0) }
+            let distinct: Int = Set(found).count
+            let score: Int = distinct * 10 + min(found.count, 9)
+            scored.append((index: index, score: score))
         }
-        .sorted { $0.score == $1.score ? $0.index < $1.index : $0.score > $1.score }
+        let ranked = scored.sorted { (a: (index: Int, score: Int), b: (index: Int, score: Int)) -> Bool in
+            if a.score != b.score { return a.score > b.score }
+            return a.index < b.index
+        }
 
         var used = 0
         var chosen: [Int] = []
@@ -23,8 +29,16 @@ public enum PassageRetriever {
     }
 
     static func terms(in text: String) -> [String] {
-        TextNormalizer.normalize(text).split(separator: " ").map(String.init).filter { $0.count > 2 }
-            .map { $0.hasPrefix("ال") && $0.count > 4 ? String($0.dropFirst(2)) : $0 }
+        let words: [String] = TextNormalizer.normalize(text).split(separator: " ").map { String($0) }
+        var result: [String] = []
+        for word in words where word.count > 2 {
+            if word.hasPrefix("ال") && word.count > 4 {
+                result.append(String(word.dropFirst(2)))
+            } else {
+                result.append(word)
+            }
+        }
+        return result
     }
 }
 
