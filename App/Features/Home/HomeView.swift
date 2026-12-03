@@ -177,14 +177,22 @@ struct HomeView: View {
         .heroSurface()
     }
 
+    /// A well set into the blue card, drawn in the card's own colour. It darkens the blue a
+    /// step instead of dropping a white sheet on it, so the page keeps one voice.
     private var inputCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            TextField("Paste a link or text", text: $input, axis: .vertical)
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        let isEmpty = input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        return VStack(alignment: .leading, spacing: 12) {
+            TextField("", text: $input,
+                      prompt: Text("Paste a link or text").foregroundStyle(.white.opacity(0.62)),
+                      axis: .vertical)
                 .lineLimit(2...7)
                 .focused($isEditing)
                 .font(.body)
+                .foregroundStyle(.white)
+                .tint(Theme.goldFill)
                 .accessibilityIdentifier("home.input")
-            HStack {
+            HStack(spacing: 8) {
                 // The clipboard is read only when the user taps this system button.
                 PasteButton(payloadType: String.self) { @Sendable strings in
                     Task { @MainActor in
@@ -193,13 +201,14 @@ struct HomeView: View {
                 }
                 .buttonBorderShape(.capsule)
                 .tint(Theme.accentFill)
+                .overlay(Capsule().strokeBorder(.white.opacity(0.28), lineWidth: 1).allowsHitTesting(false))
                 if !input.isEmpty {
                     Button {
                         withAnimation(Motion.snappy) { input = "" }
                     } label: {
                         Image(systemName: "xmark.circle.fill").font(.title3).frame(width: 44, height: 44)
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.7))
                     .accessibilityLabel("Clear")
                     .transition(.scale.combined(with: .opacity))
                 }
@@ -208,23 +217,21 @@ struct HomeView: View {
                     cast()
                 } label: {
                     Label("Summarize", systemImage: "arrow.up")
-                        .font(.headline)
                         .symbolEffect(.bounce.up, value: sendCount)
                 }
-                .buttonStyle(PrimaryButtonStyle(fillsWidth: false))
-                .overlay { BurstRing(trigger: sendCount, color: Theme.accentFill).frame(width: 90, height: 90) }
-                .disabled(input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .buttonStyle(HeroSendStyle())
+                .overlay { BurstRing(trigger: sendCount, color: Theme.goldFill).frame(width: 90, height: 90) }
+                .disabled(isEmpty)
                 .accessibilityIdentifier("home.summarize")
             }
         }
         .padding(14)
-        .foregroundStyle(Theme.ink)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous)
-            .stroke(isCasting ? Theme.goldFill : Theme.sky.opacity(isEditing ? 1 : 0), lineWidth: isCasting ? 4 : 3))
+        .background(Theme.accentDeep.opacity(0.55), in: shape)
+        .overlay(shape.strokeBorder(isCasting ? Theme.goldFill : .white.opacity(isEditing ? 0.7 : 0.2),
+                                    lineWidth: isCasting ? 3 : isEditing ? 1.5 : 1))
         .shadow(color: Theme.goldFill.opacity(isCasting ? 0.7 : 0), radius: isCasting ? 26 : 0)
         .isSummarizeSource(in: summarizeSource)
-        .scaleEffect(isCasting ? 1.04 : isEditing ? 1.015 : 1)
+        .scaleEffect(isCasting ? 1.04 : 1)
         .animation(Motion.playful, value: isCasting)
         .animation(Motion.bouncy, value: isEditing)
         .animation(Motion.snappy, value: input.isEmpty)
@@ -454,5 +461,32 @@ struct SummaryRow: View {
         .foregroundStyle(Theme.ink)
         .multilineTextAlignment(.leading)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The send button on the blue card: a white capsule when there is something to send, and a
+/// quiet frosted one before that, so it never looks broken.
+private struct HeroSendStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        Body(configuration: configuration)
+    }
+
+    private struct Body: View {
+        let configuration: Configuration
+        @Environment(\.isEnabled) private var isEnabled
+
+        var body: some View {
+            PressableButtonStyle(scale: 0.96).makeBody(configuration: configuration)
+                .font(.headline)
+                .foregroundStyle(isEnabled ? Theme.accentFill : .white.opacity(0.6))
+                .padding(.horizontal, 18)
+                .frame(minHeight: 44)
+                .background {
+                    Capsule()
+                        .fill(isEnabled ? Color.white : Color.white.opacity(0.16))
+                        .shadow(color: .black.opacity(isEnabled ? 0.18 : 0), radius: 8, y: 4)
+                }
+                .contentShape(.capsule)
+        }
     }
 }
