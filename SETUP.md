@@ -125,6 +125,8 @@ to App Store Connect under the **same bundle ID as the old app: `com.vibecode.gi
 | `ASC_KEY_P8` | The whole text of `AuthKey_XXXX.p8` (or its base64) | yes |
 | `CLOUD_BASE_URL` | Worker URL, normal form `https://name.subdomain.workers.dev` | no: without it cloud summaries and YouTube are off |
 | `REVENUECAT_API_KEY` | Public Apple key `appl_…` | no: without it purchases are off |
+| `GEMINI_API_KEY` | Gemini key for **testing only**: the app calls Google directly, with no Worker. Ignored in App Store installs, but the key is inside the build and can be extracted, so use a key with a spending cap and delete this secret before you release | no |
+| `GEMINI_MODEL` | Optional model name, default `gemini-3.5-flash-lite` | no |
 | `SUPPORT_EMAIL` | Support address | no |
 | `PRIVACY_POLICY_URL` | `https://…` | no |
 

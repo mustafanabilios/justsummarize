@@ -24,6 +24,15 @@ public enum AppConfig {
 
     public static var revenueCatAPIKey: String? { value("REVENUECAT_API_KEY") }
 
+    /// A Gemini key built into the app, for testing. It is ignored unless this is a preview build, so an
+    /// installation from the App Store never uses it. Leave it empty in release builds.
+    public static var geminiDirectKey: String? {
+        guard isPreviewBuild else { return nil }
+        return value("GEMINI_API_KEY")
+    }
+
+    public static var geminiModel: String { value("GEMINI_MODEL") ?? "gemini-3.5-flash-lite" }
+
     private static let previewBlockedKey = "preview.blocked"
 
     /// Whether the build was made with `PREVIEW_ACCESS = YES`.

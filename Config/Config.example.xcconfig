@@ -6,6 +6,9 @@ CLOUD_BASE_URL = https:/$()/REPLACE_ME.workers.dev
 
 // RevenueCat PUBLIC Apple SDK key (starts with appl_). Never put a secret key here.
 REVENUECAT_API_KEY = REPLACE_ME
+// Testing only: calls Gemini straight from the app. Ignored in App Store installs; leave it out of releases.
+// GEMINI_API_KEY = REPLACE_ME
+// GEMINI_MODEL = gemini-3.5-flash-lite
 
 SUPPORT_EMAIL = REPLACE_ME
 PRIVACY_POLICY_URL = https:/$()/REPLACE_ME/privacy

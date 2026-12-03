@@ -2,6 +2,8 @@
 // Copy Config.example.xcconfig to Config.xcconfig (git-ignored) and fill it in.
 CLOUD_BASE_URL =
 REVENUECAT_API_KEY =
+GEMINI_API_KEY =
+GEMINI_MODEL =
 SUPPORT_EMAIL =
 PRIVACY_POLICY_URL =
 

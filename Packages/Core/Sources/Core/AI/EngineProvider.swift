@@ -28,7 +28,7 @@ public enum EngineProvider {
             outputLanguage: output,
             preference: settings.enginePreference,
             hasCloudConsent: settings.hasCloudConsent,
-            isCloudConfigured: AppConfig.cloudBaseURL != nil)
+            isCloudConfigured: AppConfig.cloudBaseURL != nil || AppConfig.geminiDirectKey != nil)
         return Route(decision: EngineRouter.decide(context), language: output)
     }
 
@@ -38,6 +38,7 @@ public enum EngineProvider {
         case .onDevice:
             return OnDeviceEngine()
         case .cloud:
+            if let key = AppConfig.geminiDirectKey { return GeminiDirectEngine(apiKey: key, model: AppConfig.geminiModel) }
             guard let url = AppConfig.cloudBaseURL else { throw AppError.cloudNotConfigured }
             return CloudEngine(baseURL: url, identity: settings.identity)
         }
