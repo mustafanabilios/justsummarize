@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+__MACOSX/
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+.milq/
+.milq_meta/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# CocoaPods / Carthage
+Pods/
+Carthage/Build/
+
+# Secrets and signing: never commit
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.certSigningRequest
+.env
+.env.*
+ENCRYPTED_KEYS.plist
