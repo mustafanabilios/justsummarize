@@ -12,7 +12,7 @@ on:
         default: "YES"
       runner:
         description: "Runner label"
-        default: "macos-15"
+        default: "macos-26-intel"
       unsigned_check:
         description: "true = compile only, no signing/upload"
         default: "false"
