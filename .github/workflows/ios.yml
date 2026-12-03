@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   app:
-    runs-on: macos-26
+    runs-on: macos-26-intel  # arm64 macos-26 had no capacity
     steps:
       - uses: actions/checkout@v4
       - name: Xcode version
@@ -27,8 +27,11 @@ jobs:
           set -o pipefail
           device=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone[^(]+' | sed 's/ *$//')
           echo "Using $device"
-          xcodebuild -project JustSummarize.xcodeproj -scheme JustSummarize \
-            -destination "platform=iOS Simulator,name=$device" -resultBundlePath TestResults.xcresult test | tee test.log
+          # CoreLogic unit tests, through the package's own scheme. The UI tests (FlowTests,
+          # ScreenshotTests) time out launching the app on the hosted Intel simulator; run them on a Mac.
+          cd Packages/Core
+          xcodebuild -scheme Core-Package -destination "platform=iOS Simulator,name=$device" \
+            -resultBundlePath ../../TestResults.xcresult test | tee ../../test.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

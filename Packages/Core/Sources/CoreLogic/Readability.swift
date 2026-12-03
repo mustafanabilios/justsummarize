@@ -3,6 +3,10 @@ import Foundation
 public struct ReadableArticle: Sendable, Equatable {
     public var title: String
     public var text: String
+    public init(title: String, text: String) {
+        self.title = title
+        self.text = text
+    }
 }
 
 /// A small readability-style extractor: drop page chrome, then keep the densest text block.

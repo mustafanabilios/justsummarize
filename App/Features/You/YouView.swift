@@ -89,7 +89,7 @@ struct YouView: View {
                 }
                 .listRowBackground(Theme.surface)
 
-                Section("About") {
+                Section {
                     if let privacy = AppConfig.privacyURL { Link("Privacy Policy", destination: privacy) }
                     Link("Terms of Use", destination: AppConfig.termsURL)
                     if let email = AppConfig.supportEmail, let url = URL(string: "mailto:\(email)") {
@@ -100,6 +100,8 @@ struct YouView: View {
                     }
                     if let storeURL { ShareLink("Share the app", item: storeURL) }
                     LabeledContent("Version", value: AppConfig.appVersion)
+                } header: {
+                    Text("About")
                 } footer: {
                     LogoLockup(size: 34)
                         .foregroundStyle(Theme.ink)
