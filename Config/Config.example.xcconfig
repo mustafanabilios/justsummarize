@@ -1,0 +1,15 @@
+// Copy this file to Config.xcconfig in the same folder, then replace every REPLACE_ME.
+// "//" starts a comment in xcconfig files, so write URLs as https:/$()/example.com
+
+// Your deployed Cloudflare Worker (backend/). Until set, cloud features are off.
+CLOUD_BASE_URL = https:/$()/REPLACE_ME.workers.dev
+
+// RevenueCat PUBLIC Apple SDK key (starts with appl_). Never put a secret key here.
+REVENUECAT_API_KEY = REPLACE_ME
+
+SUPPORT_EMAIL = REPLACE_ME
+PRIVACY_POLICY_URL = https:/$()/REPLACE_ME/privacy
+
+// Preview access ("Start free") is on by default (Base.xcconfig).
+// For a release build, remove the two slashes: it removes "Start free" and the preview tools.
+// PREVIEW_ACCESS = NO

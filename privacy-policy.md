@@ -1,0 +1,67 @@
+# JustSummarize Privacy Policy
+
+Effective: December 2026. Developer: MustafaNabil. Contact: SUPPORT_EMAIL
+
+## Summary
+No account. No ads. No analytics or tracking. Your library stays on your iPhone.
+
+## What stays on your device
+Your summaries, source text, questions, flashcards, tags and settings. Deleting an item or the app deletes it.
+Your credit balance is the exception: it is kept in your iPhone's Keychain and can remain after you delete the app,
+so credits you bought aren't lost. Your device backups may include this data, under your Apple settings.
+
+## When something leaves your device
+- **Cloud summaries, questions and flashcards** (only after you allow it, for example for Arabic or on iPhones without Apple Intelligence): the text being processed, its title, the mode and language, a random install ID and your anonymous purchase ID go to our server, which passes the text to **Google Gemini** to produce the result.
+  We do not store or log this content. We use Google's paid service, under which it is not used to train Google's models. Google may keep it for a limited period (currently 55 days) to detect abuse.
+- **YouTube** (after you allow cloud processing): the video's ID goes to our server, which reads the public captions as text. No video or audio is downloaded.
+- **Web links**: your iPhone loads the page directly, so that website sees an ordinary visit.
+- **Speech to text**: recordings are transcribed on the device where possible. For some languages, including Arabic on many devices, Apple's speech recognition service processes the audio under Apple's privacy policy. We never receive your audio.
+- **Purchases**: Apple processes payment. RevenueCat receives purchase records linked to an anonymous ID so your credits can be added and an earlier subscription recognized.
+
+## Limits and security
+To prevent abuse the server keeps daily request counts against the install ID and a hashed form of your IP address. They expire after 48 hours. Connections use HTTPS. Our hosting provider, Cloudflare, processes requests to deliver the service.
+
+## Your choices
+Turn cloud processing off on the You page at any time, or choose "On-device only". Contact us about your data at SUPPORT_EMAIL.
+
+## Children
+The app is not directed at children under 13.
+
+## Changes
+We will update this page and its date when the policy changes.
+
+---
+
+<div dir="rtl">
+
+# سياسة الخصوصية لتطبيق JustSummarize
+
+تسري من ديسمبر 2026. المطوّر: MustafaNabil. للتواصل: SUPPORT_EMAIL
+
+## باختصار
+بلا حساب. بلا إعلانات. بلا تحليلات أو تتبّع. مكتبتك تبقى على هاتفك.
+
+## ما يبقى على جهازك
+ملخصاتك ونصوص المصادر وأسئلتك وبطاقات المراجعة والوسوم والإعدادات. حذف العنصر أو التطبيق يحذفها. ويُستثنى رصيد الـ credits: يُحفظ في Keychain على هاتفك وقد يبقى بعد حذف التطبيق حتى لا يضيع ما اشتريته. وقد تشملها النسخ الاحتياطية لجهازك حسب إعدادات Apple لديك.
+
+## متى يغادر شيء جهازك
+- **التلخيص والأسئلة والبطاقات السحابية** (بعد موافقتك فقط، مثلًا للغة العربية أو للأجهزة التي لا تدعم Apple Intelligence): يُرسل النص المطلوب معالجته وعنوانه والنمط واللغة ومعرّف تثبيت عشوائي ومعرّف مشتريات مجهول إلى خادمنا، الذي يمرّر النص إلى **Google Gemini** لإنتاج النتيجة.
+  نحن لا نخزّن هذا المحتوى ولا نسجّله. نستخدم خدمة Google المدفوعة التي لا يُستخدم المحتوى فيها لتدريب نماذجها، وقد تحتفظ Google به مدة محدودة (55 يومًا حاليًا) لرصد إساءة الاستخدام.
+- **يوتيوب** (بعد موافقتك على المعالجة السحابية): يُرسل معرّف الفيديو إلى خادمنا ليقرأ الترجمات العامة كنص. لا يُنزَّل أي فيديو أو صوت.
+- **روابط الويب**: يفتح هاتفك الصفحة مباشرة، فيراها الموقع كزيارة عادية.
+- **تحويل الكلام إلى نص**: يتم على الجهاز متى أمكن. وفي بعض اللغات، ومنها العربية على كثير من الأجهزة، تعالج خدمة Apple للتعرّف على الكلام الصوتَ وفق سياسة خصوصية Apple. نحن لا نستلم صوتك أبدًا.
+- **المشتريات**: تعالج Apple الدفع، ويستلم RevenueCat سجلات الشراء مرتبطة بمعرّف مجهول لإضافة رصيدك والتعرّف على أي اشتراك سابق.
+
+## الحدود والأمان
+لمنع إساءة الاستخدام يحتفظ الخادم بعدّاد يومي للطلبات مرتبط بمعرّف التثبيت وبصيغة مشفّرة من عنوان IP، ويُحذف بعد 48 ساعة. الاتصال عبر HTTPS، ويعالج مزوّد الاستضافة Cloudflare الطلبات لتقديم الخدمة.
+
+## خياراتك
+يمكنك إيقاف المعالجة السحابية من صفحة «أنت» في أي وقت، أو اختيار «على الجهاز فقط». للاستفسار عن بياناتك: SUPPORT_EMAIL
+
+## الأطفال
+التطبيق غير موجّه لمن هم دون 13 عامًا.
+
+## التغييرات
+سنحدّث هذه الصفحة وتاريخها عند تغيير السياسة.
+
+</div>

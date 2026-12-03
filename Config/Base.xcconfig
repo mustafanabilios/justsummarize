@@ -1,0 +1,13 @@
+// Project-wide build values. Secrets never belong here.
+// Copy Config.example.xcconfig to Config.xcconfig (git-ignored) and fill it in.
+CLOUD_BASE_URL =
+REVENUECAT_API_KEY =
+SUPPORT_EMAIL =
+PRIVACY_POLICY_URL =
+
+// Preview access: the paywall offers "Start free", which unlocks the app without a
+// purchase, so it can be tried before the products exist. Set to NO before releasing.
+// (An App Store install ignores it either way.)
+PREVIEW_ACCESS = YES
+
+#include? "Config.xcconfig"

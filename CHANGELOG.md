@@ -1,0 +1,35 @@
+# Changelog
+
+## 3.0
+A full native rebuild in Swift and SwiftUI, replacing the React Native app.
+
+### Added
+- Private on-device summaries with Apple's Foundation Models, with a cloud fallback only after consent.
+- Arabic interface and summaries with right-to-left layout; Spanish, French, German and Portuguese (Brazil) interface.
+- Inputs: web articles, PDFs, pasted text, camera and photo OCR, YouTube captions, recorded and imported audio.
+- Golden Line, Worth-It Score, six summary modes, three lengths.
+- Ask the source, flashcards, library with search, tags and favorites.
+- Share Card, text, Markdown and PDF export.
+- Share Extension and Shortcuts actions.
+- State-driven motion throughout, respecting Reduce Motion.
+- Animated onboarding: documents distil into one line, a demo with a reading-time comparison, and a personal
+  estimate of time saved calculated from the user's own week.
+- A "time saved so far" counter on Home.
+- Credits instead of subscriptions: 10 free as a welcome gift with everything unlocked, then packs of 50, 100
+  or 200. A summary that fails costs nothing; questions, flashcards and exports are included.
+- A welcome page after onboarding, and a credit store that draws the credits you are buying.
+- A full-screen scene while summarizing: your own words are lifted into the logo and come out as the Golden Line.
+
+- The brand logo as app icon (light, dark, tinted) and throughout the app, share card and PDF export.
+- An animated splash: a page of text condenses into three lines while the J writes itself.
+- A morphing Liquid Glass dock for Home, History and You, with an AI engine menu.
+- A Warm White and Bright Blue theme in light and dark.
+- History grouped by day, and a You page with personal totals.
+- Preview access for trying the app, including the credit store, before the products exist.
+
+### Changed
+- Pricing is by credits. Existing subscribers keep unlimited use.
+
+### Removed
+- Streaks, XP and confetti.
+- Analytics and tracking.

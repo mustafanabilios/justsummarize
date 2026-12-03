@@ -1,0 +1,51 @@
+name: iOS
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  app:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode version
+        run: |
+          # The newest released Xcode 26: the project needs the iOS 26.4 SDK or later.
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Repository checks
+        run: |
+          python3 tools/check_strings.py
+          sh tools/check_rules.sh
+      - name: Build for device (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project JustSummarize.xcodeproj -scheme JustSummarize \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build | tee build.log
+      - name: Test on a simulator
+        run: |
+          set -o pipefail
+          device=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone[^(]+' | sed 's/ *$//')
+          echo "Using $device"
+          xcodebuild -project JustSummarize.xcodeproj -scheme JustSummarize \
+            -destination "platform=iOS Simulator,name=$device" -resultBundlePath TestResults.xcresult test | tee test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs
+          path: |
+            *.log
+            TestResults.xcresult
+  worker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
