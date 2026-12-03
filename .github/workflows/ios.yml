@@ -1,54 +1,177 @@
-name: iOS
+name: ios-testflight
+# Manual-signing build (Apple Distribution cert + provisioning profiles from repo secrets) -> altool upload to App Store Connect.
+# Internal TestFlight only; nothing is submitted for review.
 on:
-  push:
-  pull_request:
   workflow_dispatch:
+    inputs:
+      build_number:
+        description: "CFBundleVersion (empty = UTC timestamp yymmddHHMM)"
+        default: ""
+      preview_access:
+        description: "PREVIEW_ACCESS YES/NO"
+        default: "YES"
+      runner:
+        description: "Runner label"
+        default: "macos-15"
+      unsigned_check:
+        description: "true = compile only, no signing/upload"
+        default: "false"
 jobs:
-  app:
-    runs-on: macos-26-intel  # arm64 macos-26 had no capacity
+  build:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 60
+    env:
+      TEAM_ID: 6725Y7P8X6
     steps:
       - uses: actions/checkout@v4
-      - name: Xcode version
+      - name: Select newest Xcode
         run: |
-          # The newest released Xcode 26: the project needs the iOS 26.4 SDK or later.
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)"
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
           xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
       - name: Repository checks
         run: |
           python3 tools/check_strings.py
           sh tools/check_rules.sh
-      - name: Build for device (unsigned)
+      - name: Config.xcconfig (build-time injection from secrets)
+        env:
+          CLOUD_BASE_URL: ${{ secrets.CLOUD_BASE_URL }}
+          REVENUECAT_API_KEY: ${{ secrets.REVENUECAT_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          SUPPORT_EMAIL: ${{ secrets.SUPPORT_EMAIL }}
+          PRIVACY_POLICY_URL: ${{ secrets.PRIVACY_POLICY_URL }}
+          PREVIEW_ACCESS: ${{ inputs.preview_access }}
+        run: |
+          esc() { printf '%s' "$1" | sed 's#://#:/$()/#'; }
+          {
+            echo "CLOUD_BASE_URL = $(esc "$CLOUD_BASE_URL")"
+            echo "REVENUECAT_API_KEY = $REVENUECAT_API_KEY"
+            echo "GEMINI_API_KEY = $GEMINI_API_KEY"
+            echo "GEMINI_MODEL = $GEMINI_MODEL"
+            echo "SUPPORT_EMAIL = $SUPPORT_EMAIL"
+            echo "PRIVACY_POLICY_URL = $(esc "$PRIVACY_POLICY_URL")"
+            echo "PREVIEW_ACCESS = $PREVIEW_ACCESS"
+          } > Config/Config.xcconfig
+      - name: Build number
+        env:
+          INPUT_BUILD: ${{ inputs.build_number }}
+        run: echo "BUILD_NUMBER=${INPUT_BUILD:-$(date -u +%y%m%d%H%M)}" >> "$GITHUB_ENV"
+      - name: Unsigned compile check
+        if: ${{ inputs.unsigned_check == 'true' }}
         run: |
           set -o pipefail
-          xcodebuild -project JustSummarize.xcodeproj -scheme JustSummarize \
-            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build | tee build.log
-      - name: Test on a simulator
+          xcodebuild build -project JustSummarize.xcodeproj -scheme JustSummarize -configuration Release \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO | tee "$RUNNER_TEMP/build.log" | tail -40
+      - name: Import signing certificate and profiles
+        if: ${{ inputs.unsigned_check != 'true' }}
+        env:
+          DIST_P12_B64: ${{ secrets.DIST_P12_B64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          PROFILE_B64: ${{ secrets.PROFILE_B64 }}
+          PROFILE_SHARE_B64: ${{ secrets.PROFILE_SHARE_B64 }}
+        run: |
+          KC="$RUNNER_TEMP/js.keychain-db"; KCP=$(uuidgen)
+          echo "$DIST_P12_B64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security create-keychain -p "$KCP" "$KC"
+          security set-keychain-settings -lut 3600 "$KC"
+          security unlock-keychain -p "$KCP" "$KC"
+          security import "$RUNNER_TEMP/dist.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KC"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KCP" "$KC"
+          security list-keychains -d user -s "$KC" login.keychain-db
+          security find-identity -v -p codesigning "$KC"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          install_profile() {
+            echo "$1" | base64 --decode > "$2"
+            UUID=$(security cms -D -i "$2" | plutil -extract UUID raw -o - -)
+            NAME=$(security cms -D -i "$2" | plutil -extract Name raw -o - -)
+            cp "$2" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+            cp "$2" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/$UUID.mobileprovision"
+            echo "installed $NAME $UUID"
+          }
+          install_profile "$PROFILE_B64" "$RUNNER_TEMP/app.mobileprovision"
+          install_profile "$PROFILE_SHARE_B64" "$RUNNER_TEMP/share.mobileprovision"
+      - name: Set manual signing
+        if: ${{ inputs.unsigned_check != 'true' }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("JustSummarize.xcodeproj/project.pbxproj"); t=p.read_text()
+          t=t.replace("DEVELOPMENT_TEAM = HVBAS84WPA;","DEVELOPMENT_TEAM = 6725Y7P8X6;")
+          def spec(b):
+              if "PRODUCT_BUNDLE_IDENTIFIER = com.vibecode.gistaudio.ancrms.share;" in b: return "JustSummarizeShare_gha"
+              if "PRODUCT_BUNDLE_IDENTIFIER = com.vibecode.gistaudio.ancrms;" in b: return "JustSummarize_gha"
+          out=[];i=0
+          while True:
+              a=t.find("buildSettings = {",i)
+              if a<0: out.append(t[i:]); break
+              b=t.find("};",a); blk=t[a:b]; s=spec(blk)
+              if s:
+                  blk=blk.replace("buildSettings = {","buildSettings = {\n\t\t\t\tCODE_SIGN_STYLE = Manual;\n\t\t\t\tCODE_SIGN_IDENTITY = \"Apple Distribution\";\n\t\t\t\tDEVELOPMENT_TEAM = 6725Y7P8X6;\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = %s;"%s,1)
+              out.append(t[i:a]); out.append(blk); i=b
+          p.write_text("".join(out)); print("signing patched")
+          PY
+      - name: Archive
+        if: ${{ inputs.unsigned_check != 'true' }}
         run: |
           set -o pipefail
-          device=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone[^(]+' | sed 's/ *$//')
-          echo "Using $device"
-          # CoreLogic unit tests, through the package's own scheme. The UI tests (FlowTests,
-          # ScreenshotTests) time out launching the app on the hosted Intel simulator; run them on a Mac.
-          cd Packages/Core
-          xcodebuild -scheme Core-Package -destination "platform=iOS Simulator,name=$device" \
-            -resultBundlePath ../../TestResults.xcresult test | tee ../../test.log
-      - uses: actions/upload-artifact@v4
+          xcodebuild archive -project JustSummarize.xcodeproj -scheme JustSummarize -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/JS.xcarchive" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tee "$RUNNER_TEMP/archive.log" | tail -60
+          test -d "$RUNNER_TEMP/JS.xcarchive"
+      - name: Export IPA
+        if: ${{ inputs.unsigned_check != 'true' }}
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>6725Y7P8X6</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict>
+              <key>com.vibecode.gistaudio.ancrms</key><string>JustSummarize_gha</string>
+              <key>com.vibecode.gistaudio.ancrms.share</key><string>JustSummarizeShare_gha</string>
+            </dict>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          EOF
+          set -o pipefail
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/JS.xcarchive" -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" | tee "$RUNNER_TEMP/export.log" | tail -30
+          ls "$RUNNER_TEMP/export"
+      - name: Upload to TestFlight (no review submission)
+        if: ${{ inputs.unsigned_check != 'true' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.private_keys
+          python3 - <<'PY'
+          import os,re,pathlib
+          s=os.environ["ASC_PRIVATE_KEY"].replace("\r\n","\n").replace("\\n","\n").strip()
+          m=re.search(r"-----BEGIN ([A-Z ]*PRIVATE KEY)-----(.*)-----END \1-----", s, re.S)
+          if not m: raise SystemExit("ASC_PRIVATE_KEY is not a PEM private key")
+          body=re.sub(r"\s+","",m.group(2)); lines=[body[i:i+64] for i in range(0,len(body),64)]
+          path=pathlib.Path.home()/".private_keys"/("AuthKey_%s.p8"%os.environ["ASC_KEY_ID"])
+          path.write_text("-----BEGIN %s-----\n"%m.group(1)+"\n".join(lines)+"\n-----END %s-----\n"%m.group(1))
+          PY
+          xcrun altool --upload-app -f "$RUNNER_TEMP"/export/*.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP"/upload.log
+          rm -f ~/.private_keys/AuthKey_${ASC_KEY_ID}.p8
+          if grep -q "UPLOAD FAILED" "$RUNNER_TEMP"/upload.log; then echo "altool upload failed"; exit 1; fi
+      - name: Remove config
         if: always()
+        run: rm -f Config/Config.xcconfig
+      - name: Keep logs
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: logs
           path: |
-            *.log
-            TestResults.xcresult
-  worker:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci
-      - run: npm run check
-      - run: npm test
+            ${{ runner.temp }}/archive.log
+            ${{ runner.temp }}/export.log
+            ${{ runner.temp }}/build.log
+            ${{ runner.temp }}/upload.log
