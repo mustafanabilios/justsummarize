@@ -7,6 +7,8 @@ public enum AppConfig {
     /// Subscribers from version 2 keep unlimited use under this entitlement.
     public static let entitlementID = "pro"
     public static let urlScheme = "justsummarize"
+    /// The iCloud Drive container that holds the synced library (a plain file, not CloudKit).
+    public static let iCloudContainer = "iCloud.com.vibecode.gistaudio.ancrms"
 
     public static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 

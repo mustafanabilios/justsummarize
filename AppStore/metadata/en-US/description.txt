@@ -1,6 +1,6 @@
 Read less. Know more.
 
-JustSummarize turns long things into a clear summary, then helps you use it. No account needed.
+JustSummarize turns long things into a clear summary, then helps you use it. No account needed; Sign in with Apple is optional.
 
 SUMMARIZE
 • Web articles and links

@@ -18,6 +18,8 @@ A full native rebuild in Swift and SwiftUI, replacing the React Native app.
 - Credits instead of subscriptions: 10 free as a welcome gift with everything unlocked, then packs of 50, 100
   or 200. A summary that fails costs nothing; questions, flashcards and exports are included.
 - A welcome page after onboarding, and a credit store that draws the credits you are buying.
+- Sign in with Apple (optional): a page before the welcome gift where summaries rise into a cloud, plus sign in, sign out and "Delete synced copy" on the You page. Your photo is a picture you choose, shown on You and in the dock.
+- iCloud sync without CloudKit: the whole library travels as one compressed file in iCloud Drive; the newest edit to each summary wins and deletions reach your other devices. Credits are not synced.
 - A full-screen scene while summarizing: your own words are lifted into the logo and come out as the Golden Line.
 
 - The brand logo as app icon (light, dark, tinted) and throughout the app, share card and PDF export.

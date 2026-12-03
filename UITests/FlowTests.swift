@@ -19,6 +19,7 @@ final class FlowTests: XCTestCase {
         app.buttons["onboarding.personalize.continue"].waitAndTap()
         app.buttons["onboarding.load.continue"].waitAndTap()
         app.buttons["onboarding.savings.continue"].waitAndTap()
+        app.buttons["signin.skip"].waitAndTap()
         app.buttons["welcome.start"].waitAndTap()
 
         let input = app.element("home.input")

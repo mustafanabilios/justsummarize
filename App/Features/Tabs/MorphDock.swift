@@ -63,14 +63,14 @@ struct MorphDock: View {
             }
         }
         .frame(height: Self.height)
-        .overlay(alignment: .topTrailing) {
+        .overlay(alignment: .bottomTrailing) {
             if showsEngineMenu {
                 EngineMenu(selection: model.settings.enginePreference) { choice in
                     model.settings.enginePreference = choice
                     withAnimation(reduceMotion ? nil : Motion.morph) { showsEngineMenu = false }
                 }
-                // Sits just above the dock, whatever its own height.
-                .alignmentGuide(.top) { $0[.bottom] + 10 }
+                // Opens upward: its bottom edge rests just above the dock, whatever its own height.
+                .padding(.bottom, Self.height + 10)
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.55, anchor: .bottomTrailing).combined(with: .opacity))
             }
         }
@@ -204,7 +204,7 @@ struct MorphDock: View {
     // MARK: You: the avatar, the engine in use and a button that changes it
 
     private var avatar: some View {
-        LogoTile(size: 48, outline: .circle)
+        AvatarView(size: 48)
             .overlay(alignment: .bottomTrailing) {
                 Circle()
                     .fill(model.settings.enginePreference.tint)

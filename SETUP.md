@@ -91,7 +91,12 @@ ready a tap skips to it. Shorten the pauses in `play(in:)` if that feels long.
 1. **Identifiers > App Groups > +**: `group.com.vibecode.gistaudio.ancrms`.
 2. **Identifiers**: open the existing App ID `com.vibecode.gistaudio.ancrms`. Enable **App Groups** (select the group) and confirm **In-App Purchase**. Save.
 3. **Identifiers > + > App IDs > App**: `com.vibecode.gistaudio.ancrms.share`, enable **App Groups** with the same group.
-4. In Xcode, for both targets: Signing & Capabilities > Team `HVBAS84WPA`, automatic signing.
+4. **Sign in with Apple and iCloud sync** (only the main app, not the share extension). On the App ID `com.vibecode.gistaudio.ancrms` enable:
+   - **Sign in with Apple** (Enable as a primary App ID).
+   - **iCloud** with **Include CloudKit support off**: tick **iCloud Documents** only. Then **Identifiers > iCloud Containers > +**: `iCloud.com.vibecode.gistaudio.ancrms`, and select it under the App ID's iCloud configuration. The app uses a plain file in iCloud Drive, not CloudKit.
+   - Regenerate the provisioning profile(s) afterwards. With the manual-signing workflow (`ios.yml`) replace the `PROFILE_B64` secret with the new profile; the automatic-signing TestFlight workflow picks the capabilities up by itself if the container exists.
+   - `Config/App.entitlements` already declares all of this. If a build fails with "profile doesn't include the iCloud/Sign in with Apple entitlement", this step is what is missing.
+5. In Xcode, for both targets: Signing & Capabilities > Team `HVBAS84WPA`, automatic signing.
 
 No widget target exists in 3.0 (see `ROADMAP.md`).
 
@@ -170,7 +175,7 @@ compiled, see section 0): the log is attached to the run as `testflight-logs`.
 
 ### 4.3 App Review notes (paste into "Notes")
 ```
-JustSummarize needs no account and has no sign-in, so there is no account deletion flow.
+JustSummarize has no server-side account. Sign in with Apple is optional and only unlocks iCloud sync (the user's own iCloud Drive). Sign out and "Delete synced copy" are on the You page; say this in the review notes if asked about account deletion (guideline 5.1.1(v)). The sign-in page has a "Not now" button, so nothing is gated behind it.
 
 Credits: a new install receives 10 free credits (one credit = one summary). Further credits are consumable
 in-app purchases (50, 100, 200). Credits do not expire. To open the store, tap the credit counter at the top of Home.

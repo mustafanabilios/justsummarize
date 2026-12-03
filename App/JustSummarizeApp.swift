@@ -30,7 +30,7 @@ enum LaunchArguments {
     static func apply() {
         guard has("-resetState") else { return }
         for key in SharedContainer.defaults.dictionaryRepresentation().keys
-        where ["settings.", "stats.", "usage.", "credits.", "entitlement.", "migration.", "preview."].contains(where: key.hasPrefix) {
+        where ["settings.", "stats.", "usage.", "credits.", "entitlement.", "migration.", "preview.", "account.", "sync."].contains(where: key.hasPrefix) {
             SharedContainer.defaults.removeObject(forKey: key)
         }
         // A fresh ledger, so every test starts with the welcome gift.

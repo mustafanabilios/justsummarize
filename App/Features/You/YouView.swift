@@ -1,4 +1,6 @@
+import AuthenticationServices
 import Core
+import PhotosUI
 import StoreKit
 import SwiftData
 import SwiftUI
@@ -27,6 +29,8 @@ struct YouView: View {
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
+
+                AccountSection()
 
                 if model.purchases.canPreview { previewTools }
 
@@ -170,14 +174,23 @@ private struct ProfileCard: View {
     @Environment(\.entranceToken) private var token
     @State private var total = 0
     @State private var favorites = 0
+    @State private var pickedPhoto: PhotosPickerItem?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 14) {
-                WritingLogo(size: 68, outline: .circle)
+                avatar
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("You")
-                        .font(.title2.weight(.heavy))
+                    Group {
+                        if let name = model.account.displayName {
+                            Text(verbatim: name)
+                        } else {
+                            Text("You")
+                        }
+                    }
+                    .font(.title2.weight(.heavy))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                     Group {
                         if model.isUnlimited {
                             Text("Unlimited")
@@ -208,6 +221,38 @@ private struct ProfileCard: View {
         .onChange(of: model.usageRevision) { _, _ in recount() }
     }
 
+    /// The photo, when signed in: a tap chooses another one. Otherwise the logo writes itself.
+    @ViewBuilder
+    private var avatar: some View {
+        if model.account.isSignedIn {
+            PhotosPicker(selection: $pickedPhoto, matching: .images, photoLibrary: .shared()) {
+                AvatarView(size: 68)
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "camera.fill")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(Theme.accent)
+                            .frame(width: 24, height: 24)
+                            .background(Theme.surface, in: .circle)
+                            .overlay(Circle().strokeBorder(Theme.line, lineWidth: 1))
+                    }
+            }
+            .accessibilityLabel("Change photo")
+            .accessibilityIdentifier("you.photo")
+            .onChange(of: pickedPhoto) { _, item in
+                guard let item else { return }
+                Task {
+                    if let data = try? await item.loadTransferable(type: Data.self) {
+                        model.account.setAvatar(imageData: data)
+                        model.sync.request()
+                    }
+                    pickedPhoto = nil
+                }
+            }
+        } else {
+            WritingLogo(size: 68, outline: .circle)
+        }
+    }
+
     private func stat(_ title: LocalizedStringKey, value: Text, number: Double, order: Int) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             value
@@ -232,6 +277,103 @@ private struct ProfileCard: View {
         withAnimation(Motion.bouncy) {
             total = (try? context.fetchCount(FetchDescriptor<Summary>())) ?? 0
             favorites = (try? context.fetchCount(FetchDescriptor<Summary>(predicate: #Predicate<Summary> { $0.isFavorite }))) ?? 0
+        }
+    }
+}
+
+/// Sign in with Apple, the iCloud sync it unlocks, and signing out.
+private struct AccountSection: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var confirmsSignOut = false
+    @State private var confirmsDelete = false
+    @State private var failed = false
+    @State private var deleteFailed = false
+
+    var body: some View {
+        @Bindable var sync = model.sync
+        Section {
+            if model.account.isSignedIn {
+                LabeledContent("Signed in with Apple") {
+                    if let email = model.account.email ?? model.account.displayName {
+                        Text(verbatim: email).lineLimit(1)
+                    }
+                }
+                Toggle("Sync with iCloud", isOn: $sync.isEnabled)
+                if sync.isEnabled {
+                    LabeledContent("iCloud sync") { statusText }
+                    Button("Sync now") { model.sync.request() }
+                        .disabled(sync.status == .syncing)
+                }
+                if model.account.avatar != nil {
+                    Button("Remove photo") {
+                        model.account.removeAvatar()
+                        model.sync.request()
+                    }
+                }
+                Button("Sign out", role: .destructive) { confirmsSignOut = true }
+                    .accessibilityIdentifier("you.signOut")
+                Button("Delete synced copy", role: .destructive) { confirmsDelete = true }
+            } else {
+                SignInWithAppleButton(.signIn) { request in
+                    AccountService.configure(request)
+                } onCompletion: { result in
+                    switch model.account.complete(result) {
+                    case .signedIn:
+                        failed = false
+                        model.sync.request()
+                    case .cancelled: break
+                    case .failed: failed = true
+                    }
+                }
+                .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+                .frame(height: 48)
+                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                .accessibilityIdentifier("you.signIn")
+                if failed {
+                    Text("Sign in didn’t work. Try again, or continue without an account.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } header: {
+            Text("Account")
+        } footer: {
+            if model.account.isSignedIn {
+                if sync.isEnabled, sync.status == .unavailable {
+                    Text("Turn on iCloud Drive in Settings, and allow JustSummarize to use it.")
+                } else if deleteFailed {
+                    Text("The synced copy couldn’t be deleted. Check that iCloud Drive is on, then try again.")
+                } else {
+                    Text("Your summaries are saved as one file in your iCloud Drive. Credits stay on this iPhone.")
+                }
+            } else {
+                Text("Sign in to keep your summaries in your iCloud and open them on your other devices.")
+            }
+        }
+        .listRowBackground(Theme.surface)
+        .confirmationDialog("Sign out?", isPresented: $confirmsSignOut, titleVisibility: .visible) {
+            Button("Sign out", role: .destructive) { model.signOut() }
+        } message: {
+            Text("Your summaries stay on this iPhone. They stop syncing until you sign in again.")
+        }
+        .confirmationDialog("Delete the synced copy?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+            Button("Delete synced copy", role: .destructive) {
+                Task { deleteFailed = !(await model.sync.deleteCloudCopy()) }
+            }
+        } message: {
+            Text("This removes the library copy from your iCloud Drive. The summaries on this iPhone stay.")
+        }
+    }
+
+    @ViewBuilder
+    private var statusText: some View {
+        switch model.sync.status {
+        case .idle: Text("Up to date")
+        case .syncing: Text("Syncing…")
+        case .unavailable: Text("iCloud isn’t available")
+        case .failed: Text("Couldn’t sync")
+        case .off: Text("Off")
         }
     }
 }

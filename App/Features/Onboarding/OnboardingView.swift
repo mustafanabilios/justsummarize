@@ -3,8 +3,8 @@ import SwiftData
 import SwiftUI
 
 struct OnboardingView: View {
-    /// Hook, proof, personalize, the cost of today, the payoff, then the welcome gift.
-    private enum Step: Int { case welcome, demo, personalize, load, savings, gift }
+    /// Hook, proof, personalize, the cost of today, the payoff, sign in, then the welcome gift.
+    private enum Step: Int { case welcome, demo, personalize, load, savings, account, gift }
 
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -21,7 +21,7 @@ struct OnboardingView: View {
             AmbientBackground(step: step.rawValue)
             VStack(spacing: 0) {
                 if step != .gift {
-                    StepBar(stepNumber: step.rawValue + 1, stepTotal: Step.gift.rawValue)
+                    StepBar(stepNumber: min(step.rawValue + 1, Step.account.rawValue), stepTotal: Step.account.rawValue)
                         .padding(.horizontal, Theme.spacing)
                         .padding(.top, 8)
                 }
@@ -55,9 +55,11 @@ struct OnboardingView: View {
             SavingsStep(savings: savings) {
                 model.settings.estimatedSavedMinutesPerWeek = savings.savedMinutesPerWeek
                 model.settings.itemsPerWeek = Int(itemsPerWeek.rounded())
-                step = .gift
+                step = model.account.isSignedIn ? .gift : .account
             }
             .transition(slide)
+        case .account:
+            SignInStep { step = .gift }.transition(slide)
         case .gift:
             WelcomeGift { complete() }.transition(slide)
         }

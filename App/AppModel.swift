@@ -38,6 +38,8 @@ final class AppModel {
     let settings = AppSettings.shared
     let purchases = PurchasesService()
     let credits = SharedContainer.credits
+    let account = AccountService.shared
+    let sync = SyncService.shared
 
     var tab: AppTab = .home
     var homePath: [UUID] = []
@@ -55,6 +57,13 @@ final class AppModel {
     func refreshUsage() {
         purchases.reload()
         usageRevision += 1
+        sync.request()
+    }
+
+    /// Signs out of Apple. The library stays on this iPhone and stops syncing.
+    func signOut() {
+        account.signOut()
+        sync.resetState()
     }
 
     /// Work deferred until after the first frame.
@@ -65,7 +74,10 @@ final class AppModel {
         if LaunchArguments.has("-skipOnboarding") { settings.hasOnboarded = true }
         if LaunchArguments.has("-seedDemoData") { DemoData.seed(in: context) }
         await LegacyMigration.runIfNeeded(settings: settings, context: context)
+        sync.onLibraryChanged = { [weak self] in self?.usageRevision += 1 }
         await purchases.start()
+        await account.checkCredential()
+        sync.request()
     }
 
     func startJob(_ input: JobInput, options: SummaryOptions? = nil, context: ModelContext) {
