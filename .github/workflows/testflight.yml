@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   upload:
-    runs-on: macos-26
+    runs-on: macos-26-intel  # arm64 macos-26 had no capacity
     timeout-minutes: 60
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

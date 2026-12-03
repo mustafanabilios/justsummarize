@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   app:
-    runs-on: macos-26
+    runs-on: macos-26-intel  # arm64 macos-26 had no capacity
     steps:
       - uses: actions/checkout@v4
       - name: Xcode version
