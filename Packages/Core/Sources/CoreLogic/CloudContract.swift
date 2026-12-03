@@ -24,11 +24,28 @@ public struct CloudSummarizeRequest: Codable, Sendable {
     public var totalParts: Int?
     public var installId: String
     public var appUserId: String?
+    public init(jobId: String, stage: CloudStage, title: String, text: String, mode: SummaryMode, length: SummaryLength, language: String, part: Int? = nil, totalParts: Int? = nil, installId: String, appUserId: String? = nil) {
+        self.jobId = jobId
+        self.stage = stage
+        self.title = title
+        self.text = text
+        self.mode = mode
+        self.length = length
+        self.language = language
+        self.part = part
+        self.totalParts = totalParts
+        self.installId = installId
+        self.appUserId = appUserId
+    }
 }
 
 public struct CloudSummarizeResponse: Codable, Sendable {
     public var result: SummaryResult?
     public var notes: String?
+    public init(result: SummaryResult? = nil, notes: String? = nil) {
+        self.result = result
+        self.notes = notes
+    }
 }
 
 public struct CloudAskRequest: Codable, Sendable {
@@ -38,6 +55,14 @@ public struct CloudAskRequest: Codable, Sendable {
     public var language: String
     public var installId: String
     public var appUserId: String?
+    public init(question: String, passages: [String], history: [AskTurn], language: String, installId: String, appUserId: String? = nil) {
+        self.question = question
+        self.passages = passages
+        self.history = history
+        self.language = language
+        self.installId = installId
+        self.appUserId = appUserId
+    }
 }
 
 public struct CloudFlashcardsRequest: Codable, Sendable {
@@ -46,10 +71,20 @@ public struct CloudFlashcardsRequest: Codable, Sendable {
     public var language: String
     public var installId: String
     public var appUserId: String?
+    public init(text: String, count: Int, language: String, installId: String, appUserId: String? = nil) {
+        self.text = text
+        self.count = count
+        self.language = language
+        self.installId = installId
+        self.appUserId = appUserId
+    }
 }
 
 public struct CloudFlashcardsResponse: Codable, Sendable {
     public var cards: [FlashcardDraft]
+    public init(cards: [FlashcardDraft]) {
+        self.cards = cards
+    }
 }
 
 public struct CloudCaptionsResponse: Codable, Sendable {
@@ -57,6 +92,12 @@ public struct CloudCaptionsResponse: Codable, Sendable {
     public var text: String
     public var durationSeconds: Double?
     public var language: String?
+    public init(title: String, text: String, durationSeconds: Double? = nil, language: String? = nil) {
+        self.title = title
+        self.text = text
+        self.durationSeconds = durationSeconds
+        self.language = language
+    }
 }
 
 public struct CloudConfig: Codable, Sendable, Equatable {
@@ -66,6 +107,9 @@ public struct CloudConfig: Codable, Sendable, Equatable {
 
 public struct CloudErrorBody: Codable, Sendable {
     public var error: String
+    public init(error: String) {
+        self.error = error
+    }
 }
 
 public enum CloudErrorMapper {

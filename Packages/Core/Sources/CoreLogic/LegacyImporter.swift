@@ -8,6 +8,15 @@ public struct LegacySummary: Sendable, Equatable {
     public var worthScore: Int?
     public var sourceURL: URL?
     public var createdAt: Date?
+    public init(title: String, summary: String, goldenLine: String, keyPoints: [String], worthScore: Int? = nil, sourceURL: URL? = nil, createdAt: Date? = nil) {
+        self.title = title
+        self.summary = summary
+        self.goldenLine = goldenLine
+        self.keyPoints = keyPoints
+        self.worthScore = worthScore
+        self.sourceURL = sourceURL
+        self.createdAt = createdAt
+    }
 }
 
 /// Reads history left behind by the React Native app (AsyncStorage). It is deliberately
