@@ -35,3 +35,15 @@ Carthage/Build/
 .env
 .env.*
 ENCRYPTED_KEYS.plist
+
+# Project
+Config/Config.xcconfig
+backend/.dev.vars
+backend/node_modules/
+backend/.wrangler/
+backend/.test-build/
+screenshots/
+__pycache__/
+*.xcresult
+build.log
+test.log

@@ -1,0 +1,33 @@
+name = "justsummarize-api"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+
+# Request bodies must never end up in logs.
+[observability]
+enabled = false
+
+[vars]
+PROVIDER = "gemini"                      # "gemini" or "openai" (any OpenAI-compatible endpoint)
+GEMINI_MODEL = "gemini-3.5-flash-lite"   # cheaper but older: "gemini-3.1-flash-lite"
+OPENAI_BASE_URL = ""                     # e.g. https://api.groq.com/openai/v1
+OPENAI_MODEL = ""
+YOUTUBE_ENABLED = "true"                 # remote kill switch for YouTube
+TRANSCRIPT_PROVIDER_URL = ""             # optional paid fallback when YouTube blocks the Worker
+# Credits are counted in the app; these are per-install daily caps against abuse.
+FREE_DAILY = "30"
+PRO_DAILY = "60"
+FREE_ASK_DAILY = "100"
+PRO_ASK_DAILY = "200"
+IP_DAILY = "150"                         # generous: mobile carriers share addresses
+GLOBAL_DAILY = "2000"                    # hard cost ceiling
+
+# Create with: npx wrangler kv namespace create LIMITS   then paste the id here.
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets (never in this file):
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put REVENUECAT_API_KEY
+#   npx wrangler secret put OPENAI_API_KEY             (only for PROVIDER=openai)
+#   npx wrangler secret put TRANSCRIPT_PROVIDER_KEY    (only with a transcript provider)

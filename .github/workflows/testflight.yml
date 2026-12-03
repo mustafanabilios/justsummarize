@@ -1,0 +1,127 @@
+name: TestFlight
+# Archives the app with bundle ID com.vibecode.gistaudio.ancrms (team HVBAS84WPA),
+# signs it automatically with an App Store Connect API key, and uploads it to App Store Connect.
+# Run it from GitHub: Actions > TestFlight > Run workflow. Setup: see "TestFlight" in SETUP.md.
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: "Build number (empty = UTC timestamp yymmddHHMM, always higher than the last one)"
+        required: false
+        default: ""
+      preview_access:
+        description: "PREVIEW_ACCESS: YES shows 'Start free' and free test credits (beta); NO for the release build"
+        required: true
+        default: "YES"
+        type: choice
+        options: ["YES", "NO"]
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: |
+          # The newest released Xcode 26: the project needs the iOS 26.4 SDK or later.
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+
+      - name: Repository checks
+        run: |
+          python3 tools/check_strings.py
+          sh tools/check_rules.sh
+
+      - name: App Store Connect API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_KEY_P8" ]; then
+            echo "::error::Add the repository secrets ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 (see SETUP.md, TestFlight)."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/keys"
+          KEY="$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
+          # Accept the .p8 file's text as is, or base64 encoded.
+          if printf '%s' "$ASC_KEY_P8" | grep -q "BEGIN PRIVATE KEY"; then
+            printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          else
+            printf '%s' "$ASC_KEY_P8" | base64 --decode > "$KEY"
+          fi
+          chmod 600 "$KEY"
+          echo "ASC_KEY_PATH=$KEY" >> "$GITHUB_ENV"
+
+      - name: Config.xcconfig
+        env:
+          CLOUD_BASE_URL: ${{ secrets.CLOUD_BASE_URL }}
+          REVENUECAT_API_KEY: ${{ secrets.REVENUECAT_API_KEY }}
+          SUPPORT_EMAIL: ${{ secrets.SUPPORT_EMAIL }}
+          PRIVACY_POLICY_URL: ${{ secrets.PRIVACY_POLICY_URL }}
+          PREVIEW_ACCESS: ${{ inputs.preview_access }}
+        run: |
+          # In xcconfig "//" starts a comment, so https:// is written https:/$()/
+          esc() { printf '%s' "$1" | sed 's#://#:/$()/#'; }
+          {
+            echo "CLOUD_BASE_URL = $(esc "$CLOUD_BASE_URL")"
+            echo "REVENUECAT_API_KEY = $REVENUECAT_API_KEY"
+            echo "SUPPORT_EMAIL = $SUPPORT_EMAIL"
+            echo "PRIVACY_POLICY_URL = $(esc "$PRIVACY_POLICY_URL")"
+            echo "PREVIEW_ACCESS = $PREVIEW_ACCESS"
+          } > Config/Config.xcconfig
+          [ -n "$CLOUD_BASE_URL" ] || echo "::warning::CLOUD_BASE_URL is not set: cloud summaries and YouTube are off in this build."
+          [ -n "$REVENUECAT_API_KEY" ] || echo "::warning::REVENUECAT_API_KEY is not set: purchases are off in this build."
+
+      - name: Build number
+        env:
+          INPUT_BUILD: ${{ inputs.build_number }}
+        run: |
+          BUILD="${INPUT_BUILD:-$(date -u +%y%m%d%H%M)}"
+          echo "BUILD_NUMBER=$BUILD" >> "$GITHUB_ENV"
+          echo "Version $(grep -m1 'MARKETING_VERSION' JustSummarize.xcodeproj/project.pbxproj | tr -dc '0-9.') ($BUILD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Archive
+        run: |
+          set -o pipefail
+          xcodebuild -project JustSummarize.xcodeproj -scheme JustSummarize \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/JustSummarize.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            archive | tee archive.log
+
+      - name: Export and upload to App Store Connect
+        run: |
+          set -o pipefail
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/JustSummarize.xcarchive" \
+            -exportOptionsPlist Config/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tee export.log
+          echo "Uploaded build $BUILD_NUMBER. It appears in App Store Connect > TestFlight after processing (about 10 to 30 minutes)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys" Config/Config.xcconfig
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testflight-logs
+          path: |
+            archive.log
+            export.log

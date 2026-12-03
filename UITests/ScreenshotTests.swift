@@ -1,0 +1,62 @@
+import XCTest
+
+/// Captures the six App Store screens with invented demo data, in English and Arabic.
+/// Run on a 6.9-inch iPhone simulator, then export with `tools/export_screenshots.sh`.
+final class ScreenshotTests: XCTestCase {
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    @MainActor
+    func testEnglishScreenshots() {
+        capture(language: "en", locale: "en_US")
+    }
+
+    @MainActor
+    func testArabicScreenshots() {
+        capture(language: "ar", locale: "ar_SA")
+    }
+
+    @MainActor
+    private func capture(language: String, locale: String) {
+        let app = XCUIApplication()
+        app.launchArguments = ["-resetState", "-skipSplash", "-noPreview", "-mockEngine", "-inMemoryStore", "-seedDemoData", "-skipOnboarding", "-forcePro",
+                               "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        app.launch()
+
+        XCTAssertTrue(app.element("home.recent").waitForExistence(timeout: 30))
+        snap(app, "\(language)-2-sources")
+
+        app.element("home.recent").tap()
+        XCTAssertTrue(app.element("summary.goldenLine").waitForExistence(timeout: 10))
+        snap(app, "\(language)-1-golden-line")
+
+        app.swipeUp(velocity: .slow)
+        snap(app, "\(language)-3-score")
+
+        app.buttons["summary.ask"].waitAndTap()
+        app.buttons.matching(identifier: "ask.suggestion").firstMatch.waitAndTap()
+        // The suggestions disappear once the answer is saved.
+        XCTAssertTrue(app.buttons.matching(identifier: "ask.suggestion").firstMatch.waitForNonExistence(timeout: 15))
+        snap(app, "\(language)-4-ask")
+
+        app.terminate()
+        app.launch()
+        app.buttons["tab.you"].waitAndTap()
+        app.swipeUp(velocity: .slow)
+        snap(app, "\(language)-5-privacy")
+
+        app.buttons["tab.history"].waitAndTap()
+        snap(app, "\(language)-6-languages")
+    }
+
+    @MainActor
+    private func snap(_ app: XCUIApplication, _ name: String) {
+        // Let the entrance springs settle.
+        _ = app.element("screenshot.settle").waitForExistence(timeout: 1.5)
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

@@ -1,0 +1,97 @@
+import Core
+import SwiftUI
+
+/// The three pages and the morphing dock above them. Pages stay alive once visited, so
+/// scroll positions and navigation survive a tab change.
+struct MainTabView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var visited: Set<AppTab> = [.home]
+    @State private var visits: [AppTab: Int] = [:]
+    @State private var showsEngineMenu = false
+
+    /// The dock steps aside for detail screens, which have their own controls.
+    private var showsDock: Bool {
+        switch model.tab {
+        case .home: model.homePath.isEmpty
+        case .history: model.historyPath.isEmpty
+        case .you: true
+        }
+    }
+
+    var body: some View {
+        @Bindable var model = model
+        ZStack {
+            ForEach(AppTab.allCases) { tab in
+                if tab == model.tab || visited.contains(tab) {
+                    let isCurrent = tab == model.tab
+                    page(tab)
+                        .environment(\.entranceToken, visits[tab, default: 0])
+                        .opacity(isCurrent ? 1 : 0)
+                        .scaleEffect(isCurrent || reduceMotion ? 1 : 0.96)
+                        .offset(x: isCurrent || reduceMotion ? 0 : (tab.rawValue < model.tab.rawValue ? -48 : 48))
+                        .allowsHitTesting(isCurrent)
+                        .accessibilityHidden(!isCurrent)
+                        .zIndex(isCurrent ? 1 : 0)
+                }
+            }
+        }
+        .animation(reduceMotion ? nil : Motion.morph, value: model.tab)
+        .overlay {
+            ZStack(alignment: .bottom) {
+                if showsDock {
+                    // The page fades out beneath the dock, so the glass stays legible.
+                    LinearGradient(colors: [Theme.background.opacity(0), Theme.background.opacity(0.94)],
+                                   startPoint: .top, endPoint: .bottom)
+                        .frame(height: 112)
+                        .ignoresSafeArea(edges: .bottom)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                        .transition(.opacity)
+                }
+                if showsEngineMenu {
+                    // Softens the page and closes the menu on a tap anywhere else.
+                    Rectangle()
+                        .fill(Theme.background.opacity(0.6))
+                        .ignoresSafeArea()
+                        .onTapGesture { withAnimation(Motion.morph) { showsEngineMenu = false } }
+                        .transition(.opacity)
+                        .accessibilityHidden(true)
+                }
+                if showsDock {
+                    MorphDock(selection: $model.tab, showsEngineMenu: $showsEngineMenu)
+                        .padding(.horizontal, Theme.spacing)
+                        .padding(.bottom, 6)
+                        .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .frame(maxHeight: .infinity, alignment: .bottom)
+            // The keyboard covers the dock instead of pushing it up.
+            .ignoresSafeArea(.keyboard, edges: .bottom)
+        }
+        .animation(reduceMotion ? nil : Motion.morph, value: showsDock)
+        .onChange(of: model.tab) { _, tab in
+            showsEngineMenu = false
+            visited.insert(tab)
+            visits[tab, default: 0] += 1
+        }
+    }
+
+    @ViewBuilder
+    private func page(_ tab: AppTab) -> some View {
+        switch tab {
+        case .home: HomeView()
+        case .history: HistoryView()
+        case .you: YouView()
+        }
+    }
+}
+
+extension View {
+    /// Keeps the end of a page reachable above the floating dock.
+    func dockClearance() -> some View {
+        safeAreaInset(edge: .bottom, spacing: 0) {
+            Color.clear.frame(height: MorphDock.height + 16)
+        }
+    }
+}
