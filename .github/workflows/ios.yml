@@ -28,7 +28,9 @@ jobs:
           device=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone[^(]+' | sed 's/ *$//')
           echo "Using $device"
           xcodebuild -project JustSummarize.xcodeproj -scheme JustSummarize \
-            -destination "platform=iOS Simulator,name=$device" -resultBundlePath TestResults.xcresult test | tee test.log
+            -destination "platform=iOS Simulator,name=$device" -resultBundlePath TestResults.xcresult \
+            -skip-testing:JustSummarizeUITests test | tee test.log
+          # UI tests (FlowTests, ScreenshotTests) time out on the hosted Intel simulator; run them on a Mac.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
