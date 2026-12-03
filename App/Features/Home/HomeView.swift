@@ -476,7 +476,7 @@ private struct HeroSendStyle: ButtonStyle {
         @Environment(\.isEnabled) private var isEnabled
 
         var body: some View {
-            PressableButtonStyle(scale: 0.96).makeHeroSendBody(configuration: configuration)
+            PressableButtonStyle(scale: 0.96).makeBody(configuration: configuration)
                 .font(.headline)
                 .foregroundStyle(isEnabled ? Theme.accentFill : .white.opacity(0.6))
                 .padding(.horizontal, 18)
