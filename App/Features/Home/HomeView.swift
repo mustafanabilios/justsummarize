@@ -468,15 +468,15 @@ struct SummaryRow: View {
 /// quiet frosted one before that, so it never looks broken.
 private struct HeroSendStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        Body(configuration: configuration)
+        HeroSendBody(configuration: configuration)
     }
 
-    private struct Body: View {
+    private struct HeroSendBody: View {
         let configuration: Configuration
         @Environment(\.isEnabled) private var isEnabled
 
         var body: some View {
-            PressableButtonStyle(scale: 0.96).makeBody(configuration: configuration)
+            PressableButtonStyle(scale: 0.96).makeHeroSendBody(configuration: configuration)
                 .font(.headline)
                 .foregroundStyle(isEnabled ? Theme.accentFill : .white.opacity(0.6))
                 .padding(.horizontal, 18)
