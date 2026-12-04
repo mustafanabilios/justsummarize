@@ -15,13 +15,15 @@ public enum Persistence {
     }()
 
     public static func makeContainer(inMemory: Bool) throws -> ModelContainer {
+        // Never CloudKit: with an iCloud container in the entitlements SwiftData would otherwise try to sync through
+        // it by itself, and this schema (unique ids, non-optional fields) can't. Sync is one file in iCloud Drive.
         let configuration: ModelConfiguration
         if inMemory {
-            configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+            configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         } else if SharedContainer.url != nil {
-            configuration = ModelConfiguration(schema: schema, groupContainer: .identifier(AppConfig.appGroup))
+            configuration = ModelConfiguration(schema: schema, groupContainer: .identifier(AppConfig.appGroup), cloudKitDatabase: .none)
         } else {
-            configuration = ModelConfiguration(schema: schema)
+            configuration = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
         }
         return try ModelContainer(for: schema, configurations: [configuration])
     }
