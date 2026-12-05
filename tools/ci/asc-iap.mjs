@@ -5,7 +5,8 @@ import { appendFileSync, existsSync, readFileSync } from "node:fs";
 
 const APP_ID = "6758664118";
 const PREFIX = "com.vibecode.gistaudio.ancrms.credits";
-const APPLY = process.env.APPLY === "1";
+const SUBMIT = process.env.SUBMIT === "1";
+const APPLY = process.env.APPLY === "1" || SUBMIT;
 const SCREENSHOT = "AppStore/review/credit-store.png";
 const PACKS = [
   { credits: 50, price: "4.99" },
@@ -183,6 +184,19 @@ for (const pack of PACKS) {
         data: { type: "inAppPurchaseAppStoreReviewScreenshots", id: created.id, attributes: { uploaded: true, sourceFileChecksum: createHash("md5").update(file).digest("hex") } },
       });
     });
+  }
+}
+
+// Submit for review: only products that are complete.
+if (SUBMIT) {
+  say("Submit:");
+  for (const p of await all(`/v1/apps/${APP_ID}/inAppPurchasesV2`)) {
+    if (!p.attributes.productId.startsWith(PREFIX)) continue;
+    say(`${p.attributes.productId}: ${p.attributes.state}`);
+    if (p.attributes.state !== "READY_TO_SUBMIT") { say("  not ready, skipped"); continue; }
+    await step("submit for review", () => api("POST", "/v1/inAppPurchaseSubmissions", {
+      data: { type: "inAppPurchaseSubmissions", relationships: { inAppPurchaseV2: { data: { type: "inAppPurchases", id: p.id } } } },
+    }));
   }
 }
 
