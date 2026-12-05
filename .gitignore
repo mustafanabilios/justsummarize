@@ -42,7 +42,7 @@ backend/.dev.vars
 backend/node_modules/
 backend/.wrangler/
 backend/.test-build/
-screenshots/
+/screenshots/
 __pycache__/
 *.xcresult
 build.log
