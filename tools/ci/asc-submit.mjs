@@ -1,0 +1,40 @@
+// Sends the version (and the credit packs that ride along with it) to App Review.
+// Runs only when CONFIRM=submit. Everything else in the listing must already be ready.
+import { appendFileSync } from "node:fs";
+import { api, all } from "./asc-lib.mjs";
+const APP_ID = "6758664118", VERSION = process.env.VERSION_STRING || "3.0";
+if (process.env.CONFIRM !== "submit") throw new Error('Set confirm to "submit" to send the version to App Review');
+const out = []; const say = (l) => { out.push(l); console.log(l); };
+const v = (await all(`/v1/apps/${APP_ID}/appStoreVersions?filter[versionString]=${VERSION}&filter[platform]=IOS`))[0];
+say(`Version ${VERSION}: ${v.attributes.appStoreState}`);
+const build = (await api("GET", `/v1/appStoreVersions/${v.id}/build`)).data;
+if (!build) throw new Error("No build attached");
+say(`Build ${build.attributes.version}`);
+
+// First-time in-app purchases are reviewed with the version, so they are queued first.
+for (const p of await all(`/v1/apps/${APP_ID}/inAppPurchasesV2`)) {
+  if (!p.attributes.productId.includes(".credits") || p.attributes.state !== "READY_TO_SUBMIT") continue;
+  try {
+    await api("POST", "/v1/inAppPurchaseSubmissions", { data: { type: "inAppPurchaseSubmissions",
+      relationships: { inAppPurchaseV2: { data: { type: "inAppPurchases", id: p.id } } } } });
+    say(`queued ${p.attributes.productId}`);
+  } catch (e) { say(`IAP ${p.attributes.productId}: ${e.message}`); }
+}
+
+// Reuse an open review submission, or start one.
+const open = (await all(`/v1/reviewSubmissions?filter[app]=${APP_ID}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW`))[0];
+const submission = open ?? (await api("POST", "/v1/reviewSubmissions", { data: { type: "reviewSubmissions", attributes: { platform: "IOS" },
+  relationships: { app: { data: { type: "apps", id: APP_ID } } } } })).data;
+try {
+  await api("POST", "/v1/reviewSubmissionItems", { data: { type: "reviewSubmissionItems",
+    relationships: { reviewSubmission: { data: { type: "reviewSubmissions", id: submission.id } }, appStoreVersion: { data: { type: "appStoreVersions", id: v.id } } } } });
+  say("version added to the submission");
+} catch (e) { say(`add version: ${e.message}`); }
+const items = await all(`/v1/reviewSubmissions/${submission.id}/items`);
+say(`submission items: ${items.length}`);
+await api("PATCH", `/v1/reviewSubmissions/${submission.id}`, { data: { type: "reviewSubmissions", id: submission.id, attributes: { submitted: true } } });
+say("SUBMITTED for review");
+for (const p of await all(`/v1/apps/${APP_ID}/inAppPurchasesV2`)) say(`IAP ${p.attributes.productId}: ${p.attributes.state}`);
+const after = (await all(`/v1/apps/${APP_ID}/appStoreVersions?filter[versionString]=${VERSION}&filter[platform]=IOS`))[0];
+say(`Version ${VERSION}: ${after.attributes.appStoreState}`);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, "```\n" + out.join("\n") + "\n```\n");

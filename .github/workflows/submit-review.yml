@@ -1,0 +1,30 @@
+name: submit-review
+# Sends the prepared version and its credit packs to App Review. Type "submit" to confirm.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version string"
+        default: "3.0"
+      confirm:
+        description: 'Type "submit" to send it to App Review'
+        required: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Submit for review
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          VERSION_STRING: ${{ inputs.version }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: node tools/ci/asc-submit.mjs
