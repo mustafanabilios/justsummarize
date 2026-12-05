@@ -1,0 +1,29 @@
+name: iap-setup
+# Creates the three consumable credit packs in App Store Connect (50, 100, 200) with names, prices
+# and availability. Safe to run again: it only adds what is missing. "plan" changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = report only, apply = create what is missing"
+        type: choice
+        options: [plan, apply]
+        default: plan
+
+jobs:
+  iap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Credit packs
+        env:
+          APPLY: ${{ inputs.mode == 'apply' && '1' || '0' }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: node tools/ci/asc-iap.mjs
