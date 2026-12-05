@@ -3,6 +3,7 @@
 import { appendFileSync } from "node:fs";
 import { api, all } from "./asc-lib.mjs";
 const APP_ID = "6758664118", VERSION = process.env.VERSION_STRING || "3.0";
+if (process.env.CONFIRM === "iap-only") process.exit(0);
 if (process.env.CONFIRM !== "submit") throw new Error('Set confirm to "submit" to send the version to App Review');
 const out = []; const say = (l) => { out.push(l); console.log(l); };
 const v = (await all(`/v1/apps/${APP_ID}/appStoreVersions?filter[versionString]=${VERSION}&filter[platform]=IOS`))[0];
