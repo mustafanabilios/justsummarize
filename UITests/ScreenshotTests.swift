@@ -18,6 +18,26 @@ final class ScreenshotTests: XCTestCase {
     }
 
     @MainActor
+    func testSpanishScreenshots() {
+        capture(language: "es", locale: "es_ES")
+    }
+
+    @MainActor
+    func testFrenchScreenshots() {
+        capture(language: "fr", locale: "fr_FR")
+    }
+
+    @MainActor
+    func testGermanScreenshots() {
+        capture(language: "de", locale: "de_DE")
+    }
+
+    @MainActor
+    func testPortugueseScreenshots() {
+        capture(language: "pt-BR", locale: "pt_BR")
+    }
+
+    @MainActor
     private func capture(language: String, locale: String) {
         let app = XCUIApplication()
         app.launchArguments = ["-resetState", "-skipSplash", "-noPreview", "-mockEngine", "-inMemoryStore", "-seedDemoData", "-skipOnboarding", "-forcePro",
