@@ -31,13 +31,13 @@ public struct ScoreGauge: View {
     public var body: some View {
         let verdict = WorthVerdict(score: score)
         ZStack {
-            Circle().stroke(Theme.surfaceMuted, lineWidth: size * 0.11)
+            Circle().stroke(Theme.line, lineWidth: size * 0.085)
             Circle()
                 .trim(from: 0, to: CGFloat(shown) / 10)
-                .stroke(verdict.tint, style: StrokeStyle(lineWidth: size * 0.11, lineCap: .round))
+                .stroke(verdict.tint, style: StrokeStyle(lineWidth: size * 0.085, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Text(shown, format: .number)
-                .font(.title2.weight(.bold))
+                .font(size < 56 ? Font.headline.weight(.semibold) : Font.title2.weight(.bold))
                 .monospacedDigit()
                 .contentTransition(.numericText(value: Double(shown)))
                 .minimumScaleFactor(0.5)
@@ -62,9 +62,12 @@ public struct ScoreGauge: View {
 
 public struct VerdictBadge: View {
     private let score: Int
+    private let isPlain: Bool
 
-    public init(score: Int) {
+    /// `isPlain` drops the tinted capsule, for places where the verdict is read inline.
+    public init(score: Int, isPlain: Bool = false) {
         self.score = score
+        self.isPlain = isPlain
     }
 
     public var body: some View {
@@ -76,17 +79,20 @@ public struct VerdictBadge: View {
         }
         .font(.caption.weight(.semibold))
         .foregroundStyle(verdict.tint)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 5)
-        .background(verdict.tint.opacity(0.13), in: .capsule)
+        .padding(.horizontal, isPlain ? 0 : 10)
+        .padding(.vertical, isPlain ? 0 : 5)
+        .background(isPlain ? Color.clear : verdict.tint.opacity(0.13), in: .capsule)
     }
 }
 
 public struct EngineBadge: View {
     private let kind: EngineKind
+    private let isPlain: Bool
 
-    public init(_ kind: EngineKind) {
+    /// `isPlain` shows it as a quiet line of text instead of a tinted capsule.
+    public init(_ kind: EngineKind, isPlain: Bool = false) {
         self.kind = kind
+        self.isPlain = isPlain
     }
 
     public var body: some View {
@@ -101,11 +107,11 @@ public struct EngineBadge: View {
             Image(systemName: isSample ? "testtube.2" : kind == .onDevice ? "iphone.gen3" : "cloud.fill")
                 .symbolEffect(.bounce, value: kind)
         }
-        .font(.caption.weight(.semibold))
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(isSample ? Theme.goldSoft : Theme.accentSoft, in: .capsule)
-        .foregroundStyle(isSample ? Theme.gold : Theme.accent)
+        .font(isPlain ? .footnote : .caption.weight(.semibold))
+        .padding(.horizontal, isPlain ? 0 : 10)
+        .padding(.vertical, isPlain ? 0 : 6)
+        .background(isPlain ? Color.clear : (isSample ? Theme.goldSoft : Theme.accentSoft), in: .capsule)
+        .foregroundStyle(isSample ? Theme.gold : (isPlain ? Theme.inkSecondary : Theme.accent))
         .accessibilityHint(Text(hint))
     }
 
@@ -127,18 +133,19 @@ public struct GoldenLineCard: View {
     }
 
     public var body: some View {
+        // A pull quote on the page itself: a thin amber rule and the line, with no card around it.
         VStack(alignment: .leading, spacing: 10) {
-            Label("Golden Line", systemImage: "sparkles")
-                .font(.caption.weight(.bold))
+            Label("Golden Line", systemImage: "sparkle")
+                .font(.footnote.weight(.medium))
                 .foregroundStyle(Theme.gold)
-                .symbolEffect(.bounce, value: barShown)
             HStack(spacing: 14) {
                 Capsule()
-                    .fill(LinearGradient(colors: [Theme.goldFill, Theme.accentFill], startPoint: .top, endPoint: .bottom))
-                    .frame(width: 4)
+                    .fill(Theme.goldFill)
+                    .frame(width: 3)
                     .scaleEffect(y: barShown || reduceMotion ? 1 : 0, anchor: .top)
                 RevealText(text, delay: 0.1)
-                    .font(.title2.weight(.semibold))
+                    .font(.title3.weight(.medium))
+                    .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .textSelection(.enabled)
@@ -146,7 +153,8 @@ public struct GoldenLineCard: View {
             .fixedSize(horizontal: false, vertical: true)
             .contentLanguage(language)
         }
-        .card()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .foregroundStyle(Theme.ink)
         .onAppear { withAnimation(Motion.gentle.delay(0.1)) { barShown = true } }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("summary.goldenLine")
@@ -156,9 +164,11 @@ public struct GoldenLineCard: View {
 /// Placeholder lines while content is on its way. Static by design: no shimmer loop.
 public struct SkeletonBlock: View {
     private let lines: Int
+    private let isFramed: Bool
 
-    public init(lines: Int = 3) {
+    public init(lines: Int = 3, isFramed: Bool = true) {
         self.lines = lines
+        self.isFramed = isFramed
     }
 
     public var body: some View {
@@ -171,8 +181,19 @@ public struct SkeletonBlock: View {
                     .entrance(index)
             }
         }
-        .card()
+        .padding(isFramed ? Theme.spacing : 0)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(OptionalCard(isOn: isFramed))
         .accessibilityHidden(true)
+    }
+}
+
+private struct OptionalCard: ViewModifier {
+    let isOn: Bool
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if isOn { content.raised() } else { content }
     }
 }
 
@@ -219,8 +240,16 @@ public struct FlowLayout: Layout {
     }
 }
 
+public enum ChipBarStyle: Sendable {
+    /// Solid blue for the chosen option, outlined capsules for the rest.
+    case prominent
+    /// A pale blue wash for the chosen option and plain text for the rest. For reading screens.
+    case quiet
+}
+
 /// A selectable capsule whose highlight slides between options.
 public struct ChipBar<Value: Hashable & Identifiable>: View {
+    private let style: ChipBarStyle
     private let values: [Value]
     private let selection: Value
     private let title: (Value) -> String
@@ -228,8 +257,9 @@ public struct ChipBar<Value: Hashable & Identifiable>: View {
     private let select: (Value) -> Void
     @Namespace private var namespace
 
-    public init(values: [Value], selection: Value, title: @escaping (Value) -> String,
+    public init(values: [Value], selection: Value, style: ChipBarStyle = .prominent, title: @escaping (Value) -> String,
                 symbol: @escaping (Value) -> String? = { _ in nil }, select: @escaping (Value) -> Void) {
+        self.style = style
         self.values = values
         self.selection = selection
         self.title = title
@@ -247,21 +277,28 @@ public struct ChipBar<Value: Hashable & Identifiable>: View {
                             select(value)
                         } label: {
                             HStack(spacing: 6) {
-                                if let name = symbol(value) {
+                                if style == .prominent, let name = symbol(value) {
                                     Image(systemName: name).symbolEffect(.bounce, value: isSelected)
                                 }
                                 Text(LocalizedStringKey(title(value)))
                             }
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
+                            .font(.subheadline.weight(style == .quiet && !isSelected ? .medium : .semibold))
+                            .foregroundStyle(foreground(isSelected))
                             .padding(.horizontal, 14)
                             .frame(minHeight: 44)
                             .background {
-                                if isSelected {
-                                    Capsule().fill(Theme.accentFill).matchedGeometryEffect(id: "selection", in: namespace)
-                                } else {
-                                    Capsule().fill(Theme.surface)
-                                        .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1))
+                                switch style {
+                                case .prominent:
+                                    if isSelected {
+                                        Capsule().fill(Theme.accentFill).matchedGeometryEffect(id: "selection", in: namespace)
+                                    } else {
+                                        Capsule().fill(Theme.surface)
+                                            .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1))
+                                    }
+                                case .quiet:
+                                    if isSelected {
+                                        Capsule().fill(Theme.accentSoft).matchedGeometryEffect(id: "selection", in: namespace)
+                                    }
                                 }
                             }
                         }
@@ -278,6 +315,13 @@ public struct ChipBar<Value: Hashable & Identifiable>: View {
             .onChange(of: selection) { _, value in
                 withAnimation(Motion.snappy) { proxy.scrollTo(value.id, anchor: .center) }
             }
+        }
+    }
+
+    private func foreground(_ isSelected: Bool) -> Color {
+        switch style {
+        case .prominent: isSelected ? Theme.onAccent : Theme.ink
+        case .quiet: isSelected ? Theme.accent : Theme.inkSecondary
         }
     }
 }

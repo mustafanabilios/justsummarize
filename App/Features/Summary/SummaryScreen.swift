@@ -49,7 +49,7 @@ struct SummaryScreen: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.spacing) {
+            VStack(alignment: .leading, spacing: 22) {
                 header.entrance(0)
                 if let rejob { status(for: rejob) }
                 SummaryContentView(partial: shownPartial, language: isRegenerating ? (rejob?.language ?? summary.languageCode) : summary.languageCode,
@@ -57,7 +57,7 @@ struct SummaryScreen: View {
                                    isStreaming: isRegenerating) {
                     ChipBar(values: SummaryMode.allCases,
                             selection: isRegenerating ? (rejob?.options.mode ?? summary.mode) : summary.mode,
-                            title: \.titleKey, symbol: { $0.symbol }) { regenerate(mode: $0, length: summary.length) }
+                            style: .quiet, title: \.titleKey, symbol: { $0.symbol }) { regenerate(mode: $0, length: summary.length) }
                         .disabled(isRegenerating)
                 }
             }
@@ -94,17 +94,19 @@ struct SummaryScreen: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             Text(verbatim: summary.title)
-                .font(.title.weight(.bold))
+                .font(.title2.weight(.semibold))
                 .foregroundStyle(Theme.ink)
+                .lineLimit(4)
                 .accessibilityAddTraits(.isHeader)
-            HStack(spacing: 12) {
-                EngineBadge(summary.engine)
+            HStack(spacing: 16) {
+                EngineBadge(summary.engine, isPlain: true)
                 if let url = summary.sourceURL {
                     Link(destination: url) {
-                        Label(url.host ?? localized("Source"), systemImage: "arrow.up.forward.square")
-                            .font(.caption.weight(.semibold))
+                        Label(url.host ?? localized("Source"), systemImage: "arrow.up.forward")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.inkSecondary)
                             .lineLimit(1)
                     }
                     .frame(minHeight: 44)
@@ -127,50 +129,52 @@ struct SummaryScreen: View {
         }
     }
 
+    /// One quiet glass bar for the five actions, instead of five separate tiles.
     private var actionBar: some View {
-        GlassEffectContainer(spacing: 8) {
-            HStack(spacing: 8) {
-                action("Ask", symbol: "bubble.left.and.text.bubble.right") { sheet = .ask }
-                    .accessibilityIdentifier("summary.ask")
-                action("Flashcards", symbol: "rectangle.on.rectangle.angled") {
-                    sheet = .flashcards
-                }
-                action("Share Card", symbol: "square.and.arrow.up.on.square") { sheet = .shareCard }
-                Menu {
-                    ShareLink(item: plainText) { Label("Share as text", systemImage: "text.alignleft") }
-                    ShareLink(item: markdown) { Label("Share as Markdown", systemImage: "number") }
-                    Button("Export PDF", systemImage: "doc.richtext") { exportPDF() }
-                } label: {
-                    actionLabel("Export", symbol: "square.and.arrow.up")
-                }
-                action(didCopy ? "Copied" : "Copy", symbol: didCopy ? "checkmark" : "doc.on.doc") { copy() }
+        HStack(spacing: 0) {
+            action("Ask", symbol: "bubble.left.and.text.bubble.right") { sheet = .ask }
+                .accessibilityIdentifier("summary.ask")
+            action("Flashcards", symbol: "rectangle.on.rectangle.angled") {
+                sheet = .flashcards
             }
+            action("Share Card", symbol: "square.and.arrow.up.on.square") { sheet = .shareCard }
+            Menu {
+                ShareLink(item: plainText) { Label("Share as text", systemImage: "text.alignleft") }
+                ShareLink(item: markdown) { Label("Share as Markdown", systemImage: "number") }
+                Button("Export PDF", systemImage: "doc.richtext") { exportPDF() }
+            } label: {
+                actionLabel("Export", symbol: "square.and.arrow.up")
+            }
+            action(didCopy ? "Copied" : "Copy", symbol: didCopy ? "checkmark" : "doc.on.doc", tint: didCopy ? Theme.accent : Theme.inkSecondary) { copy() }
         }
-        .padding(.horizontal, 10)
+        .padding(.horizontal, 6)
+        .glassSurface(Capsule(), interactive: false)
+        .padding(.horizontal, 16)
         .padding(.bottom, 6)
         .sensoryFeedback(.success, trigger: copies)
         .disabled(isRegenerating)
     }
 
-    private func action(_ title: LocalizedStringKey, symbol: String, perform: @escaping () -> Void) -> some View {
-        Button(action: perform) { actionLabel(title, symbol: symbol) }
-            .buttonStyle(PressableButtonStyle(scale: 0.88))
+    private func action(_ title: LocalizedStringKey, symbol: String, tint: Color = Theme.inkSecondary,
+                        perform: @escaping () -> Void) -> some View {
+        Button(action: perform) { actionLabel(title, symbol: symbol, tint: tint) }
+            .buttonStyle(PressableButtonStyle(scale: 0.9))
     }
 
-    private func actionLabel(_ title: LocalizedStringKey, symbol: String) -> some View {
-        VStack(spacing: 4) {
+    private func actionLabel(_ title: LocalizedStringKey, symbol: String, tint: Color = Theme.inkSecondary) -> some View {
+        VStack(spacing: 3) {
             Image(systemName: symbol)
-                .font(.title3)
-                .frame(height: 24)
+                .font(.body)
+                .frame(height: 22)
                 .contentTransition(.symbolEffect(.replace))
             Text(title)
-                .font(.caption2.weight(.semibold))
+                .font(.caption2)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
         }
-        .frame(maxWidth: .infinity, minHeight: 56)
-        .foregroundStyle(Theme.ink)
-        .glassSurface(RoundedRectangle(cornerRadius: 18), interactive: true)
+        .frame(maxWidth: .infinity, minHeight: 54)
+        .foregroundStyle(tint)
+        .contentShape(.rect)
     }
 
     @ToolbarContentBuilder
@@ -183,7 +187,7 @@ struct SummaryScreen: View {
                 Image(systemName: summary.isFavorite ? "heart.fill" : "heart")
                     .symbolEffect(.bounce.up, value: summary.isFavorite)
                     .contentTransition(.symbolEffect(.replace))
-                    .foregroundStyle(summary.isFavorite ? Theme.favorite : Theme.accent)
+                    .foregroundStyle(summary.isFavorite ? Theme.favorite : Theme.inkSecondary)
             }
             .accessibilityLabel(summary.isFavorite ? "Remove from favorites" : "Add to favorites")
             .sensoryFeedback(.impact, trigger: summary.isFavorite)
@@ -198,6 +202,7 @@ struct SummaryScreen: View {
                 Button("Delete", systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
             } label: {
                 Image(systemName: "ellipsis.circle")
+                    .foregroundStyle(Theme.inkSecondary)
             }
             .accessibilityLabel("More")
         }
