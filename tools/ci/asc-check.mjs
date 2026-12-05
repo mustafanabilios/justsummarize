@@ -4,9 +4,14 @@ import { appendFileSync } from "node:fs";
 
 const APP_ID = "6758664118";
 const EXPECTED = ["credits50", "credits100", "credits200"].map((p) => `com.vibecode.gistaudio.ancrms.${p}`);
-const { ASC_KEY_ID: kid, ASC_ISSUER_ID: iss, ASC_KEY_P8: raw } = process.env;
-if (!kid || !iss || !raw) throw new Error("ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 are required");
-const pem = raw.includes("BEGIN PRIVATE KEY") ? raw : Buffer.from(raw, "base64").toString("utf8");
+const { ASC_KEY_ID: kid, ASC_ISSUER_ID: iss } = process.env;
+// Either secret name works: ASC_PRIVATE_KEY (ios.yml) or ASC_KEY_P8 (testflight.yml), as PEM or base64.
+const raw = (process.env.ASC_PRIVATE_KEY || process.env.ASC_KEY_P8 || "").replace(/\r\n/g, "\n").replace(/\\n/g, "\n").trim();
+if (!kid || !iss || !raw) throw new Error("ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY (or ASC_KEY_P8) are required");
+let pem = raw.includes("PRIVATE KEY-----") ? raw : Buffer.from(raw, "base64").toString("utf8");
+// Rebuild the PEM line breaks, in case the secret was pasted as one line.
+const parts = pem.match(/-----BEGIN ([A-Z ]*PRIVATE KEY)-----([\s\S]*)-----END \1-----/);
+if (parts) pem = `-----BEGIN ${parts[1]}-----\n${parts[2].replace(/\s+/g, "").match(/.{1,64}/g).join("\n")}\n-----END ${parts[1]}-----\n`;
 
 const b64 = (data) => Buffer.from(data).toString("base64url");
 const now = Math.floor(Date.now() / 1000);
