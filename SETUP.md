@@ -47,19 +47,10 @@ to see the whole interface with deterministic output.
   with a modified app could get more than they paid for, up to those caps.
 - Subscribers from version 2 (RevenueCat entitlement `pro`) keep unlimited use and never see credits.
 
-### Preview access
-
-`PREVIEW_ACCESS = YES` in `Config/Base.xcconfig` lets you try the whole app before the store exists:
-
-- The credit store shows the planned prices; **buying adds the credits and charges nothing**.
-- The **You** page gains *Preview tools*: Add 50 test credits, Use up all credits (to see the store), Sample
-  engine, Add sample summaries, Show the welcome tour again.
-- Preview builds keep a separate ledger, so test credits are never seen by a store install.
-- With neither Apple Intelligence nor a cloud URL, a **sample engine** stands in. Its results are labelled
-  "Sample, not real AI". Real summaries need an Apple Intelligence iPhone or your deployed Worker (section 7).
-
-An install that comes from the App Store ignores the flag, but **set it to `NO` before you submit**:
-uncomment that line in your `Config.xcconfig`, or change it in `Base.xcconfig`.
+### No preview mode
+Every build is the real app: real AI (Apple Intelligence on the device, or the Worker), real prices and real
+purchases (free sandbox purchases in TestFlight). There are no test credits, sample engine or preview tools.
+UI tests alone use a sample engine, through the `-mockEngine` launch argument, which customers can't set.
 
 ### Onboarding at a glance
 
@@ -130,15 +121,15 @@ to App Store Connect under the **same bundle ID as the old app: `com.vibecode.gi
 | `ASC_KEY_P8` | The whole text of `AuthKey_XXXX.p8` (or its base64) | yes |
 | `CLOUD_BASE_URL` | Worker URL, normal form `https://name.subdomain.workers.dev` | no: without it cloud summaries and YouTube are off |
 | `REVENUECAT_API_KEY` | Public Apple key `appl_…` | no: without it purchases are off |
-| `GEMINI_API_KEY` | Gemini key for **testing only**: the app calls Google directly, with no Worker. Ignored in App Store installs, but the key is inside the build and can be extracted, so use a key with a spending cap and delete this secret before you release | no |
-| `GEMINI_MODEL` | Optional model name, default `gemini-3.5-flash-lite` | no |
-| `SUPPORT_EMAIL` | Support address | no |
-| `PRIVACY_POLICY_URL` | `https://…` | no |
+| `SUPPORT_EMAIL` | Support address, shown in the app and on the Worker's /privacy and /support pages | recommended |
+| `PRIVACY_POLICY_URL` / `SUPPORT_URL` | Only to override the Worker's own /privacy and /support pages | no |
+
+The Worker address normally lives in `Config/Base.xcconfig` (it is public, not a secret); the `CLOUD_BASE_URL`
+secret only overrides it.
 
 ### Each beta
 1. GitHub > **Actions > TestFlight > Run workflow**. Leave *build number* empty (a UTC timestamp such as `2612031645`
-   is used, always higher than earlier builds). *PREVIEW_ACCESS* `YES` keeps "Start free" and free test credits for
-   testers (TestFlight is not a production install, so the flag applies there); choose `NO` for the build you submit.
+   is used, always higher than earlier builds). The same build can be submitted for review.
 2. After 10 to 30 minutes the build appears in App Store Connect > **TestFlight**. Export compliance is already
    answered (`ITSAppUsesNonExemptEncryption = NO`).
 3. Internal testers (up to 100 team members): add them to an internal group, and they get every build.
@@ -233,15 +224,31 @@ Local purchase testing: the scheme already points at `Config/Products.storekit`.
 
 The file is git-ignored. No secret belongs in the app.
 
-## 7. Cloudflare Worker and Gemini
+## 7. Server: Cloudflare Worker and Gemini (from a phone)
 
-1. Create an API key in Google AI Studio on a project **with billing enabled**. On the free tier Google may use prompts to improve its products, which would make the app's consent text untrue.
-2. Set a budget alert and quota cap on that Google project.
-3. Deploy as described in `backend/README.md`.
+The Worker does cloud summaries, questions and flashcards, the YouTube fallback, and serves the privacy policy and
+support page (`/privacy`, `/support`) that the app and App Store Connect link to.
 
-**Cost estimate** (check current prices): `gemini-3.5-flash-lite` is about $0.30 per million input tokens and $2.50 per million output tokens, so a typical cloud summary (about 4k tokens in, 700 out) is about $0.003. 1,000 cloud summaries a month is about $3. On-device summaries cost nothing. Gemini 2.5 Flash-Lite, named in the original plan, is closed to new projects. `gemini-3.1-flash-lite` is cheaper but may be shut down as early as May 2027.
+1. **Gemini key**: Google AI Studio > Get API key, on a project **with billing enabled** (on the free tier Google may use
+   prompts to improve its products, which would make the app's consent text untrue). Set a budget alert and a quota cap.
+   Repository secret `GEMINI_API_KEY`.
+2. **Cloudflare** (free account, dash.cloudflare.com):
+   - Open **Workers & Pages** once and accept the `workers.dev` subdomain it offers.
+   - Copy the **Account ID** (Workers & Pages overview, right side): secret `CLOUDFLARE_ACCOUNT_ID`.
+   - My Profile > **API Tokens** > Create Token > template **Edit Cloudflare Workers** > Account Resources: your
+     account > Zone Resources: All zones > Create: secret `CLOUDFLARE_API_TOKEN`.
+3. Optional secrets: `SUPPORT_EMAIL`; `REVENUECAT_SECRET_KEY` (RevenueCat secret key `sk_…`, lets the server give v2
+   subscribers their higher daily limit).
+4. GitHub > Actions > **backend-deploy** > Run workflow. It creates the KV namespace, deploys, stores the secrets and
+   tests the live Worker (summaries in English and Arabic, questions, flashcards, pages, YouTube). The run summary shows
+   the Worker address; put it in `Config/Base.xcconfig` as `CLOUD_BASE_URL = https:/$()/…`.
+5. Actions > **release-check** (read-only) reports the in-app purchases, versions and builds in App Store Connect, and
+   tests the Worker again.
 
-Cloudflare: free while under 1,000 KV writes a day (about 300 cloud requests); then Workers Paid, $5 a month.
+**Cost estimate** (check current prices): `gemini-3.5-flash-lite` is about $0.30 per million input tokens and $2.50 per million output tokens, so a typical cloud summary (about 4k tokens in, 700 out) is about $0.003. 1,000 cloud summaries a month is about $3. On-device summaries cost nothing.
+
+Cloudflare: the free plan allows 1,000 KV writes a day (about 300 cloud requests). Past that the daily limits stop
+being counted but the service keeps working; the Gemini quota cap is the backstop. Workers Paid ($5 a month) lifts it.
 
 ## 8. Icon, logo and colours
 
@@ -268,7 +275,7 @@ Add the captions from `AppStore/screenshots-captions.md` in your design tool.
 3. Check that a current subscriber is recognized (the You page then says the subscription is active). The old app must have used the same RevenueCat app; with anonymous IDs, tap "Restore an earlier subscription".
 
 ## 11. Before you press Submit
-- [ ] `PREVIEW_ACCESS = NO`; the credit store shows real prices and a real purchase sheet.
+- [ ] **release-check** passes: three credit packs exist (Ready to Submit or Approved), privacy policy URL set, Worker smoke test all PASS.
 - [ ] Icon checked on a device in light, dark and tinted appearance.
 - [ ] `Config.xcconfig` filled; a cloud summary works on a device; Arabic text goes to the cloud after consent.
 - [ ] An on-device summary works on an Apple Intelligence iPhone in airplane mode.

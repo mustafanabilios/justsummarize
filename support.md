@@ -2,7 +2,7 @@
 
 Email: SUPPORT_EMAIL
 
-**Do I need an account?** No.
+**Do I need an account?** No. Sign in with Apple is optional; it only keeps your library in sync through your own iCloud.
 
 **Why does it ask about cloud processing?** Your iPhone may not support Apple Intelligence, or the language (such as Arabic) is not supported on the device. Nothing is sent until you allow it.
 
@@ -32,7 +32,7 @@ Email: SUPPORT_EMAIL
 
 البريد: SUPPORT_EMAIL
 
-**هل أحتاج إلى حساب؟** لا.
+**هل أحتاج إلى حساب؟** لا. تسجيل الدخول عبر Apple اختياري، ويفيد فقط في مزامنة مكتبتك عبر iCloud الخاص بك.
 
 **لماذا يسألني عن المعالجة السحابية؟** قد لا يدعم هاتفك Apple Intelligence، أو لا تكون اللغة (مثل العربية) مدعومة على الجهاز. لا يُرسل شيء قبل موافقتك.
 

@@ -9,12 +9,6 @@ on:
         description: "Build number (empty = UTC timestamp yymmddHHMM, always higher than the last one)"
         required: false
         default: ""
-      preview_access:
-        description: "PREVIEW_ACCESS: YES shows 'Start free' and free test credits (beta); NO for the release build"
-        required: true
-        default: "YES"
-        type: choice
-        options: ["YES", "NO"]
 
 concurrency:
   group: testflight
@@ -64,26 +58,20 @@ jobs:
         env:
           CLOUD_BASE_URL: ${{ secrets.CLOUD_BASE_URL }}
           REVENUECAT_API_KEY: ${{ secrets.REVENUECAT_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           SUPPORT_EMAIL: ${{ secrets.SUPPORT_EMAIL }}
           PRIVACY_POLICY_URL: ${{ secrets.PRIVACY_POLICY_URL }}
-          PREVIEW_ACCESS: ${{ inputs.preview_access }}
+          SUPPORT_URL: ${{ secrets.SUPPORT_URL }}
         run: |
-          # In xcconfig "//" starts a comment, so https:// is written https:/$()/
+          # Only values that are set are written, so the defaults in Base.xcconfig (such as the
+          # Worker address) stay in force. In xcconfig "//" starts a comment: https:/$()/
           esc() { printf '%s' "$1" | sed 's#://#:/$()/#'; }
-          {
-            echo "CLOUD_BASE_URL = $(esc "$CLOUD_BASE_URL")"
-            echo "REVENUECAT_API_KEY = $REVENUECAT_API_KEY"
-            echo "GEMINI_API_KEY = $GEMINI_API_KEY"
-            echo "GEMINI_MODEL = $GEMINI_MODEL"
-            echo "SUPPORT_EMAIL = $SUPPORT_EMAIL"
-            echo "PRIVACY_POLICY_URL = $(esc "$PRIVACY_POLICY_URL")"
-            echo "PREVIEW_ACCESS = $PREVIEW_ACCESS"
-          } > Config/Config.xcconfig
-          [ -n "$CLOUD_BASE_URL" ] || echo "::warning::CLOUD_BASE_URL is not set: cloud summaries and YouTube are off in this build."
+          : > Config/Config.xcconfig
+          for name in CLOUD_BASE_URL REVENUECAT_API_KEY SUPPORT_EMAIL PRIVACY_POLICY_URL SUPPORT_URL; do
+            value="${!name}"
+            if [ -n "$value" ]; then echo "$name = $(esc "$value")" >> Config/Config.xcconfig; fi
+          done
+          grep -qs '^CLOUD_BASE_URL = .' Config/Base.xcconfig Config/Config.xcconfig || echo "::warning::No CLOUD_BASE_URL: cloud summaries and YouTube are off in this build."
           [ -n "$REVENUECAT_API_KEY" ] || echo "::warning::REVENUECAT_API_KEY is not set: purchases are off in this build."
-
       - name: Build number
         env:
           INPUT_BUILD: ${{ inputs.build_number }}

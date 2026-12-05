@@ -1,6 +1,7 @@
 import Foundation
 
-/// Deterministic output for previews, UI tests, and Simulators without Apple Intelligence.
+/// Deterministic output for UI tests and screenshots only (the `-mockEngine` launch argument).
+/// Customers can never reach it: iOS apps can't be launched with arguments outside Xcode.
 public struct MockEngine: SummarizationEngine {
     public var kind: EngineKind { .onDevice }
     private let delay: Duration
@@ -12,17 +13,7 @@ public struct MockEngine: SummarizationEngine {
     /// Set by UI tests and screenshot capture.
     public static var isTestRun: Bool { CommandLine.arguments.contains("-mockEngine") }
 
-    public static let previewKey = "preview.sampleEngine"
-
-    /// In a preview build with neither Apple Intelligence nor a server, the sample engine
-    /// stands in so every screen can still be tried. It is labelled as not real AI.
-    public static var isPreviewSample: Bool {
-        guard AppConfig.isPreviewBuild else { return false }
-        if let chosen = SharedContainer.defaults.object(forKey: previewKey) as? Bool { return chosen }
-        return AppConfig.cloudBaseURL == nil && DeviceModel.status != .available
-    }
-
-    public static var isRequested: Bool { isTestRun || isPreviewSample }
+    public static var isRequested: Bool { isTestRun }
 
     public func summarize(_ request: SummarizeRequest) -> AsyncThrowingStream<EngineEvent, any Error> {
         let delay = delay
@@ -52,7 +43,7 @@ public struct MockEngine: SummarizationEngine {
             .map { $0.trimmingCharacters(in: .whitespaces) }.filter { $0.count > 20 }
         let first = sentences.first ?? String(request.document.text.prefix(120))
         return SummaryResult(goldenLine: first + ".", worthScore: min(10, 4 + sentences.count % 6),
-                             worthReason: isTestRun ? "Sample score from the test engine." : localized("Sample result: this preview isn’t using real AI."),
+                             worthReason: "Sample score from the test engine.",
                              summary: sentences.prefix(3).joined(separator: ". ") + ".",
                              keyPoints: Array(sentences.dropFirst().prefix(4)), keyTerms: ["Sample"])
     }

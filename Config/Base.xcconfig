@@ -1,15 +1,13 @@
 // Project-wide build values. Secrets never belong here.
-// Copy Config.example.xcconfig to Config.xcconfig (git-ignored) and fill it in.
+// Config.xcconfig (git-ignored, written by CI from GitHub secrets) overrides any value below.
+// "//" starts a comment in xcconfig files, so URLs are written https:/$()/example.com
+
+// The deployed Cloudflare Worker (backend/). It is a public address, not a secret.
 CLOUD_BASE_URL =
 REVENUECAT_API_KEY =
-GEMINI_API_KEY =
-GEMINI_MODEL =
 SUPPORT_EMAIL =
+// Default to the pages the Worker serves at /privacy and /support.
 PRIVACY_POLICY_URL =
-
-// Preview access: the paywall offers "Start free", which unlocks the app without a
-// purchase, so it can be tried before the products exist. Set to NO before releasing.
-// (An App Store install ignores it either way.)
-PREVIEW_ACCESS = YES
+SUPPORT_URL =
 
 #include? "Config.xcconfig"

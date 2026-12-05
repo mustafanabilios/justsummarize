@@ -13,7 +13,7 @@ so credits you bought aren't lost. Your device backups may include this data, un
 ## When something leaves your device
 - **Cloud summaries, questions and flashcards** (only after you allow it, for example for Arabic or on iPhones without Apple Intelligence): the text being processed, its title, the mode and language, a random install ID and your anonymous purchase ID go to our server, which passes the text to **Google Gemini** to produce the result.
   We do not store or log this content. We use Google's paid service, under which it is not used to train Google's models. Google may keep it for a limited period (currently 55 days) to detect abuse.
-- **YouTube** (after you allow cloud processing): the video's ID goes to our server, which reads the public captions as text. No video or audio is downloaded.
+- **YouTube**: your iPhone reads the video's public captions as text, directly from YouTube. If that fails, and you have allowed cloud processing, the video's ID goes to our server, which reads the captions instead. No video or audio is downloaded.
 - **Web links**: your iPhone loads the page directly, so that website sees an ordinary visit.
 - **Speech to text**: recordings are transcribed on the device where possible. For some languages, including Arabic on many devices, Apple's speech recognition service processes the audio under Apple's privacy policy. We never receive your audio.
 - **Sign in with Apple (optional)**: Apple tells the app a private user ID and, the first time, your name and email if you share them. They stay on your iPhone. We do not receive them and have no account database.
@@ -49,7 +49,7 @@ We will update this page and its date when the policy changes.
 ## متى يغادر شيء جهازك
 - **التلخيص والأسئلة والبطاقات السحابية** (بعد موافقتك فقط، مثلًا للغة العربية أو للأجهزة التي لا تدعم Apple Intelligence): يُرسل النص المطلوب معالجته وعنوانه والنمط واللغة ومعرّف تثبيت عشوائي ومعرّف مشتريات مجهول إلى خادمنا، الذي يمرّر النص إلى **Google Gemini** لإنتاج النتيجة.
   نحن لا نخزّن هذا المحتوى ولا نسجّله. نستخدم خدمة Google المدفوعة التي لا يُستخدم المحتوى فيها لتدريب نماذجها، وقد تحتفظ Google به مدة محدودة (55 يومًا حاليًا) لرصد إساءة الاستخدام.
-- **يوتيوب** (بعد موافقتك على المعالجة السحابية): يُرسل معرّف الفيديو إلى خادمنا ليقرأ الترجمات العامة كنص. لا يُنزَّل أي فيديو أو صوت.
+- **يوتيوب**: يقرأ هاتفك الترجمات العامة للفيديو كنص مباشرة من يوتيوب. وإن تعذّر ذلك وكنت قد وافقت على المعالجة السحابية، يُرسل معرّف الفيديو إلى خادمنا ليقرأ الترجمات بدلًا منه. لا يُنزَّل أي فيديو أو صوت.
 - **روابط الويب**: يفتح هاتفك الصفحة مباشرة، فيراها الموقع كزيارة عادية.
 - **تحويل الكلام إلى نص**: يتم على الجهاز متى أمكن. وفي بعض اللغات، ومنها العربية على كثير من الأجهزة، تعالج خدمة Apple للتعرّف على الكلام الصوتَ وفق سياسة خصوصية Apple. نحن لا نستلم صوتك أبدًا.
 - **تسجيل الدخول عبر Apple (اختياري)**: تعطي Apple التطبيق معرّف مستخدم خاصًّا، وفي أول مرة اسمك وبريدك إن شاركتهما. تبقى على هاتفك ولا نستلمها، وليس لدينا قاعدة بيانات حسابات.

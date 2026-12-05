@@ -57,16 +57,12 @@
 	<string>Turn your recordings into text. Some languages, including Arabic, may be processed by Apple’s speech service.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose photos of pages to summarize.</string>
-	<key>PREVIEW_ACCESS</key>
-	<string>$(PREVIEW_ACCESS)</string>
 	<key>CLOUD_BASE_URL</key>
 	<string>$(CLOUD_BASE_URL)</string>
-	<key>GEMINI_API_KEY</key>
-	<string>$(GEMINI_API_KEY)</string>
-	<key>GEMINI_MODEL</key>
-	<string>$(GEMINI_MODEL)</string>
 	<key>REVENUECAT_API_KEY</key>
 	<string>$(REVENUECAT_API_KEY)</string>
+	<key>SUPPORT_URL</key>
+	<string>$(SUPPORT_URL)</string>
 	<key>SUPPORT_EMAIL</key>
 	<string>$(SUPPORT_EMAIL)</string>
 	<key>PRIVACY_POLICY_URL</key>

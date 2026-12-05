@@ -67,12 +67,11 @@ public struct KeychainCreditStorage: CreditStorage {
     }
 }
 
-/// Preview builds keep a ledger of their own, so test credits never reach a store install.
+/// The Keychain copy survives reinstalls; the defaults copy is read by the extension.
 private struct CreditVault: CreditStorage {
     private var current: MirroredCreditStorage {
-        let suffix = AppConfig.isPreviewBuild ? ".preview" : ""
-        return MirroredCreditStorage(durable: KeychainCreditStorage(account: "ledger" + suffix),
-                                     mirror: DefaultsCreditStorage(defaults: SharedContainer.defaults, key: "credits.state" + suffix))
+        MirroredCreditStorage(durable: KeychainCreditStorage(account: "ledger"),
+                              mirror: DefaultsCreditStorage(defaults: SharedContainer.defaults, key: "credits.state"))
     }
 
     func read() -> CreditState? { current.read() }

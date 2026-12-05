@@ -20,8 +20,6 @@ final class PurchasesService {
     private(set) var lastFill: Int
     /// A version 2 subscriber: summaries never use credits.
     private(set) var isUnlimited: Bool
-    /// A preview build, in which packs can be tried without paying.
-    private(set) var canPreview = AppConfig.isPreviewBuild
     private(set) var products: [CreditPack: StoreProduct] = [:]
     private(set) var isLoading = false
 
@@ -47,11 +45,9 @@ final class PurchasesService {
         isUnlimited = ledger.isUnlimited || LaunchArguments.has("-forcePro")
     }
 
-    /// The store's price, or the planned US price while a preview build has no store.
+    /// The store's localized price.
     func price(of pack: CreditPack) -> String? {
-        if let product = products[pack] { return product.localizedPriceString }
-        guard canPreview else { return nil }
-        return pack.plannedPriceUSD.formatted(.currency(code: "USD"))
+        products[pack]?.localizedPriceString
     }
 
     /// The price of one summary in a pack, for comparing packs.
@@ -60,23 +56,12 @@ final class PurchasesService {
             formatter.maximumFractionDigits = 3
             return formatter.string(from: (product.price / Decimal(pack.credits)) as NSDecimalNumber)
         }
-        guard canPreview else { return nil }
-        return (pack.plannedPriceUSD / Decimal(pack.credits)).formatted(.currency(code: "USD").precision(.fractionLength(3)))
+        return nil
     }
 
     var hasPrices: Bool { CreditPack.allCases.allSatisfy { price(of: $0) != nil } }
 
-    private func closePreviewForStoreInstalls() async {
-        guard AppConfig.isPreviewConfigured else { return }
-        let isStore = await PreviewGate.isStoreInstall()
-        AppConfig.blockPreview(isStore)
-        canPreview = AppConfig.isPreviewBuild
-        // A store install switches to the real ledger.
-        reload()
-    }
-
     func start() async {
-        await closePreviewForStoreInstalls()
         guard let key = AppConfig.revenueCatAPIKey else { return }
         if !Purchases.isConfigured {
             Purchases.configure(with: Configuration.Builder(withAPIKey: key).build())
@@ -105,14 +90,7 @@ final class PurchasesService {
     }
 
     func buy(_ pack: CreditPack) async throws -> Outcome {
-        guard let product = products[pack] else {
-            // A preview build without a store: the pack is added so the flow can be tried.
-            guard canPreview else { throw AppError.serverUnavailable }
-            try await Task.sleep(for: .milliseconds(700))
-            ledger.grant(pack, transactionID: "preview-\(UUID().uuidString)")
-            reload()
-            return .added(pack.credits)
-        }
+        guard let product = products[pack] else { throw AppError.storeUnavailable }
         do {
             let result = try await Purchases.shared.purchase(product: product)
             if result.userCancelled { return .cancelled }
@@ -140,14 +118,6 @@ final class PurchasesService {
         ledger.reconcile(info.nonSubscriptions.map {
             CreditPurchase(productID: $0.productIdentifier, transactionID: $0.storeTransactionIdentifier, date: $0.purchaseDate)
         })
-        reload()
-    }
-
-    // MARK: Preview tools
-
-    func setPreviewBalance(_ value: Int) {
-        guard canPreview else { return }
-        ledger.setBalance(value)
         reload()
     }
 }

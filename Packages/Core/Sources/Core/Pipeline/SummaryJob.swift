@@ -213,7 +213,7 @@ public final class SummaryJob: Identifiable {
         phase = .summarizing
         engineKind = kind
         let result: SummaryResult
-        if isDemo, let prebaked, MockEngine.isPreviewSample || (!MockEngine.isTestRun && route.decision != .onDevice) {
+        if isDemo, let prebaked, !MockEngine.isTestRun, route.decision != .onDevice {
             result = try await replay(prebaked)
         } else {
             let engine = try EngineProvider.engine(kind, settings: settings)

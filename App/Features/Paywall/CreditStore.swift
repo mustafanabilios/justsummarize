@@ -195,9 +195,7 @@ struct CreditStore: View {
                         .frame(minHeight: 44)
                 }
             } else {
-                Text(purchases.canPreview && purchases.products.isEmpty
-                     ? "Preview build: buying adds the credits and charges nothing."
-                     : "One-time purchase. No subscription. Credits never expire.")
+                Text("One-time purchase. No subscription. Credits never expire.")
                     .font(.caption)
                     .foregroundStyle(Theme.inkSecondary)
                     .multilineTextAlignment(.center)

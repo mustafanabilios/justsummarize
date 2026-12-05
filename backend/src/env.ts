@@ -16,6 +16,7 @@ export interface Env {
   PRO_ASK_DAILY?: string;
   IP_DAILY?: string;
   GLOBAL_DAILY?: string;
+  SUPPORT_EMAIL?: string;
 }
 
 /** An error whose `code` the app understands (see CloudErrorMapper in CloudContract.swift). */

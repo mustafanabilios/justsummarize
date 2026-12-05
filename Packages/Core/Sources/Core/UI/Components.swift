@@ -96,28 +96,18 @@ public struct EngineBadge: View {
     }
 
     public var body: some View {
-        let isSample = MockEngine.isPreviewSample
         Label {
-            if isSample {
-                Text("Sample, not real AI")
-            } else {
-                Text(kind == .onDevice ? "On-device" : "Cloud")
-            }
+            Text(kind == .onDevice ? "On-device" : "Cloud")
         } icon: {
-            Image(systemName: isSample ? "testtube.2" : kind == .onDevice ? "iphone.gen3" : "cloud.fill")
+            Image(systemName: kind == .onDevice ? "iphone.gen3" : "cloud.fill")
                 .symbolEffect(.bounce, value: kind)
         }
         .font(isPlain ? .footnote : .caption.weight(.semibold))
         .padding(.horizontal, isPlain ? 0 : 10)
         .padding(.vertical, isPlain ? 0 : 6)
-        .background(isPlain ? Color.clear : (isSample ? Theme.goldSoft : Theme.accentSoft), in: .capsule)
-        .foregroundStyle(isSample ? Theme.gold : (isPlain ? Theme.inkSecondary : Theme.accent))
-        .accessibilityHint(Text(hint))
-    }
-
-    private var hint: LocalizedStringKey {
-        if MockEngine.isPreviewSample { return "A built-in sample for previewing the app." }
-        return kind == .onDevice ? "Your text never left this iPhone." : "Processed by our secure server."
+        .background(isPlain ? Color.clear : Theme.accentSoft, in: .capsule)
+        .foregroundStyle(isPlain ? Theme.inkSecondary : Theme.accent)
+        .accessibilityHint(Text(kind == .onDevice ? "Your text never left this iPhone." : "Processed by our secure server."))
     }
 }
 

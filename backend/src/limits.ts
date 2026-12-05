@@ -20,12 +20,23 @@ export function number(value: string | undefined, fallback: number): number {
   return Number.isFinite(n) && n >= 0 && value !== "" && value !== undefined ? n : fallback;
 }
 
+// Counting must never take the service down: if KV can't be read or written (an outage, or the free
+// plan's daily write quota), the request goes through uncounted. The provider's spending cap is the backstop.
 async function read(env: Env, key: string): Promise<Counter> {
-  return (await env.LIMITS.get<Counter>(key, "json")) ?? { n: 0 };
+  try {
+    return (await env.LIMITS.get<Counter>(key, "json")) ?? { n: 0 };
+  } catch {
+    return { n: 0 };
+  }
 }
 
-const write = (env: Env, key: string, value: Counter) =>
-  env.LIMITS.put(key, JSON.stringify(value), { expirationTtl: DAY_TTL });
+async function write(env: Env, key: string, value: Counter): Promise<void> {
+  try {
+    await env.LIMITS.put(key, JSON.stringify(value), { expirationTtl: DAY_TTL });
+  } catch {
+    console.log("limits write failed");
+  }
+}
 
 /** Hashes the address so raw IPs are never stored. */
 async function digest(text: string): Promise<string> {
@@ -75,7 +86,7 @@ export async function reserve(
 export async function isPro(env: Env, appUserId: string | undefined): Promise<boolean> {
   if (!appUserId || !env.REVENUECAT_API_KEY) return false;
   const key = `rc:${appUserId}`;
-  const cached = await env.LIMITS.get(key);
+  const cached = await env.LIMITS.get(key).catch(() => null);
   if (cached !== null) return cached === "1";
   let active = false;
   try {
@@ -94,6 +105,6 @@ export async function isPro(env: Env, appUserId: string | undefined): Promise<bo
     return false;
   }
   // A short negative cache lets a brand-new purchase take effect quickly.
-  await env.LIMITS.put(key, active ? "1" : "0", { expirationTtl: active ? 3600 : 60 });
+  await env.LIMITS.put(key, active ? "1" : "0", { expirationTtl: active ? 3600 : 60 }).catch(() => undefined);
   return active;
 }

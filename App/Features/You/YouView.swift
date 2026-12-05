@@ -14,9 +14,6 @@ struct YouView: View {
     @State private var isManaging = false
     @State private var restoreMessage: String?
     @State private var isRestoring = false
-    @State private var isSampling = MockEngine.isPreviewSample
-    @State private var seeded = 0
-    @State private var testCredits = 0
 
     private var storeURL: URL? { URL(string: "https://apps.apple.com/app/id\(AppConfig.appStoreID)") }
 
@@ -32,7 +29,6 @@ struct YouView: View {
 
                 AccountSection()
 
-                if model.purchases.canPreview { previewTools }
 
                 Section {
                     if model.isUnlimited {
@@ -98,6 +94,8 @@ struct YouView: View {
                     Link("Terms of Use", destination: AppConfig.termsURL)
                     if let email = AppConfig.supportEmail, let url = URL(string: "mailto:\(email)") {
                         Link("Contact support", destination: url)
+                    } else if let support = AppConfig.supportURL {
+                        Link("Contact support", destination: support)
                     }
                     Button("Rate JustSummarize") {
                         if let url = storeURL.flatMap({ URL(string: $0.absoluteString + "?action=write-review") }) { openURL(url) }
@@ -122,35 +120,6 @@ struct YouView: View {
             .paywallSheet($paywall)
             .sensoryFeedback(.selection, trigger: settings.enginePreference)
         }
-    }
-
-    /// Present only in preview builds, so the whole app can be tried before launch.
-    private var previewTools: some View {
-        Section {
-            Button("Add 50 test credits") {
-                model.purchases.setPreviewBalance(model.balance + 50)
-                testCredits += 1
-            }
-            .sensoryFeedback(.success, trigger: testCredits)
-            Button("Use up all credits") { model.purchases.setPreviewBalance(0) }
-            Toggle("Sample engine (not real AI)", isOn: $isSampling)
-                .onChange(of: isSampling) { _, value in
-                    SharedContainer.defaults.set(value, forKey: MockEngine.previewKey)
-                }
-            Button("Add sample summaries") {
-                model.addSampleSummaries(context: context)
-                seeded += 1
-            }
-            .sensoryFeedback(.success, trigger: seeded)
-            Button("Show the welcome tour again") {
-                model.settings.hasOnboarded = false
-            }
-        } header: {
-            Text("Preview tools")
-        } footer: {
-            Text("Only in preview builds. Nothing is charged, and test credits never reach customers.")
-        }
-        .listRowBackground(Theme.goldSoft)
     }
 
     private func restore() {

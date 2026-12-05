@@ -1,0 +1,26 @@
+name: release-check
+# Read-only: asks App Store Connect what the release still needs (in-app purchases, app info,
+# the version being prepared) and checks the live Worker. Changes nothing.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: node tools/ci/asc-check.mjs
+      - name: Worker
+        run: |
+          url=$(grep -E '^CLOUD_BASE_URL = .' Config/Base.xcconfig | sed -E 's#.*= ##; s#:/\$\(\)/#://#')
+          if [ -z "$url" ]; then echo "::warning::No Worker address in Config/Base.xcconfig yet"; exit 0; fi
+          node tools/ci/smoke.mjs "$url"

@@ -85,12 +85,6 @@ final class AppModel {
                                settings: settings, credits: credits)
     }
 
-    /// Preview tool: fills the app with invented summaries.
-    func addSampleSummaries(context: ModelContext) {
-        DemoData.seed(in: context)
-        refreshUsage()
-    }
-
     func openSummary(_ id: UUID) {
         activeJob = nil
         tab = .home

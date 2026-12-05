@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import worker from "../.test-build/index.js";
-import { captionText, extractJSON, pickTrack } from "../.test-build/youtube.js";
+import { captionText, captionXMLText, extractJSON, pickTrack, transcriptPanelText } from "../.test-build/youtube.js";
 
 class FakeKV {
   store = new Map();
@@ -134,4 +134,48 @@ test("caption helpers", () => {
   assert.equal(extractJSON('a = {"b":"}\\"{"} ;', "a =").b, '}"{');
   assert.equal(pickTrack([{ languageCode: "en", kind: "asr" }, { languageCode: "fr" }], "en").languageCode, "fr");
   assert.equal(captionText({}), "");
+});
+
+test("serves the privacy policy and support page with the contact address", async () => {
+  env.SUPPORT_EMAIL = "help@example.com";
+  for (const path of ["privacy", "support", ""]) {
+    const response = await get(path);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("content-type"), /text\/html/);
+    const html = await response.text();
+    assert.match(html, /mailto:help@example\.com/);
+    assert.doesNotMatch(html, /SUPPORT_EMAIL/);
+  }
+  delete env.SUPPORT_EMAIL;
+  assert.doesNotMatch(await (await get("privacy")).text(), /SUPPORT_EMAIL/);
+});
+
+test("a KV outage doesn't take summaries down", async () => {
+  env.LIMITS = { get: async () => { throw new Error("down"); }, put: async () => { throw new Error("quota"); } };
+  assert.equal((await post("v1/summarize", body())).status, 200);
+});
+
+test("reads the transcript panel and both caption XML formats", () => {
+  const panel = { a: [{ transcriptSegmentRenderer: { snippet: { runs: [{ text: "One" }, { text: " two" }] } } }, { transcriptCueRenderer: { cue: { simpleText: "three" } } }] };
+  assert.equal(transcriptPanelText(panel), "One two three");
+  assert.equal(captionXMLText('<transcript><text start="0">It&amp;#39;s &lt;ok&gt;</text></transcript>'), "It's <ok>");
+  assert.equal(captionXMLText('<body><p t="0"><s>Hi</s><s> there</s></p><p>&#x645;</p></body>'), "Hi there م");
+});
+
+test("youtube falls back to the transcript panel when caption files are empty", async () => {
+  const watch = `<script>var ytcfg={"INNERTUBE_API_KEY":"KEY_123","INNERTUBE_CLIENT_VERSION":"2.20251201.01.00"};
+var ytInitialPlayerResponse = {"playabilityStatus":{"status":"OK"},"videoDetails":{"title":"Talk","lengthSeconds":"60"},
+"captions":{"playerCaptionsTracklistRenderer":{"captionTracks":[{"baseUrl":"https://www.youtube.com/api/timedtext?v=x","languageCode":"en"}]}}};</script>
+<script>var ytInitialData = {"x":{"getTranscriptEndpoint":{"params":"PARAMS"}}};</script>`;
+  reply = (url) => {
+    const u = String(url);
+    if (u.includes("/watch")) return new Response(watch);
+    if (u.includes("get_transcript")) return Response.json({ actions: [{ transcriptSegmentRenderer: { snippet: { runs: [{ text: "Panel text" }] } } }] });
+    return new Response("");
+  };
+  const response = await get("v1/youtube-captions?id=dQw4w9WgXcQ&installId=install-0001&lang=en");
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.text, "Panel text");
+  assert.equal(data.title, "Talk");
 });

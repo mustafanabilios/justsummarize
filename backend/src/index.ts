@@ -5,6 +5,7 @@ import { ApiError, type Env } from "./env.ts";
 import { isPro, number, reserve, type Bucket } from "./limits.ts";
 import { askPrompt, flashcardPrompt, LENGTHS, MODES, partPrompt, SCHEMAS, summaryPrompt, type Length, type Mode } from "./prompts.ts";
 import { provider } from "./provider.ts";
+import { PRIVACY_HTML, SUPPORT_HTML } from "./pages.ts";
 import { captions } from "./youtube.ts";
 
 export const MAX_CHARACTERS = 120_000;
@@ -145,6 +146,15 @@ async function flashcards(request: Request, env: Env): Promise<Response> {
 
 const youtubeEnabled = (env: Env) => env.YOUTUBE_ENABLED !== "false";
 
+/** The privacy policy and support page the app and the App Store link to. */
+function document(template: string, env: Env): Response {
+  const email = (env.SUPPORT_EMAIL ?? "").trim();
+  const contact = /^[^\s@<>"]+@[^\s@<>"]+$/.test(email) ? `<a href="mailto:${email}">${email}</a>` : "the developer through the App Store page";
+  return new Response(template.replaceAll("SUPPORT_EMAIL", contact), {
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" },
+  });
+}
+
 async function youtubeCaptions(request: Request, env: Env, url: URL): Promise<Response> {
   if (!youtubeEnabled(env)) throw new ApiError(503, "youtube_disabled");
   const id = url.searchParams.get("id") ?? "";
@@ -163,6 +173,11 @@ export default {
     try {
       const route = `${request.method} ${url.pathname.replace(/\/+$/, "")}`;
       switch (route) {
+        case "GET ":
+        case "GET /support":
+          return document(SUPPORT_HTML, env);
+        case "GET /privacy":
+          return document(PRIVACY_HTML, env);
         case "GET /v1/config":
           return json({ youtubeEnabled: youtubeEnabled(env) });
         case "POST /v1/summarize":

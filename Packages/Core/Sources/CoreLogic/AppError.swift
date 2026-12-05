@@ -39,6 +39,7 @@ public enum AppError: Error, Sendable, Equatable {
     case serverUnavailable
     case cloudNotConfigured
     case limitReached
+    case storeUnavailable
     case generationFailed
 
     /// English source string; also the String Catalog key.
@@ -66,6 +67,7 @@ public enum AppError: Error, Sendable, Equatable {
         case .serverUnavailable: "The summary service is unavailable right now."
         case .cloudNotConfigured: "Cloud processing isn’t configured in this build."
         case .limitReached: "You’re out of credits. Open JustSummarize to add more."
+        case .storeUnavailable: "The App Store couldn’t be reached. Check your connection and try again."
         case .generationFailed: "Something went wrong while summarizing."
         }
     }
