@@ -19,7 +19,7 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
-        run: node tools/ci/asc-check.mjs
+        run: node tools/ci/asc-check.mjs && node tools/ci/asc-audit.mjs
       - name: Worker
         run: |
           url=$(grep -E '^CLOUD_BASE_URL = .' Config/Base.xcconfig | sed -E 's#.*= ##; s#:/\$\(\)/#://#')
