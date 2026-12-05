@@ -25,13 +25,10 @@ if (info) {
   const skip = new Set(["kidsAgeBand", "gracRatingClassificationNumber", "developerAgeRatingInfoUrl", "koreaAgeRatingOverride", "ageRatingOverride", "ageRatingOverrideV2"]);
   const missing = Object.entries(d.attributes).filter(([k, x]) => x === null && !skip.has(k)).map(([k]) => k);
   say(`age rating unanswered: ${missing.join(", ") || "none"}`);
-  for (const key of missing) {
-    // Booleans first; enum questions take NONE.
-    await step(`age rating ${key} = no`, async () => {
-      try { await api("PATCH", `/v1/ageRatingDeclarations/${d.id}`, { data: { type: "ageRatingDeclarations", id: d.id, attributes: { [key]: false } } }); }
-      catch { await api("PATCH", `/v1/ageRatingDeclarations/${d.id}`, { data: { type: "ageRatingDeclarations", id: d.id, attributes: { [key]: "NONE" } } }); }
-    });
-  }
+  if (missing.length) await step(`age rating ${missing.join(", ")} = no`, () => api("PATCH", `/v1/ageRatingDeclarations/${d.id}`,
+    { data: { type: "ageRatingDeclarations", id: d.id, attributes: Object.fromEntries(missing.map((k) => [k, false])) } }));
+  const after = (await api("GET", `/v1/appInfos/${info.id}/ageRatingDeclaration`)).data.attributes;
+  say(`age rating now: ${JSON.stringify(after)}`);
 }
 
 // App Review notes.
