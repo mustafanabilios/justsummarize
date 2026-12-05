@@ -1,0 +1,60 @@
+name: store-listing
+# Prepares the App Store version: creates it, writes the text, and replaces screenshots, the app
+# preview, and the header and search results images from AppStore/media. Nothing is submitted
+# for review. "plan" changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = report only, apply = make the changes"
+        type: choice
+        options: [plan, apply]
+        default: plan
+      version:
+        description: "Version string"
+        default: "3.0"
+      text:
+        description: "Description, keywords, promotional text, what's new, name and subtitle"
+        type: boolean
+        default: true
+      screenshots:
+        description: "Replace iPhone screenshots"
+        type: boolean
+        default: false
+      preview:
+        description: "Replace the app preview video"
+        type: boolean
+        default: false
+      creative:
+        description: "Header and search results images"
+        type: boolean
+        default: false
+      privacy_url:
+        description: "Privacy policy URL (empty = leave as is)"
+        default: ""
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: App Store listing
+        env:
+          APPLY: ${{ inputs.mode == 'apply' && '1' || '0' }}
+          VERSION_STRING: ${{ inputs.version }}
+          TEXT: ${{ inputs.text && '1' || '0' }}
+          SCREENSHOTS: ${{ inputs.screenshots && '1' || '0' }}
+          PREVIEW: ${{ inputs.preview && '1' || '0' }}
+          CREATIVE: ${{ inputs.creative && '1' || '0' }}
+          PRIVACY_URL: ${{ inputs.privacy_url }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: node tools/ci/asc-listing.mjs
