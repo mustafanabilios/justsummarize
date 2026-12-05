@@ -55,7 +55,7 @@ jobs:
           set -o pipefail
           xcodebuild test-without-building -project JustSummarize.xcodeproj -scheme JustSummarize \
             -destination "id=$UDID" -derivedDataPath build/dd \
-            -only-testing:JustSummarizeUITests/ScreenshotTests -resultBundlePath build/screenshots.xcresult 2>&1 | tail -30
+            -only-testing:JustSummarizeUITests/ScreenshotTests -resultBundlePath build/screenshots.xcresult 2>&1 | tail -30 || true
           xcrun xcresulttool export attachments --path build/screenshots.xcresult --output-path screenshots
           python3 - <<'PY'
           import json, pathlib

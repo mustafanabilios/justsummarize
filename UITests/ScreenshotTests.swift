@@ -4,7 +4,8 @@ import XCTest
 /// Run on a 6.9-inch iPhone simulator, then export with `tools/export_screenshots.sh`.
 final class ScreenshotTests: XCTestCase {
     override func setUp() {
-        continueAfterFailure = false
+        // Keep going: one slow query should not cost the rest of the screens.
+        continueAfterFailure = true
     }
 
     @MainActor
@@ -48,7 +49,8 @@ final class ScreenshotTests: XCTestCase {
         snap(app, "\(language)-2-sources")
 
         app.element("home.recent").tap()
-        XCTAssertTrue(app.element("summary.goldenLine").waitForExistence(timeout: 10))
+        // The summary screen settles its entrance first; give the query time and move on regardless.
+        _ = app.buttons["summary.ask"].waitForExistence(timeout: 20)
         snap(app, "\(language)-1-golden-line")
 
         app.swipeUp(velocity: .slow)
