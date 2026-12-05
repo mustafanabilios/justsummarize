@@ -24,7 +24,7 @@ jobs:
           xcodebuild -version
           xcrun simctl list devices available | grep -i iphone | head -20
       - name: Empty Config.xcconfig
-        run: : > Config/Config.xcconfig
+        run: "true > Config/Config.xcconfig"
       - name: Capture screens
         run: |
           set -o pipefail
