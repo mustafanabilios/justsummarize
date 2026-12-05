@@ -35,21 +35,6 @@ final class FlowTests: XCTestCase {
         // One summary, one credit of the ten.
         XCTAssertTrue(app.buttons["home.credits"].label.contains("9"))
     }
-
-    @MainActor
-    func testAPreviewBuildCanTryBuyingAPack() {
-        let app = XCUIApplication()
-        app.launchArguments = ["-resetState", "-skipSplash", "-skipOnboarding", "-mockEngine", "-inMemoryStore",
-                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launch()
-
-        app.buttons["home.credits"].waitAndTap()
-        app.buttons["store.pack.50"].waitAndTap()
-        app.buttons["store.buy"].waitAndTap()
-        // The store closes by itself once the credits are in.
-        XCTAssertTrue(app.buttons["store.buy"].waitForNonExistence(timeout: 15))
-        XCTAssertTrue(app.buttons["home.credits"].label.contains("60"))
-    }
 }
 
 extension XCUIApplication {

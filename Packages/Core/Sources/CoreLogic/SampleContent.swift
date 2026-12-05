@@ -15,6 +15,35 @@ public enum SampleContent {
         isArabic(languageCode) ? arabicResult : englishResult
     }
 
+    /// The sample article's language, when `text` is that article; otherwise `nil`.
+    public static func sampleLanguage(of text: String) -> String? {
+        // The opening sentence is enough: a demo may paste only the first paragraph.
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.hasPrefix(String(englishText.prefix(48))) { return "en" }
+        if trimmed.hasPrefix(String(arabicText.prefix(40))) { return "ar" }
+        return nil
+    }
+
+    /// A ready answer to "What is the main argument?" about the sample article.
+    public static func answer(languageCode: String?) -> AskAnswer {
+        isArabic(languageCode)
+            ? AskAnswer(answer: "أن فيض المعلومات مشكلة اختيار لا مشكلة سرعة. حدّد ما تريده من النص أولًا، ثم اختبر فهمك بالشرح والاستدعاء بدل إعادة القراءة.",
+                        quotes: ["معظمنا لا يعاني من مشكلة في القراءة، بل من مشكلة في الاختيار."])
+            : AskAnswer(answer: "That information overload is a selection problem, not a speed problem. Decide what you need from a text first, then test yourself by explaining and recalling instead of rereading.",
+                        quotes: ["Most of us do not have a reading problem. We have a selection problem."])
+    }
+
+    /// Ready flashcards for the sample article.
+    public static func flashcards(languageCode: String?) -> [FlashcardDraft] {
+        isArabic(languageCode)
+            ? [FlashcardDraft(question: "ما المشكلة الحقيقية مع فيض المعلومات؟", answer: "مشكلة اختيار، لا مشكلة سرعة قراءة."),
+               FlashcardDraft(question: "ما الذي يقوّي الذاكرة أكثر من إعادة القراءة؟", answer: "استدعاء الإجابة قبل النظر في الملاحظات."),
+               FlashcardDraft(question: "ما الذي يجب التحقق منه في الأصل دائمًا؟", answer: "الأرقام والجرعات وبنود العقود ومناهج البحث.")]
+            : [FlashcardDraft(question: "What is the real problem with information overload?", answer: "Selection, not reading speed."),
+               FlashcardDraft(question: "What strengthens memory more than rereading?", answer: "Recalling the answer before looking at your notes."),
+               FlashcardDraft(question: "What should always be checked in the original?", answer: "Numbers, doses, contract terms and research methods.")]
+    }
+
     static let englishTitle = "Reading Less, Remembering More"
 
     static let englishText = """

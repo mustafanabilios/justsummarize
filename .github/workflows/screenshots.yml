@@ -1,6 +1,6 @@
 name: screenshots
-# Runs the app in the iPhone simulator with invented demo data and uploads the screens (and, if asked,
-# a screen recording). Simulator only: nothing is signed, uploaded to TestFlight or sent to Apple.
+# Runs the app in the iPhone simulator with invented demo data and uploads the screens and a screen
+# recording for the App Store preview. Simulator only: nothing is signed, uploaded or sent to Apple.
 on:
   workflow_dispatch:
     inputs:
@@ -10,11 +10,21 @@ on:
       device:
         description: "Simulator name"
         default: "iPhone 17 Pro Max"
+      screenshots:
+        description: "Capture the App Store screenshots"
+        type: boolean
+        default: true
+      record:
+        description: "Record the preview walkthrough (en and ar)"
+        type: boolean
+        default: true
 
 jobs:
   capture:
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      DEVICE: ${{ inputs.device }}
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
@@ -25,16 +35,57 @@ jobs:
           xcrun simctl list devices available | grep -i iphone | head -20
       - name: Empty Config.xcconfig
         run: "true > Config/Config.xcconfig"
-      - name: Capture screens
+      - name: Boot the simulator with a clean status bar
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys,os;d=json.load(sys.stdin)['devices'];print([x['udid'] for v in d.values() for x in v if x['name']==os.environ['DEVICE']][0])")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+            --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+          mkdir -p build screenshots
+      - name: Build for testing
         run: |
           set -o pipefail
-          sh tools/export_screenshots.sh "${{ inputs.device }}" 2>&1 | tail -60
+          xcodebuild build-for-testing -project JustSummarize.xcodeproj -scheme JustSummarize \
+            -destination "id=$UDID" -derivedDataPath build/dd 2>&1 | tail -25
+      - name: Capture screens
+        if: ${{ inputs.screenshots }}
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project JustSummarize.xcodeproj -scheme JustSummarize \
+            -destination "id=$UDID" -derivedDataPath build/dd \
+            -only-testing:JustSummarizeUITests/ScreenshotTests -resultBundlePath build/screenshots.xcresult 2>&1 | tail -30
+          xcrun xcresulttool export attachments --path build/screenshots.xcresult --output-path screenshots
+          python3 - <<'PY'
+          import json, pathlib
+          folder = pathlib.Path("screenshots")
+          for test in json.loads((folder / "manifest.json").read_text()):
+              for item in test.get("attachments", []):
+                  source = folder / item["exportedFileName"]
+                  name = item.get("suggestedHumanReadableName", source.name).split("_0_")[0]
+                  if source.exists():
+                      source.rename(folder / (name.removesuffix(".png") + ".png"))
+          PY
+          ls -la screenshots
+      - name: Record preview walkthrough
+        if: ${{ inputs.record }}
+        run: |
+          for LANGUAGE in en ar; do
+            xcrun simctl io "$UDID" recordVideo --codec=h264 --force "build/preview-$LANGUAGE.mp4" &
+            REC=$!
+            sleep 3
+            TEST_RUNNER_PREVIEW_LANGUAGE=$LANGUAGE xcodebuild test-without-building -project JustSummarize.xcodeproj -scheme JustSummarize \
+              -destination "id=$UDID" -derivedDataPath build/dd \
+              -only-testing:JustSummarizeUITests/PreviewRecordingTests -resultBundlePath "build/preview-$LANGUAGE.xcresult" 2>&1 | tail -20 || true
+            sleep 1
+            kill -INT $REC; wait $REC || true
+            mv "build/preview-$LANGUAGE.mp4" screenshots/
+          done
           ls -la screenshots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: screenshots
-          path: |
-            screenshots
-            build/screenshots.xcresult
+          path: screenshots
           if-no-files-found: warn
