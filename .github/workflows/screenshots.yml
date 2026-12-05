@@ -1,0 +1,40 @@
+name: screenshots
+# Runs the app in the iPhone simulator with invented demo data and uploads the screens (and, if asked,
+# a screen recording). Simulator only: nothing is signed, uploaded to TestFlight or sent to Apple.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label"
+        default: "macos-26-intel"
+      device:
+        description: "Simulator name"
+        default: "iPhone 17 Pro Max"
+
+jobs:
+  capture:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version
+          xcrun simctl list devices available | grep -i iphone | head -20
+      - name: Empty Config.xcconfig
+        run: : > Config/Config.xcconfig
+      - name: Capture screens
+        run: |
+          set -o pipefail
+          sh tools/export_screenshots.sh "${{ inputs.device }}" 2>&1 | tail -60
+          ls -la screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            screenshots
+            build/screenshots.xcresult
+          if-no-files-found: warn
