@@ -154,9 +154,18 @@ jobs:
           path=pathlib.Path.home()/".private_keys"/("AuthKey_%s.p8"%os.environ["ASC_KEY_ID"])
           path.write_text("-----BEGIN %s-----\n"%m.group(1)+"\n".join(lines)+"\n-----END %s-----\n"%m.group(1))
           PY
-          xcrun altool --upload-app -f "$RUNNER_TEMP"/export/*.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP"/upload.log
+          # altool sometimes fails on a fresh runner (for example "Defaults.properties couldn't be
+          # opened"). Retry with a clean transporter cache, and fail unless Apple confirms the upload.
+          ok=0
+          for attempt in 1 2 3; do
+            rm -rf ~/Library/Caches/com.apple.amp.itmstransporter ~/.itmstransporter 2>/dev/null || true
+            xcrun altool --upload-app -f "$RUNNER_TEMP"/export/*.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP"/upload.log
+            if grep -q "UPLOAD SUCCEEDED" "$RUNNER_TEMP"/upload.log; then ok=1; break; fi
+            echo "::warning::Upload attempt $attempt failed, retrying"
+            sleep 20
+          done
           rm -f ~/.private_keys/AuthKey_${ASC_KEY_ID}.p8
-          if grep -q "UPLOAD FAILED" "$RUNNER_TEMP"/upload.log; then echo "altool upload failed"; exit 1; fi
+          if [ "$ok" != 1 ]; then echo "::error::The upload to App Store Connect failed (see upload.log)"; exit 1; fi
       - name: Remove config
         if: always()
         run: rm -f Config/Config.xcconfig
