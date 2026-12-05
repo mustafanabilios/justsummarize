@@ -29,6 +29,13 @@ on:
         description: "Header and search results images"
         type: boolean
         default: false
+      prepare:
+        description: "Support URL, age rating answers, review notes and the newest build (no submission)"
+        type: boolean
+        default: false
+      build:
+        description: "Build number to attach (empty = newest valid)"
+        default: ""
       privacy_url:
         description: "Privacy policy URL (empty = leave as is)"
         default: ""
@@ -58,3 +65,15 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
         run: node tools/ci/asc-listing.mjs
+      - name: Prepare for review
+        if: ${{ inputs.prepare }}
+        env:
+          APPLY: ${{ inputs.mode == 'apply' && '1' || '0' }}
+          VERSION_STRING: ${{ inputs.version }}
+          BUILD_VERSION: ${{ inputs.build }}
+          SUPPORT_URL: https://justsummarize-api.mustafanabilinvesting.workers.dev/support
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: node tools/ci/asc-prepare.mjs

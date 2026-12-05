@@ -1,0 +1,17 @@
+No login is needed. JustSummarize has no server-side account. Sign in with Apple is optional and only turns on sync through the user's own iCloud Drive; the sign-in page has a "Not now" button. Sign out and "Delete synced copy" are on the You page (guideline 5.1.1(v)).
+
+Credits: a new install receives 10 free credits (one credit = one summary, charged only when a summary succeeds). More credits are consumable in-app purchases of 50, 100 or 200 credits, submitted with this version. To open the store, tap the credit counter at the top of Home. Credits never expire. Subscribers of earlier versions keep unlimited use; "Restore an earlier subscription" is on the You page.
+
+How to try each input:
+- Text: paste any paragraph of 80+ characters into the field on Home, tap Summarize.
+- Link: paste https://en.wikipedia.org/wiki/Sleep and tap Summarize.
+- PDF: Home > "Try a sample PDF" (shown while the library is empty), or PDF to choose a file.
+- Scan: Scan > use the camera or choose photos of a printed page.
+- Audio: Record > record about 30 seconds of speech, or import an audio file.
+- YouTube: YouTube > paste a link to a video that has captions, e.g. https://www.youtube.com/watch?v=jNQXAC9IVRw
+- Share Sheet: share a Safari page, a PDF from Files, or selected text to JustSummarize.
+- After a summary: Ask, Flashcards, Share Card and Export are in the bar at the bottom.
+
+YouTube is text in, text out: only the public caption text of a video is read and summarized. No video or audio is downloaded, stored, converted or played, and there is no download option.
+
+AI: where Apple Intelligence supports the device and language, summaries are made on the device. Otherwise the app asks for consent once, then sends the text to our server, which uses Google Gemini to summarize it. The server does not store the content or log it. Every result is labelled "On-device" or "Cloud". Summaries can contain errors; the app says so and links back to the source.
