@@ -1,6 +1,6 @@
 Weniger lesen. Mehr wissen.
 
-JustSummarize macht aus langen Inhalten eine klare Zusammenfassung und hilft dir, sie zu nutzen. Ohne Konto nutzbar; die Anmeldung mit Apple ist optional.
+Füge einen Link ein, öffne ein PDF oder wähle ein YouTube-Video und erhalte den Satz, auf den es ankommt, einen Wert, der zeigt, ob sich das Original lohnt, und eine klare Zusammenfassung, die du befragen, lernen und teilen kannst. Starte mit 10 kostenlosen Zusammenfassungen. Kein Abo. Ohne Konto nutzbar; die Anmeldung mit Apple ist optional.
 
 ZUSAMMENFASSEN
 • Webartikel und Links
@@ -33,4 +33,3 @@ Zum Start schenken wir dir 10 Credits, alles ist freigeschaltet. Ein Credit ist 
 Zusammenfassungen können Fehler enthalten. Keine medizinische Beratung. Prüfe die Quelle.
 
 Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Datenschutzerklärung: PRIVACY_POLICY_URL

@@ -1,6 +1,6 @@
 Read less. Know more.
 
-JustSummarize turns long things into a clear summary, then helps you use it. No account needed; Sign in with Apple is optional.
+Paste a link, open a PDF or pick a YouTube video, and get the one line that matters, a score that says whether the full thing is worth your time, and a clear summary you can question, study and share. Start with 10 free summaries. No subscription. No account needed; Sign in with Apple is optional.
 
 SUMMARIZE
 • Web articles and links
@@ -34,4 +34,3 @@ You start with 10 credits as a welcome gift, with everything unlocked. One credi
 Summaries can contain errors. Not medical advice. Verify with the source.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: PRIVACY_POLICY_URL

@@ -1,6 +1,6 @@
 Lisez moins. Sachez plus.
 
-JustSummarize transforme les contenus longs en un résumé clair, puis vous aide à l’utiliser. Sans compte obligatoire ; la connexion avec Apple est facultative.
+Collez un lien, ouvrez un PDF ou choisissez une vidéo YouTube, et obtenez la phrase qui compte, une note qui indique si l’original vaut votre temps, et un résumé clair à interroger, réviser et partager. Commencez avec 10 résumés offerts. Sans abonnement. Sans compte obligatoire ; la connexion avec Apple est facultative.
 
 RÉSUMEZ
 • Articles et liens web
@@ -33,4 +33,3 @@ Vous démarrez avec 10 crédits offerts et tout débloqué. Un crédit, un résu
 Les résumés peuvent contenir des erreurs. Ce n’est pas un avis médical. Vérifiez la source.
 
 Conditions d’utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Politique de confidentialité : PRIVACY_POLICY_URL
