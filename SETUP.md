@@ -159,7 +159,8 @@ compiled, see section 0): the log is attached to the run as `testflight-logs`.
 | `com.vibecode.gistaudio.ancrms.credits100` | **Consumable** | $8.99 | 100 Credits |
 | `com.vibecode.gistaudio.ancrms.credits200` | **Consumable** | $16.99 | 200 Credits |
 
-1. Add localized display names, descriptions and a review screenshot (the credit store) to each, and submit them **with version 3.0**.
+The three products, their six localizations, USD prices and availability are created by the **iap-setup** workflow (run it with `mode = apply`; it is safe to run again).
+1. Add a real screenshot of the credit store as `AppStore/review/credit-store.png` and run **iap-setup** again: it uploads it to each product. Until then the products stay in *Missing Metadata*. Then submit them **with version 3.0**.
 2. Remove the old subscriptions and lifetime product **from sale**, but do not delete them: current subscribers keep unlimited use (section 5).
 3. If anyone bought credits in 2.x that are still unused, decide what they get before release. 3.0 does not import an old balance.
 4. If the old App ID already has consumables with other IDs, you can reuse them by changing `productID` in `CreditPack`.
