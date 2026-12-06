@@ -1,0 +1,17 @@
+{
+  "name": "justsummarize-campaign-source",
+  "private": true,
+  "description": "Renders the launch campaign images and videos from stage.html and motion.html",
+  "scripts": {
+    "images": "node render-images.mjs",
+    "videos": "node render-videos.mjs"
+  },
+  "dependencies": {
+    "@fontsource/nunito": "^5.0.0",
+    "playwright": "1.63.0",
+    "@fontsource/noto-sans-hebrew": "^5.0.0",
+    "@fontsource/noto-sans-devanagari": "^5.0.0",
+    "@fontsource/noto-sans-bengali": "^5.0.0",
+    "@fontsource/noto-sans-arabic": "^5.0.0"
+  }
+}

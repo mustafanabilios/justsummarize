@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<script src="kit.js"></script><script src="pieces.js"></script></head>
+<body><div id="art"></div>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const piece = PIECES[id];
+const art = document.getElementById("art");
+art.style.width = piece.w + "px"; art.style.height = piece.h + "px";
+document.fonts.load("900 40px Nunito").then(() => document.fonts.load("800 40px Nunito")).then(() => {
+  piece.draw(art);
+  const imgs = [...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = r; i.onerror = r; }));
+  return Promise.all(imgs.filter(Boolean));
+}).then(() => document.fonts.ready).then(() => { document.body.dataset.ready = "1"; });
+</script></body></html>

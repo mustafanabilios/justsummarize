@@ -1,0 +1,3770 @@
+{
+ "start_date": "2026-12-08",
+ "app_store_link": "https://apps.apple.com/app/id6758664118",
+ "campaign_link_template": "https://apps.apple.com/app/id6758664118?pt=<PROVIDER_TOKEN>&ct={campaign_code}&mt=8",
+ "posts": [
+  {
+   "id": "d01-x-1",
+   "day": 1,
+   "date": "2026-12-08",
+   "weekday": "Tue",
+   "theme": "Launch day",
+   "platform": "x",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "JustSummarize is live on iPhone.\n\nPaste any article, PDF or YouTube link. Get:\n• the one line that matters\n• a score that says if the full thing is worth your time\n• a summary you can question, study and share\n\n10 free summaries. No subscription.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "x-d01",
+   "status": "scheduled"
+  },
+  {
+   "id": "d01-x-2",
+   "day": 1,
+   "date": "2026-12-08",
+   "weekday": "Tue",
+   "theme": "Launch day",
+   "platform": "x",
+   "time_utc": "13:05",
+   "kind": "post",
+   "assets": [],
+   "caption": "Built this because my reading list kept winning.\n\nReply with the longest thing you've been meaning to read. I'll run the first 20 through it and post the Golden Line.",
+   "needs_approval": false,
+   "note": "Reply-thread under the launch post. Answer every reply with the real Golden Line from the app.",
+   "asset_urls": [],
+   "campaign_code": "x-d01",
+   "status": "scheduled"
+  },
+  {
+   "id": "d01-linkedin-3",
+   "day": 1,
+   "date": "2026-12-08",
+   "weekday": "Tue",
+   "theme": "Launch day",
+   "platform": "linkedin",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v01-launch-film-16x9.mp4"
+   ],
+   "caption": "Today I'm launching JustSummarize for iPhone.\n\nMost of us don't have a reading problem. We have a selection problem: more reports, papers and links than anyone could finish.\n\nJustSummarize gives you the one line that matters from any article, PDF, YouTube video or recording, a Worth-It Score (0–10, with the reason), and a summary you can question. Six modes, from Quick TL;DR to Research Paper and Meeting or Lecture.\n\nPrivate by default: on-device with Apple Intelligence where supported, cloud only if you allow it. No ads, no tracking, no subscription. 10 free summaries.\n\nhttps://apps.apple.com/app/id6758664118\n\n#productivity #ai #reading",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film-16x9.mp4"
+   ],
+   "campaign_code": "linked-d01",
+   "status": "scheduled"
+  },
+  {
+   "id": "d01-instagram-4",
+   "day": 1,
+   "date": "2026-12-08",
+   "weekday": "Tue",
+   "theme": "Launch day",
+   "platform": "instagram",
+   "time_utc": "15:00",
+   "kind": "reel",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "It's live. 📲 JustSummarize turns any article, PDF, YouTube video or recording into the one line that matters.\n\n✦ The Golden Line\n✦ Worth-It Score: read it in full or skip\n✦ Ask it anything, answers quote the source\n✦ Six modes, 24 summary languages\n\n10 free summaries. No subscription. Link in bio.\n#productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "instag-d01",
+   "status": "scheduled"
+  },
+  {
+   "id": "d01-instagram-story-5",
+   "day": 1,
+   "date": "2026-12-08",
+   "weekday": "Tue",
+   "theme": "Launch day",
+   "platform": "instagram-story",
+   "time_utc": "15:30",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s01-live.jpg"
+   ],
+   "caption": "Sticker: Link sticker → App Store link",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s01-live.jpg"
+   ],
+   "campaign_code": "instag-d01",
+   "status": "scheduled"
+  },
+  {
+   "id": "d01-threads-6",
+   "day": 1,
+   "date": "2026-12-08",
+   "weekday": "Tue",
+   "theme": "Launch day",
+   "platform": "threads",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/launch/launch-square.jpg"
+   ],
+   "caption": "JustSummarize is live on iPhone. Read less. Know more.\n\nThe one line that matters from any article, PDF or video, plus a score that tells you whether the rest is worth your time. 10 free summaries, no subscription.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/launch/launch-square.jpg"
+   ],
+   "campaign_code": "thread-d01",
+   "status": "scheduled"
+  },
+  {
+   "id": "d01-tiktok-7",
+   "day": 1,
+   "date": "2026-12-08",
+   "weekday": "Tue",
+   "theme": "Launch day",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "Too long? Here's the one line that matters. JustSummarize is live on iPhone, 10 free summaries 📲 #productivity #studytok #learnontiktok #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "tiktok-d01",
+   "status": "scheduled"
+  },
+  {
+   "id": "d01-youtube-shorts-8",
+   "day": 1,
+   "date": "2026-12-08",
+   "weekday": "Tue",
+   "theme": "Launch day",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "Too long? Get the one line that matters #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "youtub-d01",
+   "status": "scheduled"
+  },
+  {
+   "id": "d02-x-1",
+   "day": 2,
+   "date": "2026-12-09",
+   "weekday": "Wed",
+   "theme": "The Golden Line",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "You don't need all of it. You need one line.\n\nEvery summary in JustSummarize starts with the Golden Line: one sentence that carries the whole piece.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "x-d02",
+   "status": "scheduled"
+  },
+  {
+   "id": "d02-x-2",
+   "day": 2,
+   "date": "2026-12-09",
+   "weekday": "Wed",
+   "theme": "The Golden Line",
+   "platform": "x",
+   "time_utc": "21:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q01-tabs.jpg"
+   ],
+   "caption": "47 tabs open. 0 read.\n\nBe honest: what's your number?",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q01-tabs.jpg"
+   ],
+   "campaign_code": "x-d02",
+   "status": "scheduled"
+  },
+  {
+   "id": "d02-instagram-3",
+   "day": 2,
+   "date": "2026-12-09",
+   "weekday": "Wed",
+   "theme": "The Golden Line",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f01-golden-line.jpg"
+   ],
+   "caption": "One line. The whole point.\n\nThe Golden Line is one sentence that carries an entire article, paper or lecture. Read it first, then decide if you need the rest.\n\nLink in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f01-golden-line.jpg"
+   ],
+   "campaign_code": "instag-d02",
+   "status": "scheduled"
+  },
+  {
+   "id": "d02-instagram-story-4",
+   "day": 2,
+   "date": "2026-12-09",
+   "weekday": "Wed",
+   "theme": "The Golden Line",
+   "platform": "instagram-story",
+   "time_utc": "17:00",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s02-poll-tabs.jpg"
+   ],
+   "caption": "Sticker: Poll: 1–10 / 11–50 / 51+ / I've stopped counting",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s02-poll-tabs.jpg"
+   ],
+   "campaign_code": "instag-d02",
+   "status": "scheduled"
+  },
+  {
+   "id": "d02-tiktok-5",
+   "day": 2,
+   "date": "2026-12-09",
+   "weekday": "Wed",
+   "theme": "The Golden Line",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "You don't need all of it. You need this line. #productivity #reading #studytips",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "tiktok-d02",
+   "status": "scheduled"
+  },
+  {
+   "id": "d02-youtube-shorts-6",
+   "day": 2,
+   "date": "2026-12-09",
+   "weekday": "Wed",
+   "theme": "The Golden Line",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "One sentence that carries the whole article #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "youtub-d02",
+   "status": "scheduled"
+  },
+  {
+   "id": "d02-threads-7",
+   "day": 2,
+   "date": "2026-12-09",
+   "weekday": "Wed",
+   "theme": "The Golden Line",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q01-tabs.jpg"
+   ],
+   "caption": "47 tabs open. 0 read. What's yours?",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q01-tabs.jpg"
+   ],
+   "campaign_code": "thread-d02",
+   "status": "scheduled"
+  },
+  {
+   "id": "d03-product-hunt-1",
+   "day": 3,
+   "date": "2026-12-10",
+   "weekday": "Thu",
+   "theme": "Product Hunt day",
+   "platform": "product-hunt",
+   "time_utc": "08:01",
+   "kind": "launch",
+   "assets": [
+    "assets/images/product-hunt/ph-1.jpg",
+    "assets/images/product-hunt/ph-2.jpg",
+    "assets/images/product-hunt/ph-3.jpg",
+    "assets/images/product-hunt/ph-4.jpg",
+    "assets/images/product-hunt/ph-5.jpg",
+    "assets/images/product-hunt/ph-thumbnail-240.png",
+    "assets/videos/v01-launch-film-16x9.mp4"
+   ],
+   "caption": "See copy/product-hunt.md for name, tagline, description and the maker's first comment.",
+   "needs_approval": false,
+   "note": "Launch at 00:01 Pacific (08:01 UTC). Reply to every comment within the hour. Never ask for upvotes.",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-1.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-2.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-3.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-4.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-5.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-thumbnail-240.png",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film-16x9.mp4"
+   ],
+   "campaign_code": "produc-d03",
+   "status": "scheduled"
+  },
+  {
+   "id": "d03-x-2",
+   "day": 3,
+   "date": "2026-12-10",
+   "weekday": "Thu",
+   "theme": "Product Hunt day",
+   "platform": "x",
+   "time_utc": "08:30",
+   "kind": "post",
+   "assets": [
+    "assets/images/product-hunt/ph-1.jpg"
+   ],
+   "caption": "We're on Product Hunt today 🧡\n\nI'd love your honest feedback on JustSummarize: what works, what's missing, what would make you use it every day.\n\n[Product Hunt link]",
+   "needs_approval": false,
+   "note": "Replace [Product Hunt link] with the live PH page URL.",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-1.jpg"
+   ],
+   "campaign_code": "x-d03",
+   "status": "scheduled"
+  },
+  {
+   "id": "d03-instagram-3",
+   "day": 3,
+   "date": "2026-12-10",
+   "weekday": "Thu",
+   "theme": "Product Hunt day",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "carousel",
+   "assets": [
+    "assets/images/carousels/k1-meet/01.jpg",
+    "assets/images/carousels/k1-meet/02.jpg",
+    "assets/images/carousels/k1-meet/03.jpg",
+    "assets/images/carousels/k1-meet/04.jpg",
+    "assets/images/carousels/k1-meet/05.jpg",
+    "assets/images/carousels/k1-meet/06.jpg",
+    "assets/images/carousels/k1-meet/07.jpg"
+   ],
+   "caption": "Meet JustSummarize. Swipe for the 60-second tour →\n\nPaste anything. Get the one line. See if it's worth it. Ask it anything.\n\n10 free summaries, no subscription. Link in bio.\n#productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/06.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/07.jpg"
+   ],
+   "campaign_code": "instag-d03",
+   "status": "scheduled"
+  },
+  {
+   "id": "d03-linkedin-4",
+   "day": 3,
+   "date": "2026-12-10",
+   "weekday": "Thu",
+   "theme": "Product Hunt day",
+   "platform": "linkedin",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/product-hunt/ph-2.jpg"
+   ],
+   "caption": "JustSummarize is on Product Hunt today. If you read papers, reports or long threads for work, I'd value your feedback there: [Product Hunt link]\n\nWhat would make a summary trustworthy enough for you to act on?",
+   "needs_approval": false,
+   "note": "Replace the link.",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-2.jpg"
+   ],
+   "campaign_code": "linked-d03",
+   "status": "scheduled"
+  },
+  {
+   "id": "d03-tiktok-5",
+   "day": 3,
+   "date": "2026-12-10",
+   "weekday": "Thu",
+   "theme": "Product Hunt day",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v02-too-long.mp4"
+   ],
+   "caption": "Too long? 📄➡️✨ #productivity #reading #iphoneapps #studytok",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v02-too-long.mp4"
+   ],
+   "campaign_code": "tiktok-d03",
+   "status": "scheduled"
+  },
+  {
+   "id": "d03-youtube-shorts-6",
+   "day": 3,
+   "date": "2026-12-10",
+   "weekday": "Thu",
+   "theme": "Product Hunt day",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v02-too-long.mp4"
+   ],
+   "caption": "63 pages, one line #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v02-too-long.mp4"
+   ],
+   "campaign_code": "youtub-d03",
+   "status": "scheduled"
+  },
+  {
+   "id": "d03-threads-7",
+   "day": 3,
+   "date": "2026-12-10",
+   "weekday": "Thu",
+   "theme": "Product Hunt day",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/product-hunt/ph-1.jpg"
+   ],
+   "caption": "JustSummarize is on Product Hunt today. Feedback very welcome: [Product Hunt link]",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-1.jpg"
+   ],
+   "campaign_code": "thread-d03",
+   "status": "scheduled"
+  },
+  {
+   "id": "d04-x-1",
+   "day": 4,
+   "date": "2026-12-11",
+   "weekday": "Fri",
+   "theme": "Worth-It Score",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v04-worth-it.mp4"
+   ],
+   "caption": "Before you spend 20 minutes on an article: is it worth it?\n\nJustSummarize scores every source 0–10, with the one-line reason.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v04-worth-it.mp4"
+   ],
+   "campaign_code": "x-d04",
+   "status": "scheduled"
+  },
+  {
+   "id": "d04-x-2",
+   "day": 4,
+   "date": "2026-12-11",
+   "weekday": "Fri",
+   "theme": "Worth-It Score",
+   "platform": "x",
+   "time_utc": "21:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q04-worth-it.jpg"
+   ],
+   "caption": "What's the most overhyped thing you've read this year? (No names needed.)",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q04-worth-it.jpg"
+   ],
+   "campaign_code": "x-d04",
+   "status": "scheduled"
+  },
+  {
+   "id": "d04-instagram-3",
+   "day": 4,
+   "date": "2026-12-11",
+   "weekday": "Fri",
+   "theme": "Worth-It Score",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f02-worth-it-score.jpg"
+   ],
+   "caption": "Worth reading in full? Now you know before you start.\n\nThe Worth-It Score rates information density and novelty from 0 to 10, with the reason. Link in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f02-worth-it-score.jpg"
+   ],
+   "campaign_code": "instag-d04",
+   "status": "scheduled"
+  },
+  {
+   "id": "d04-tiktok-4",
+   "day": 4,
+   "date": "2026-12-11",
+   "weekday": "Fri",
+   "theme": "Worth-It Score",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v04-worth-it.mp4"
+   ],
+   "caption": "Should you read the whole thing? Let the score decide 7️⃣ #productivity #reading #booktok",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v04-worth-it.mp4"
+   ],
+   "campaign_code": "tiktok-d04",
+   "status": "scheduled"
+  },
+  {
+   "id": "d04-youtube-shorts-5",
+   "day": 4,
+   "date": "2026-12-11",
+   "weekday": "Fri",
+   "theme": "Worth-It Score",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v04-worth-it.mp4"
+   ],
+   "caption": "Is it worth reading? A 0–10 score #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v04-worth-it.mp4"
+   ],
+   "campaign_code": "youtub-d04",
+   "status": "scheduled"
+  },
+  {
+   "id": "d04-linkedin-6",
+   "day": 4,
+   "date": "2026-12-11",
+   "weekday": "Fri",
+   "theme": "Worth-It Score",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q04-worth-it.jpg"
+   ],
+   "caption": "A small idea in JustSummarize that changed how I read: a Worth-It Score before the summary.\n\n0–10, based on information density and novelty, with a one-line reason. Most reports don't need a full read. Some do. Now you know which.\n\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q04-worth-it.jpg"
+   ],
+   "campaign_code": "linked-d04",
+   "status": "scheduled"
+  },
+  {
+   "id": "d04-threads-7",
+   "day": 4,
+   "date": "2026-12-11",
+   "weekday": "Fri",
+   "theme": "Worth-It Score",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q04-worth-it.jpg"
+   ],
+   "caption": "Is it worth reading in full? Now you know before you start.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q04-worth-it.jpg"
+   ],
+   "campaign_code": "thread-d04",
+   "status": "scheduled"
+  },
+  {
+   "id": "d05-x-1",
+   "day": 5,
+   "date": "2026-12-12",
+   "weekday": "Sat",
+   "theme": "Sources",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v06-sources.mp4"
+   ],
+   "caption": "What can you summarize with JustSummarize?\n\nArticles. PDFs and papers. YouTube (from captions). Scanned pages. Lectures and meetings. Or share from any app.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v06-sources.mp4"
+   ],
+   "campaign_code": "x-d05",
+   "status": "scheduled"
+  },
+  {
+   "id": "d05-instagram-2",
+   "day": 5,
+   "date": "2026-12-12",
+   "weekday": "Sat",
+   "theme": "Sources",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "carousel",
+   "assets": [
+    "assets/images/carousels/k6-sources/01.jpg",
+    "assets/images/carousels/k6-sources/02.jpg",
+    "assets/images/carousels/k6-sources/03.jpg",
+    "assets/images/carousels/k6-sources/04.jpg",
+    "assets/images/carousels/k6-sources/05.jpg",
+    "assets/images/carousels/k6-sources/06.jpg",
+    "assets/images/carousels/k6-sources/07.jpg"
+   ],
+   "caption": "What can you summarize? Swipe →\n\nLinks, PDFs, YouTube, scans, recordings, and anything you can share. Link in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/06.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/07.jpg"
+   ],
+   "campaign_code": "instag-d05",
+   "status": "scheduled"
+  },
+  {
+   "id": "d05-instagram-story-3",
+   "day": 5,
+   "date": "2026-12-12",
+   "weekday": "Sat",
+   "theme": "Sources",
+   "platform": "instagram-story",
+   "time_utc": "17:00",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s03-try-free.jpg"
+   ],
+   "caption": "Sticker: Link sticker → App Store link",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s03-try-free.jpg"
+   ],
+   "campaign_code": "instag-d05",
+   "status": "scheduled"
+  },
+  {
+   "id": "d05-tiktok-4",
+   "day": 5,
+   "date": "2026-12-12",
+   "weekday": "Sat",
+   "theme": "Sources",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "photo-carousel",
+   "assets": [
+    "assets/images/carousels/k6-sources/01.jpg",
+    "assets/images/carousels/k6-sources/02.jpg",
+    "assets/images/carousels/k6-sources/03.jpg",
+    "assets/images/carousels/k6-sources/04.jpg",
+    "assets/images/carousels/k6-sources/05.jpg",
+    "assets/images/carousels/k6-sources/06.jpg",
+    "assets/images/carousels/k6-sources/07.jpg"
+   ],
+   "caption": "What can you summarize? Almost anything 👇 #productivity #studytips #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/06.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/07.jpg"
+   ],
+   "campaign_code": "tiktok-d05",
+   "status": "scheduled"
+  },
+  {
+   "id": "d05-youtube-shorts-5",
+   "day": 5,
+   "date": "2026-12-12",
+   "weekday": "Sat",
+   "theme": "Sources",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v06-sources.mp4"
+   ],
+   "caption": "Summarize links, PDFs, YouTube and lectures #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v06-sources.mp4"
+   ],
+   "campaign_code": "youtub-d05",
+   "status": "scheduled"
+  },
+  {
+   "id": "d05-threads-6",
+   "day": 5,
+   "date": "2026-12-12",
+   "weekday": "Sat",
+   "theme": "Sources",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f05-sources.jpg"
+   ],
+   "caption": "Links, PDFs, YouTube, scans, recordings. If you have to read it, JustSummarize can shorten it.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f05-sources.jpg"
+   ],
+   "campaign_code": "thread-d05",
+   "status": "scheduled"
+  },
+  {
+   "id": "d05-reddit-7",
+   "day": 5,
+   "date": "2026-12-12",
+   "weekday": "Sat",
+   "theme": "Sources",
+   "platform": "reddit",
+   "time_utc": "15:00",
+   "kind": "text",
+   "assets": [],
+   "caption": "r/iosapps | I made an iPhone app that gives you the one line that matters from any article, PDF or YouTube video\n\nHi r/iosapps. JustSummarize is out today-ish. What it does: a Golden Line (one sentence), a Worth-It Score (0–10 with the reason), Ask (answers quote the source), six modes incl. Research Paper and Meeting or Lecture.\n\nOn-device with Apple Intelligence where supported, cloud only with consent. No ads, no tracking, no subscription; 10 free summaries then credit packs.\n\nWould love blunt feedback, especially on what feels missing.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "Check r/iosapps rules for the day self-promotion is allowed. Reply to every comment.",
+   "asset_urls": [],
+   "campaign_code": "reddit-d05",
+   "status": "scheduled"
+  },
+  {
+   "id": "d06-x-1",
+   "day": 6,
+   "date": "2026-12-13",
+   "weekday": "Sun",
+   "theme": "Ask it anything",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v05-ask.mp4"
+   ],
+   "caption": "Don't trust a summary? Check it.\n\nAsk JustSummarize anything about a source. Every answer quotes the passage it came from.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v05-ask.mp4"
+   ],
+   "campaign_code": "x-d06",
+   "status": "scheduled"
+  },
+  {
+   "id": "d06-x-2",
+   "day": 6,
+   "date": "2026-12-13",
+   "weekday": "Sun",
+   "theme": "Ask it anything",
+   "platform": "x",
+   "time_utc": "21:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q05-tldr-check.jpg"
+   ],
+   "caption": "TL;DR, but you can check it.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q05-tldr-check.jpg"
+   ],
+   "campaign_code": "x-d06",
+   "status": "scheduled"
+  },
+  {
+   "id": "d06-instagram-3",
+   "day": 6,
+   "date": "2026-12-13",
+   "weekday": "Sun",
+   "theme": "Ask it anything",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f03-ask.jpg"
+   ],
+   "caption": "Ask it anything. The answer quotes the source, so you can check it yourself.\n\nLink in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f03-ask.jpg"
+   ],
+   "campaign_code": "instag-d06",
+   "status": "scheduled"
+  },
+  {
+   "id": "d06-tiktok-4",
+   "day": 6,
+   "date": "2026-12-13",
+   "weekday": "Sun",
+   "theme": "Ask it anything",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v05-ask.mp4"
+   ],
+   "caption": "AI summary you can actually check ✅ #studytok #productivity #ai",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v05-ask.mp4"
+   ],
+   "campaign_code": "tiktok-d06",
+   "status": "scheduled"
+  },
+  {
+   "id": "d06-youtube-shorts-5",
+   "day": 6,
+   "date": "2026-12-13",
+   "weekday": "Sun",
+   "theme": "Ask it anything",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v05-ask.mp4"
+   ],
+   "caption": "A summary that shows its sources #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v05-ask.mp4"
+   ],
+   "campaign_code": "youtub-d06",
+   "status": "scheduled"
+  },
+  {
+   "id": "d06-threads-6",
+   "day": 6,
+   "date": "2026-12-13",
+   "weekday": "Sun",
+   "theme": "Ask it anything",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q05-tldr-check.jpg"
+   ],
+   "caption": "TL;DR, but you can check it. Answers quote the source.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q05-tldr-check.jpg"
+   ],
+   "campaign_code": "thread-d06",
+   "status": "scheduled"
+  },
+  {
+   "id": "d07-x-1",
+   "day": 7,
+   "date": "2026-12-14",
+   "weekday": "Mon",
+   "theme": "Week 1 founder story",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v10-founder.mp4"
+   ],
+   "caption": "I don't own a Mac. I built JustSummarize anyway.\n\nEvery line of code, every build, every release: from my iPhone. Builds run in the cloud; I test on my phone.\n\nIf you've been waiting for the right setup to start: you probably don't need it.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": true,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v10-founder.mp4"
+   ],
+   "campaign_code": "x-d07",
+   "status": "scheduled"
+  },
+  {
+   "id": "d07-instagram-2",
+   "day": 7,
+   "date": "2026-12-14",
+   "weekday": "Mon",
+   "theme": "Week 1 founder story",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "carousel",
+   "assets": [
+    "assets/images/carousels/k5-founder/01.jpg",
+    "assets/images/carousels/k5-founder/02.jpg",
+    "assets/images/carousels/k5-founder/03.jpg",
+    "assets/images/carousels/k5-founder/04.jpg",
+    "assets/images/carousels/k5-founder/05.jpg",
+    "assets/images/carousels/k5-founder/06.jpg"
+   ],
+   "caption": "I don't own a Mac. I built an iPhone app anyway. Swipe for the story →\n\nTry it and tell me what to build next. Link in bio. #buildinpublic #indiedev #iphoneapps",
+   "needs_approval": true,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/06.jpg"
+   ],
+   "campaign_code": "instag-d07",
+   "status": "scheduled"
+  },
+  {
+   "id": "d07-linkedin-3",
+   "day": 7,
+   "date": "2026-12-14",
+   "weekday": "Mon",
+   "theme": "Week 1 founder story",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/carousels/k5-founder/01.jpg"
+   ],
+   "caption": "I built and shipped a native iPhone app without owning a Mac.\n\nEvery line of code, every build and every App Store release of JustSummarize was done from my phone. Builds run in the cloud, I test on my iPhone.\n\nIt's not the easy way. But it's proof that the tools are no longer the barrier. The barrier is deciding to start.\n\nJustSummarize: the one line that matters from anything you read. https://apps.apple.com/app/id6758664118",
+   "needs_approval": true,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/01.jpg"
+   ],
+   "campaign_code": "linked-d07",
+   "status": "scheduled"
+  },
+  {
+   "id": "d07-tiktok-4",
+   "day": 7,
+   "date": "2026-12-14",
+   "weekday": "Mon",
+   "theme": "Week 1 founder story",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v10-founder.mp4"
+   ],
+   "caption": "No Mac. No laptop. Built an iPhone app from my phone 📱 #buildinpublic #indiedev #coding #iphoneapps",
+   "needs_approval": true,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v10-founder.mp4"
+   ],
+   "campaign_code": "tiktok-d07",
+   "status": "scheduled"
+  },
+  {
+   "id": "d07-youtube-shorts-5",
+   "day": 7,
+   "date": "2026-12-14",
+   "weekday": "Mon",
+   "theme": "Week 1 founder story",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v10-founder.mp4"
+   ],
+   "caption": "I built an iPhone app without a Mac #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v10-founder.mp4"
+   ],
+   "campaign_code": "youtub-d07",
+   "status": "scheduled"
+  },
+  {
+   "id": "d07-instagram-story-6",
+   "day": 7,
+   "date": "2026-12-14",
+   "weekday": "Mon",
+   "theme": "Week 1 founder story",
+   "platform": "instagram-story",
+   "time_utc": "17:00",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s04-question.jpg"
+   ],
+   "caption": "Sticker: Question sticker: 'Drop it here'",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s04-question.jpg"
+   ],
+   "campaign_code": "instag-d07",
+   "status": "scheduled"
+  },
+  {
+   "id": "d07-threads-7",
+   "day": 7,
+   "date": "2026-12-14",
+   "weekday": "Mon",
+   "theme": "Week 1 founder story",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/carousels/k5-founder/01.jpg"
+   ],
+   "caption": "I don't own a Mac. I built an iPhone app anyway.",
+   "needs_approval": true,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/01.jpg"
+   ],
+   "campaign_code": "thread-d07",
+   "status": "scheduled"
+  },
+  {
+   "id": "d08-x-1",
+   "day": 8,
+   "date": "2026-12-15",
+   "weekday": "Tue",
+   "theme": "Finals kickoff",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v09-finals.mp4"
+   ],
+   "caption": "Finals week plan:\n\n1. Study Notes for every PDF\n2. Record the lecture\n3. Ask what you don't get\n4. Flashcards. Don't reread.\n\nGood luck. https://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v09-finals.mp4"
+   ],
+   "campaign_code": "x-d08",
+   "status": "scheduled"
+  },
+  {
+   "id": "d08-instagram-2",
+   "day": 8,
+   "date": "2026-12-15",
+   "weekday": "Tue",
+   "theme": "Finals kickoff",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "carousel",
+   "assets": [
+    "assets/images/carousels/k2-finals/01.jpg",
+    "assets/images/carousels/k2-finals/02.jpg",
+    "assets/images/carousels/k2-finals/03.jpg",
+    "assets/images/carousels/k2-finals/04.jpg",
+    "assets/images/carousels/k2-finals/05.jpg",
+    "assets/images/carousels/k2-finals/06.jpg"
+   ],
+   "caption": "Finals week survival kit. Save this →\n\nLink in bio. #studytok #studytips #finalsweek #studentlife",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/06.jpg"
+   ],
+   "campaign_code": "instag-d08",
+   "status": "scheduled"
+  },
+  {
+   "id": "d08-instagram-story-3",
+   "day": 8,
+   "date": "2026-12-15",
+   "weekday": "Tue",
+   "theme": "Finals kickoff",
+   "platform": "instagram-story",
+   "time_utc": "17:00",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s05-finals.jpg"
+   ],
+   "caption": "Sticker: Quiz sticker: 'How many exams left?' 1 / 2–3 / 4+ / Don't ask",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s05-finals.jpg"
+   ],
+   "campaign_code": "instag-d08",
+   "status": "scheduled"
+  },
+  {
+   "id": "d08-tiktok-4",
+   "day": 8,
+   "date": "2026-12-15",
+   "weekday": "Tue",
+   "theme": "Finals kickoff",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v09-finals.mp4"
+   ],
+   "caption": "14 PDFs. 3 days. Here's the plan 📚 #studytok #studytips #finalsweek #studentlife",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v09-finals.mp4"
+   ],
+   "campaign_code": "tiktok-d08",
+   "status": "scheduled"
+  },
+  {
+   "id": "d08-youtube-shorts-5",
+   "day": 8,
+   "date": "2026-12-15",
+   "weekday": "Tue",
+   "theme": "Finals kickoff",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v09-finals.mp4"
+   ],
+   "caption": "Finals week: 14 PDFs, 3 days #shorts #studytips",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v09-finals.mp4"
+   ],
+   "campaign_code": "youtub-d08",
+   "status": "scheduled"
+  },
+  {
+   "id": "d08-threads-6",
+   "day": 8,
+   "date": "2026-12-15",
+   "weekday": "Tue",
+   "theme": "Finals kickoff",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q06-finals.jpg"
+   ],
+   "caption": "Finals week. 14 PDFs. 3 days. One app.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q06-finals.jpg"
+   ],
+   "campaign_code": "thread-d08",
+   "status": "scheduled"
+  },
+  {
+   "id": "d08-reddit-7",
+   "day": 8,
+   "date": "2026-12-15",
+   "weekday": "Tue",
+   "theme": "Finals kickoff",
+   "platform": "reddit",
+   "time_utc": "16:00",
+   "kind": "text",
+   "assets": [],
+   "caption": "r/GetStudying | The finals routine that's working for me: summaries first, then recall instead of rereading\n\nSharing what's helped: (1) summarize each PDF into concepts and definitions first, so I know what I'm looking at; (2) write questions and answer them before checking notes; (3) only reread the parts I got wrong.\n\nI use an app I built for step 1 (JustSummarize, iPhone), but any method works: the point is recall over rereading. What's your routine?",
+   "needs_approval": false,
+   "note": "Value first. Only mention the app if the subreddit allows it; remove the app line otherwise.",
+   "asset_urls": [],
+   "campaign_code": "reddit-d08",
+   "status": "scheduled"
+  },
+  {
+   "id": "d09-x-1",
+   "day": 9,
+   "date": "2026-12-16",
+   "weekday": "Wed",
+   "theme": "Six modes",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v07-modes.mp4"
+   ],
+   "caption": "One source. Six ways to read it.\n\nQuick TL;DR · Key Points · Study Notes · Research Paper · Guidelines · Meeting or Lecture\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v07-modes.mp4"
+   ],
+   "campaign_code": "x-d09",
+   "status": "scheduled"
+  },
+  {
+   "id": "d09-instagram-2",
+   "day": 9,
+   "date": "2026-12-16",
+   "weekday": "Wed",
+   "theme": "Six modes",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "carousel",
+   "assets": [
+    "assets/images/carousels/k4-modes/01.jpg",
+    "assets/images/carousels/k4-modes/02.jpg",
+    "assets/images/carousels/k4-modes/03.jpg",
+    "assets/images/carousels/k4-modes/04.jpg",
+    "assets/images/carousels/k4-modes/05.jpg",
+    "assets/images/carousels/k4-modes/06.jpg",
+    "assets/images/carousels/k4-modes/07.jpg"
+   ],
+   "caption": "One source, six ways to read it. Which one is you? →\n\nLink in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/06.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/07.jpg"
+   ],
+   "campaign_code": "instag-d09",
+   "status": "scheduled"
+  },
+  {
+   "id": "d09-tiktok-3",
+   "day": 9,
+   "date": "2026-12-16",
+   "weekday": "Wed",
+   "theme": "Six modes",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v07-modes.mp4"
+   ],
+   "caption": "Which reader are you? 👀 #productivity #studytok #research",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v07-modes.mp4"
+   ],
+   "campaign_code": "tiktok-d09",
+   "status": "scheduled"
+  },
+  {
+   "id": "d09-youtube-shorts-4",
+   "day": 9,
+   "date": "2026-12-16",
+   "weekday": "Wed",
+   "theme": "Six modes",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v07-modes.mp4"
+   ],
+   "caption": "Six ways to summarize anything #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v07-modes.mp4"
+   ],
+   "campaign_code": "youtub-d09",
+   "status": "scheduled"
+  },
+  {
+   "id": "d09-linkedin-5",
+   "day": 9,
+   "date": "2026-12-16",
+   "weekday": "Wed",
+   "theme": "Six modes",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f04-six-modes.jpg"
+   ],
+   "caption": "Different readers need different summaries. JustSummarize has six modes: Quick TL;DR, Key Points, Study Notes, Research Paper (objective, methods, results, limitations), Guidelines (doses kept verbatim) and Meeting or Lecture (decisions and action items).\n\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f04-six-modes.jpg"
+   ],
+   "campaign_code": "linked-d09",
+   "status": "scheduled"
+  },
+  {
+   "id": "d09-threads-6",
+   "day": 9,
+   "date": "2026-12-16",
+   "weekday": "Wed",
+   "theme": "Six modes",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f04-six-modes.jpg"
+   ],
+   "caption": "One source. Six ways to read it. Which one would you use most?",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f04-six-modes.jpg"
+   ],
+   "campaign_code": "thread-d09",
+   "status": "scheduled"
+  },
+  {
+   "id": "d10-x-1",
+   "day": 10,
+   "date": "2026-12-17",
+   "weekday": "Thu",
+   "theme": "Seven steps or one",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "caption": "Summarizing with a chatbot: open, copy, paste, prompt, copy, save, lose.\n\nJustSummarize: share. Done, and it's searchable later.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "campaign_code": "x-d10",
+   "status": "scheduled"
+  },
+  {
+   "id": "d10-x-2",
+   "day": 10,
+   "date": "2026-12-17",
+   "weekday": "Thu",
+   "theme": "Seven steps or one",
+   "platform": "x",
+   "time_utc": "21:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c02-vs-copy-paste.jpg"
+   ],
+   "caption": "Seven steps or one?",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c02-vs-copy-paste.jpg"
+   ],
+   "campaign_code": "x-d10",
+   "status": "scheduled"
+  },
+  {
+   "id": "d10-instagram-3",
+   "day": 10,
+   "date": "2026-12-17",
+   "weekday": "Thu",
+   "theme": "Seven steps or one",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c02-vs-copy-paste.jpg"
+   ],
+   "caption": "Seven steps or one? Share to JustSummarize and it's done: the summary, the score and the source, saved and searchable.\n\nLink in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c02-vs-copy-paste.jpg"
+   ],
+   "campaign_code": "instag-d10",
+   "status": "scheduled"
+  },
+  {
+   "id": "d10-tiktok-4",
+   "day": 10,
+   "date": "2026-12-17",
+   "weekday": "Thu",
+   "theme": "Seven steps or one",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "caption": "Stop copy-pasting into chatbots 🙃 #productivity #ai #lifehacks",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "campaign_code": "tiktok-d10",
+   "status": "scheduled"
+  },
+  {
+   "id": "d10-youtube-shorts-5",
+   "day": 10,
+   "date": "2026-12-17",
+   "weekday": "Thu",
+   "theme": "Seven steps or one",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "caption": "7 steps vs 1: summarizing the smart way #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "campaign_code": "youtub-d10",
+   "status": "scheduled"
+  },
+  {
+   "id": "d10-linkedin-6",
+   "day": 10,
+   "date": "2026-12-17",
+   "weekday": "Thu",
+   "theme": "Seven steps or one",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v08-vs-copy-paste-16x9.mp4"
+   ],
+   "caption": "The hidden cost of AI summaries isn't the AI. It's the seven steps around it: open, copy, paste, prompt, copy, save, find again.\n\nJustSummarize makes it one: share. The summary, Worth-It Score and source are saved and searchable.\n\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v08-vs-copy-paste-16x9.mp4"
+   ],
+   "campaign_code": "linked-d10",
+   "status": "scheduled"
+  },
+  {
+   "id": "d10-threads-7",
+   "day": 10,
+   "date": "2026-12-17",
+   "weekday": "Thu",
+   "theme": "Seven steps or one",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c02-vs-copy-paste.jpg"
+   ],
+   "caption": "Seven steps or one?",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c02-vs-copy-paste.jpg"
+   ],
+   "campaign_code": "thread-d10",
+   "status": "scheduled"
+  },
+  {
+   "id": "d11-x-1",
+   "day": 11,
+   "date": "2026-12-18",
+   "weekday": "Fri",
+   "theme": "Recall beats rereading",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c05-recall.jpg"
+   ],
+   "caption": "Rereading feels like studying. Testing yourself is studying.\n\nStudy Notes + Flashcards + Ask in JustSummarize.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c05-recall.jpg"
+   ],
+   "campaign_code": "x-d11",
+   "status": "scheduled"
+  },
+  {
+   "id": "d11-instagram-2",
+   "day": 11,
+   "date": "2026-12-18",
+   "weekday": "Fri",
+   "theme": "Recall beats rereading",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c05-recall.jpg"
+   ],
+   "caption": "Rereading feels productive. Recall is what works. Save this for exam week.\n\nLink in bio. #studytok #studytips #finalsweek #studentlife",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c05-recall.jpg"
+   ],
+   "campaign_code": "instag-d11",
+   "status": "scheduled"
+  },
+  {
+   "id": "d11-tiktok-3",
+   "day": 11,
+   "date": "2026-12-18",
+   "weekday": "Fri",
+   "theme": "Recall beats rereading",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "photo-carousel",
+   "assets": [
+    "assets/images/carousels/k2-finals/01.jpg",
+    "assets/images/carousels/k2-finals/02.jpg",
+    "assets/images/carousels/k2-finals/03.jpg",
+    "assets/images/carousels/k2-finals/04.jpg",
+    "assets/images/carousels/k2-finals/05.jpg",
+    "assets/images/carousels/k2-finals/06.jpg"
+   ],
+   "caption": "Finals survival kit, swipe 👉 #studytok #studytips #finalsweek #studentlife",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/06.jpg"
+   ],
+   "campaign_code": "tiktok-d11",
+   "status": "scheduled"
+  },
+  {
+   "id": "d11-youtube-shorts-4",
+   "day": 11,
+   "date": "2026-12-18",
+   "weekday": "Fri",
+   "theme": "Recall beats rereading",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v09-finals.mp4"
+   ],
+   "caption": "Stop rereading. Do this instead #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v09-finals.mp4"
+   ],
+   "campaign_code": "youtub-d11",
+   "status": "scheduled"
+  },
+  {
+   "id": "d11-threads-5",
+   "day": 11,
+   "date": "2026-12-18",
+   "weekday": "Fri",
+   "theme": "Recall beats rereading",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q06-finals.jpg"
+   ],
+   "caption": "Rereading feels like studying. Testing yourself is studying.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q06-finals.jpg"
+   ],
+   "campaign_code": "thread-d11",
+   "status": "scheduled"
+  },
+  {
+   "id": "d12-x-1",
+   "day": 12,
+   "date": "2026-12-19",
+   "weekday": "Sat",
+   "theme": "Read less, remember more",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/carousels/k3-read-less/01.jpg",
+    "assets/images/carousels/k3-read-less/02.jpg",
+    "assets/images/carousels/k3-read-less/03.jpg",
+    "assets/images/carousels/k3-read-less/04.jpg"
+   ],
+   "caption": "How to read less and remember more (5 habits) 🧵",
+   "needs_approval": false,
+   "note": "Post as a thread: one image per post, slides 1–7.",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/04.jpg"
+   ],
+   "campaign_code": "x-d12",
+   "status": "scheduled"
+  },
+  {
+   "id": "d12-instagram-2",
+   "day": 12,
+   "date": "2026-12-19",
+   "weekday": "Sat",
+   "theme": "Read less, remember more",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "carousel",
+   "assets": [
+    "assets/images/carousels/k3-read-less/01.jpg",
+    "assets/images/carousels/k3-read-less/02.jpg",
+    "assets/images/carousels/k3-read-less/03.jpg",
+    "assets/images/carousels/k3-read-less/04.jpg",
+    "assets/images/carousels/k3-read-less/05.jpg",
+    "assets/images/carousels/k3-read-less/06.jpg",
+    "assets/images/carousels/k3-read-less/07.jpg"
+   ],
+   "caption": "How to read less and remember more. 5 habits, save this →\n\nLink in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/06.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/07.jpg"
+   ],
+   "campaign_code": "instag-d12",
+   "status": "scheduled"
+  },
+  {
+   "id": "d12-tiktok-3",
+   "day": 12,
+   "date": "2026-12-19",
+   "weekday": "Sat",
+   "theme": "Read less, remember more",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "photo-carousel",
+   "assets": [
+    "assets/images/carousels/k3-read-less/01.jpg",
+    "assets/images/carousels/k3-read-less/02.jpg",
+    "assets/images/carousels/k3-read-less/03.jpg",
+    "assets/images/carousels/k3-read-less/04.jpg",
+    "assets/images/carousels/k3-read-less/05.jpg",
+    "assets/images/carousels/k3-read-less/06.jpg",
+    "assets/images/carousels/k3-read-less/07.jpg"
+   ],
+   "caption": "5 reading habits that actually stick 📖 #reading #studytips #productivity #booktok",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/06.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/07.jpg"
+   ],
+   "campaign_code": "tiktok-d12",
+   "status": "scheduled"
+  },
+  {
+   "id": "d12-youtube-shorts-4",
+   "day": 12,
+   "date": "2026-12-19",
+   "weekday": "Sat",
+   "theme": "Read less, remember more",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "Read less, remember more #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "youtub-d12",
+   "status": "scheduled"
+  },
+  {
+   "id": "d12-linkedin-5",
+   "day": 12,
+   "date": "2026-12-19",
+   "weekday": "Sat",
+   "theme": "Read less, remember more",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q03-attention.jpg"
+   ],
+   "caption": "Don't read everything. Read what deserves your attention.\n\n1. Decide what you need first\n2. Preview before you commit\n3. Explain it in your own words\n4. Recall, don't reread\n5. Check numbers and terms in the original",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q03-attention.jpg"
+   ],
+   "campaign_code": "linked-d12",
+   "status": "scheduled"
+  },
+  {
+   "id": "d12-threads-6",
+   "day": 12,
+   "date": "2026-12-19",
+   "weekday": "Sat",
+   "theme": "Read less, remember more",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q03-attention.jpg"
+   ],
+   "caption": "Don't read everything. Read what deserves your attention.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q03-attention.jpg"
+   ],
+   "campaign_code": "thread-d12",
+   "status": "scheduled"
+  },
+  {
+   "id": "d13-x-1",
+   "day": 13,
+   "date": "2026-12-20",
+   "weekday": "Sun",
+   "theme": "Save for later",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q02-save-for-later.jpg"
+   ],
+   "caption": "\"Save for later\" is where articles go to die.\n\nSummarize now instead: the point in one line, a score, and it's searchable when you need it.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q02-save-for-later.jpg"
+   ],
+   "campaign_code": "x-d13",
+   "status": "scheduled"
+  },
+  {
+   "id": "d13-instagram-2",
+   "day": 13,
+   "date": "2026-12-20",
+   "weekday": "Sun",
+   "theme": "Save for later",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c06-save-for-later.jpg"
+   ],
+   "caption": "\"Save for later\" vs. summarized now. Which one is your camera roll of links?\n\nLink in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c06-save-for-later.jpg"
+   ],
+   "campaign_code": "instag-d13",
+   "status": "scheduled"
+  },
+  {
+   "id": "d13-instagram-story-3",
+   "day": 13,
+   "date": "2026-12-20",
+   "weekday": "Sun",
+   "theme": "Save for later",
+   "platform": "instagram-story",
+   "time_utc": "17:00",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s02-poll-tabs.jpg"
+   ],
+   "caption": "Sticker: Slider sticker: 'How full is your read-later list?'",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s02-poll-tabs.jpg"
+   ],
+   "campaign_code": "instag-d13",
+   "status": "scheduled"
+  },
+  {
+   "id": "d13-tiktok-4",
+   "day": 13,
+   "date": "2026-12-20",
+   "weekday": "Sun",
+   "theme": "Save for later",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v02-too-long.mp4"
+   ],
+   "caption": "Your read-later list, summarized ✨ #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v02-too-long.mp4"
+   ],
+   "campaign_code": "tiktok-d13",
+   "status": "scheduled"
+  },
+  {
+   "id": "d13-youtube-shorts-5",
+   "day": 13,
+   "date": "2026-12-20",
+   "weekday": "Sun",
+   "theme": "Save for later",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v06-sources.mp4"
+   ],
+   "caption": "Empty your read-later list #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v06-sources.mp4"
+   ],
+   "campaign_code": "youtub-d13",
+   "status": "scheduled"
+  },
+  {
+   "id": "d13-threads-6",
+   "day": 13,
+   "date": "2026-12-20",
+   "weekday": "Sun",
+   "theme": "Save for later",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q02-save-for-later.jpg"
+   ],
+   "caption": "\"Save for later\" is where articles go to die.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q02-save-for-later.jpg"
+   ],
+   "campaign_code": "thread-d13",
+   "status": "scheduled"
+  },
+  {
+   "id": "d13-x-7",
+   "day": 13,
+   "date": "2026-12-20",
+   "weekday": "Sun",
+   "theme": "Save for later",
+   "platform": "x",
+   "time_utc": "21:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f06-library.jpg"
+   ],
+   "caption": "Every summary saved. Every summary searchable. Find the article you read in October in two seconds.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f06-library.jpg"
+   ],
+   "campaign_code": "x-d13",
+   "status": "scheduled"
+  },
+  {
+   "id": "d14-x-1",
+   "day": 14,
+   "date": "2026-12-21",
+   "weekday": "Mon",
+   "theme": "Research papers",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f11-research-mode.jpg"
+   ],
+   "caption": "Papers, decoded.\n\nResearch Paper mode: Objective, Methods, Results, Limitations, Bottom line. If the paper doesn't say, you'll see \"Not reported\".\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f11-research-mode.jpg"
+   ],
+   "campaign_code": "x-d14",
+   "status": "scheduled"
+  },
+  {
+   "id": "d14-instagram-2",
+   "day": 14,
+   "date": "2026-12-21",
+   "weekday": "Mon",
+   "theme": "Research papers",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f11-research-mode.jpg"
+   ],
+   "caption": "Papers, decoded. Every paper in the same five parts. For grad students, researchers and journal clubs.\n\nLink in bio. #phdlife #research #academictwitter #gradschool",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f11-research-mode.jpg"
+   ],
+   "campaign_code": "instag-d14",
+   "status": "scheduled"
+  },
+  {
+   "id": "d14-linkedin-3",
+   "day": 14,
+   "date": "2026-12-21",
+   "weekday": "Mon",
+   "theme": "Research papers",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f11-research-mode.jpg"
+   ],
+   "caption": "For anyone who reads papers for work: JustSummarize's Research Paper mode structures every study the same way: Objective, Methods, Results, Limitations, Bottom line, and writes \"Not reported\" instead of guessing.\n\nIt's a first pass, not a replacement for reading the methods yourself.\n\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f11-research-mode.jpg"
+   ],
+   "campaign_code": "linked-d14",
+   "status": "scheduled"
+  },
+  {
+   "id": "d14-tiktok-4",
+   "day": 14,
+   "date": "2026-12-21",
+   "weekday": "Mon",
+   "theme": "Research papers",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "photo-carousel",
+   "assets": [
+    "assets/images/carousels/k4-modes/01.jpg",
+    "assets/images/carousels/k4-modes/02.jpg",
+    "assets/images/carousels/k4-modes/03.jpg",
+    "assets/images/carousels/k4-modes/04.jpg",
+    "assets/images/carousels/k4-modes/05.jpg",
+    "assets/images/carousels/k4-modes/06.jpg",
+    "assets/images/carousels/k4-modes/07.jpg"
+   ],
+   "caption": "Grad school hack: summarize papers in 5 parts 📑 #phdlife #gradschool #research #studytok",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/06.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/07.jpg"
+   ],
+   "campaign_code": "tiktok-d14",
+   "status": "scheduled"
+  },
+  {
+   "id": "d14-youtube-shorts-5",
+   "day": 14,
+   "date": "2026-12-21",
+   "weekday": "Mon",
+   "theme": "Research papers",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v07-modes.mp4"
+   ],
+   "caption": "Summarize research papers in 5 parts #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v07-modes.mp4"
+   ],
+   "campaign_code": "youtub-d14",
+   "status": "scheduled"
+  },
+  {
+   "id": "d14-threads-6",
+   "day": 14,
+   "date": "2026-12-21",
+   "weekday": "Mon",
+   "theme": "Research papers",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f11-research-mode.jpg"
+   ],
+   "caption": "Papers, decoded: Objective, Methods, Results, Limitations, Bottom line.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f11-research-mode.jpg"
+   ],
+   "campaign_code": "thread-d14",
+   "status": "scheduled"
+  },
+  {
+   "id": "d15-x-1",
+   "day": 15,
+   "date": "2026-12-22",
+   "weekday": "Tue",
+   "theme": "Privacy",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f07-privacy.jpg"
+   ],
+   "caption": "Private by default.\n\n• On-device with Apple Intelligence where supported\n• Cloud only if you allow it\n• We don't store your content\n• No ads, no tracking, no account needed\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f07-privacy.jpg"
+   ],
+   "campaign_code": "x-d15",
+   "status": "scheduled"
+  },
+  {
+   "id": "d15-instagram-2",
+   "day": 15,
+   "date": "2026-12-22",
+   "weekday": "Tue",
+   "theme": "Privacy",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f07-privacy.jpg"
+   ],
+   "caption": "Private by default. On-device where supported, cloud only if you allow it. No ads. No tracking.\n\nLink in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f07-privacy.jpg"
+   ],
+   "campaign_code": "instag-d15",
+   "status": "scheduled"
+  },
+  {
+   "id": "d15-linkedin-3",
+   "day": 15,
+   "date": "2026-12-22",
+   "weekday": "Tue",
+   "theme": "Privacy",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f07-privacy.jpg"
+   ],
+   "caption": "If you summarize work documents, where the text goes matters. JustSummarize summarizes on-device with Apple Intelligence where supported, asks before using the cloud, doesn't store your content, and has no ads or tracking.\n\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f07-privacy.jpg"
+   ],
+   "campaign_code": "linked-d15",
+   "status": "scheduled"
+  },
+  {
+   "id": "d15-tiktok-4",
+   "day": 15,
+   "date": "2026-12-22",
+   "weekday": "Tue",
+   "theme": "Privacy",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v05-ask.mp4"
+   ],
+   "caption": "A summary you can verify ✅ #ai #productivity #studytok",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v05-ask.mp4"
+   ],
+   "campaign_code": "tiktok-d15",
+   "status": "scheduled"
+  },
+  {
+   "id": "d15-youtube-shorts-5",
+   "day": 15,
+   "date": "2026-12-22",
+   "weekday": "Tue",
+   "theme": "Privacy",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v05-ask.mp4"
+   ],
+   "caption": "Answers that quote the source #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v05-ask.mp4"
+   ],
+   "campaign_code": "youtub-d15",
+   "status": "scheduled"
+  },
+  {
+   "id": "d15-threads-6",
+   "day": 15,
+   "date": "2026-12-22",
+   "weekday": "Tue",
+   "theme": "Privacy",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f07-privacy.jpg"
+   ],
+   "caption": "Private by default. No ads, no tracking, no account needed.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f07-privacy.jpg"
+   ],
+   "campaign_code": "thread-d15",
+   "status": "scheduled"
+  },
+  {
+   "id": "d16-x-1",
+   "day": 16,
+   "date": "2026-12-23",
+   "weekday": "Wed",
+   "theme": "No subscription",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c03-subscription.jpg"
+   ],
+   "caption": "Pay for reading, not for months.\n\nJustSummarize: 10 free summaries, then packs of 50, 100 or 200 credits. They never expire. No subscription.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c03-subscription.jpg"
+   ],
+   "campaign_code": "x-d16",
+   "status": "scheduled"
+  },
+  {
+   "id": "d16-instagram-2",
+   "day": 16,
+   "date": "2026-12-23",
+   "weekday": "Wed",
+   "theme": "No subscription",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f09-credits.jpg"
+   ],
+   "caption": "10 free. No subscription. Credits never expire.\n\nLink in bio. #productivity #reading #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f09-credits.jpg"
+   ],
+   "campaign_code": "instag-d16",
+   "status": "scheduled"
+  },
+  {
+   "id": "d16-tiktok-3",
+   "day": 16,
+   "date": "2026-12-23",
+   "weekday": "Wed",
+   "theme": "No subscription",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "No subscription. 10 free summaries. That's it 🙌 #iphoneapps #productivity #nosubscription",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "tiktok-d16",
+   "status": "scheduled"
+  },
+  {
+   "id": "d16-youtube-shorts-4",
+   "day": 16,
+   "date": "2026-12-23",
+   "weekday": "Wed",
+   "theme": "No subscription",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "A summary app with no subscription #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "youtub-d16",
+   "status": "scheduled"
+  },
+  {
+   "id": "d16-threads-5",
+   "day": 16,
+   "date": "2026-12-23",
+   "weekday": "Wed",
+   "theme": "No subscription",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c03-subscription.jpg"
+   ],
+   "caption": "Pay for reading, not for months.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c03-subscription.jpg"
+   ],
+   "campaign_code": "thread-d16",
+   "status": "scheduled"
+  },
+  {
+   "id": "d16-x-6",
+   "day": 16,
+   "date": "2026-12-23",
+   "weekday": "Wed",
+   "theme": "No subscription",
+   "platform": "x",
+   "time_utc": "21:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f10-paste.jpg"
+   ],
+   "caption": "Paste. Tap. Done.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f10-paste.jpg"
+   ],
+   "campaign_code": "x-d16",
+   "status": "scheduled"
+  },
+  {
+   "id": "d17-x-1",
+   "day": 17,
+   "date": "2026-12-24",
+   "weekday": "Thu",
+   "theme": "Holiday reading",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v04-worth-it.mp4"
+   ],
+   "caption": "Holiday reading list longer than the holiday? Score it first. Read the 8s and 9s in full, the rest in one line.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v04-worth-it.mp4"
+   ],
+   "campaign_code": "x-d17",
+   "status": "scheduled"
+  },
+  {
+   "id": "d17-instagram-2",
+   "day": 17,
+   "date": "2026-12-24",
+   "weekday": "Thu",
+   "theme": "Holiday reading",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f02-worth-it-score.jpg"
+   ],
+   "caption": "Holiday reading plan: score everything, read the best in full, the rest in one line.\n\nLink in bio. #reading #booktok #productivity",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f02-worth-it-score.jpg"
+   ],
+   "campaign_code": "instag-d17",
+   "status": "scheduled"
+  },
+  {
+   "id": "d17-tiktok-3",
+   "day": 17,
+   "date": "2026-12-24",
+   "weekday": "Thu",
+   "theme": "Holiday reading",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v04-worth-it.mp4"
+   ],
+   "caption": "My holiday reading plan 📚 #booktok #reading #productivity",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v04-worth-it.mp4"
+   ],
+   "campaign_code": "tiktok-d17",
+   "status": "scheduled"
+  },
+  {
+   "id": "d17-youtube-shorts-4",
+   "day": 17,
+   "date": "2026-12-24",
+   "weekday": "Thu",
+   "theme": "Holiday reading",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v04-worth-it.mp4"
+   ],
+   "caption": "Holiday reading, sorted by score #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v04-worth-it.mp4"
+   ],
+   "campaign_code": "youtub-d17",
+   "status": "scheduled"
+  },
+  {
+   "id": "d18-x-1",
+   "day": 18,
+   "date": "2026-12-25",
+   "weekday": "Fri",
+   "theme": "Holidays",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/stories/s06-holidays.jpg"
+   ],
+   "caption": "Read less. Rest more. Happy holidays from JustSummarize. 🧡",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s06-holidays.jpg"
+   ],
+   "campaign_code": "x-d18",
+   "status": "scheduled"
+  },
+  {
+   "id": "d18-instagram-2",
+   "day": 18,
+   "date": "2026-12-25",
+   "weekday": "Fri",
+   "theme": "Holidays",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/stories/s06-holidays.jpg"
+   ],
+   "caption": "Read less. Rest more. Happy holidays 🧡",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s06-holidays.jpg"
+   ],
+   "campaign_code": "instag-d18",
+   "status": "scheduled"
+  },
+  {
+   "id": "d18-instagram-story-3",
+   "day": 18,
+   "date": "2026-12-25",
+   "weekday": "Fri",
+   "theme": "Holidays",
+   "platform": "instagram-story",
+   "time_utc": "17:00",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s06-holidays.jpg"
+   ],
+   "caption": "Sticker: No sticker",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s06-holidays.jpg"
+   ],
+   "campaign_code": "instag-d18",
+   "status": "scheduled"
+  },
+  {
+   "id": "d18-threads-4",
+   "day": 18,
+   "date": "2026-12-25",
+   "weekday": "Fri",
+   "theme": "Holidays",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/stories/s06-holidays.jpg"
+   ],
+   "caption": "Read less. Rest more. Happy holidays.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s06-holidays.jpg"
+   ],
+   "campaign_code": "thread-d18",
+   "status": "scheduled"
+  },
+  {
+   "id": "d19-x-1",
+   "day": 19,
+   "date": "2026-12-26",
+   "weekday": "Sat",
+   "theme": "24 languages",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f08-languages.jpg"
+   ],
+   "caption": "Read a source in one language, get the summary in yours. 24 summary languages.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f08-languages.jpg"
+   ],
+   "campaign_code": "x-d19",
+   "status": "scheduled"
+  },
+  {
+   "id": "d19-instagram-2",
+   "day": 19,
+   "date": "2026-12-26",
+   "weekday": "Sat",
+   "theme": "24 languages",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f08-languages.jpg"
+   ],
+   "caption": "Summaries in 24 languages. Read the world's articles in yours.\n\nLink in bio. #languagelearning #productivity #iphoneapps",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f08-languages.jpg"
+   ],
+   "campaign_code": "instag-d19",
+   "status": "scheduled"
+  },
+  {
+   "id": "d19-tiktok-3",
+   "day": 19,
+   "date": "2026-12-26",
+   "weekday": "Sat",
+   "theme": "24 languages",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "Summaries in 24 languages 🌍 #languagelearning #productivity",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "tiktok-d19",
+   "status": "scheduled"
+  },
+  {
+   "id": "d19-youtube-shorts-4",
+   "day": 19,
+   "date": "2026-12-26",
+   "weekday": "Sat",
+   "theme": "24 languages",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "Summaries in 24 languages #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "youtub-d19",
+   "status": "scheduled"
+  },
+  {
+   "id": "d19-threads-5",
+   "day": 19,
+   "date": "2026-12-26",
+   "weekday": "Sat",
+   "theme": "24 languages",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f08-languages.jpg"
+   ],
+   "caption": "24 summary languages. Which one do you read in?",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f08-languages.jpg"
+   ],
+   "campaign_code": "thread-d19",
+   "status": "scheduled"
+  },
+  {
+   "id": "d20-x-1",
+   "day": 20,
+   "date": "2026-12-27",
+   "weekday": "Sun",
+   "theme": "#OneLineChallenge launch",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q08-one-line-challenge.jpg"
+   ],
+   "caption": "#OneLineChallenge\n\nRun something long through JustSummarize: a classic novel's first chapter, a 60-page report, a 3-hour lecture. Post its Golden Line and tag us. Best ones get reposted all week.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q08-one-line-challenge.jpg"
+   ],
+   "campaign_code": "x-d20",
+   "status": "scheduled"
+  },
+  {
+   "id": "d20-instagram-2",
+   "day": 20,
+   "date": "2026-12-27",
+   "weekday": "Sun",
+   "theme": "#OneLineChallenge launch",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q08-one-line-challenge.jpg"
+   ],
+   "caption": "#OneLineChallenge 🧡 Summarize something long. Post its Golden Line. Tag @justsummarize. We'll repost our favourites.",
+   "needs_approval": false,
+   "note": "Replace @justsummarize with the real handle.",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q08-one-line-challenge.jpg"
+   ],
+   "campaign_code": "instag-d20",
+   "status": "scheduled"
+  },
+  {
+   "id": "d20-instagram-story-3",
+   "day": 20,
+   "date": "2026-12-27",
+   "weekday": "Sun",
+   "theme": "#OneLineChallenge launch",
+   "platform": "instagram-story",
+   "time_utc": "17:00",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s08-challenge.jpg"
+   ],
+   "caption": "Sticker: Add Yours sticker: #OneLineChallenge",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s08-challenge.jpg"
+   ],
+   "campaign_code": "instag-d20",
+   "status": "scheduled"
+  },
+  {
+   "id": "d20-tiktok-4",
+   "day": 20,
+   "date": "2026-12-27",
+   "weekday": "Sun",
+   "theme": "#OneLineChallenge launch",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v02-too-long.mp4"
+   ],
+   "caption": "#OneLineChallenge: something long, one line. Duet this with yours 👇 #productivity #reading",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v02-too-long.mp4"
+   ],
+   "campaign_code": "tiktok-d20",
+   "status": "scheduled"
+  },
+  {
+   "id": "d20-youtube-shorts-5",
+   "day": 20,
+   "date": "2026-12-27",
+   "weekday": "Sun",
+   "theme": "#OneLineChallenge launch",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v02-too-long.mp4"
+   ],
+   "caption": "The #OneLineChallenge #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v02-too-long.mp4"
+   ],
+   "campaign_code": "youtub-d20",
+   "status": "scheduled"
+  },
+  {
+   "id": "d20-threads-6",
+   "day": 20,
+   "date": "2026-12-27",
+   "weekday": "Sun",
+   "theme": "#OneLineChallenge launch",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q08-one-line-challenge.jpg"
+   ],
+   "caption": "#OneLineChallenge: something long, one line. What would you summarize?",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q08-one-line-challenge.jpg"
+   ],
+   "campaign_code": "thread-d20",
+   "status": "scheduled"
+  },
+  {
+   "id": "d21-x-1",
+   "day": 21,
+   "date": "2026-12-28",
+   "weekday": "Mon",
+   "theme": "Meetings and lectures",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "caption": "Record it. Get the notes.\n\nMeeting or Lecture mode: topics covered, decisions, action items with owners.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "campaign_code": "x-d21",
+   "status": "scheduled"
+  },
+  {
+   "id": "d21-instagram-2",
+   "day": 21,
+   "date": "2026-12-28",
+   "weekday": "Mon",
+   "theme": "Meetings and lectures",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "caption": "Record the lecture. Get the notes: topics, decisions, action items.\n\nLink in bio. #studytok #studytips #finalsweek #studentlife",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "campaign_code": "instag-d21",
+   "status": "scheduled"
+  },
+  {
+   "id": "d21-linkedin-3",
+   "day": 21,
+   "date": "2026-12-28",
+   "weekday": "Mon",
+   "theme": "Meetings and lectures",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "caption": "A meeting recap that writes itself: record (or import the audio), choose Meeting or Lecture mode, and get the topics, the decisions and the action items with owners when they were stated.\n\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "campaign_code": "linked-d21",
+   "status": "scheduled"
+  },
+  {
+   "id": "d21-tiktok-4",
+   "day": 21,
+   "date": "2026-12-28",
+   "weekday": "Mon",
+   "theme": "Meetings and lectures",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v06-sources.mp4"
+   ],
+   "caption": "Record the lecture, get the notes 🎙️ #studytok #college #studytips",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v06-sources.mp4"
+   ],
+   "campaign_code": "tiktok-d21",
+   "status": "scheduled"
+  },
+  {
+   "id": "d21-youtube-shorts-5",
+   "day": 21,
+   "date": "2026-12-28",
+   "weekday": "Mon",
+   "theme": "Meetings and lectures",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v06-sources.mp4"
+   ],
+   "caption": "Turn a lecture recording into notes #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v06-sources.mp4"
+   ],
+   "campaign_code": "youtub-d21",
+   "status": "scheduled"
+  },
+  {
+   "id": "d21-threads-6",
+   "day": 21,
+   "date": "2026-12-28",
+   "weekday": "Mon",
+   "theme": "Meetings and lectures",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "caption": "Record it. Get the notes.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "campaign_code": "thread-d21",
+   "status": "scheduled"
+  },
+  {
+   "id": "d22-x-1",
+   "day": 22,
+   "date": "2026-12-29",
+   "weekday": "Tue",
+   "theme": "Guidelines (healthcare)",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f13-guidelines-mode.jpg"
+   ],
+   "caption": "Guidelines, verbatim where it counts.\n\nGuidelines mode lists recommendations with their strength of evidence and keeps doses and thresholds exactly as written. Always check the original.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f13-guidelines-mode.jpg"
+   ],
+   "campaign_code": "x-d22",
+   "status": "scheduled"
+  },
+  {
+   "id": "d22-linkedin-2",
+   "day": 22,
+   "date": "2026-12-29",
+   "weekday": "Tue",
+   "theme": "Guidelines (healthcare)",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f13-guidelines-mode.jpg"
+   ],
+   "caption": "For clinicians and policy readers: JustSummarize's Guidelines mode lists recommendations with their strength or evidence level and target population, and keeps dosing tables and thresholds verbatim, never merged or softened.\n\nIt's a reading aid, not clinical advice: summaries can contain errors, so always check numbers and doses in the original.\n\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f13-guidelines-mode.jpg"
+   ],
+   "campaign_code": "linked-d22",
+   "status": "scheduled"
+  },
+  {
+   "id": "d22-instagram-3",
+   "day": 22,
+   "date": "2026-12-29",
+   "weekday": "Tue",
+   "theme": "Guidelines (healthcare)",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f13-guidelines-mode.jpg"
+   ],
+   "caption": "Guidelines, verbatim where it counts. A reading aid for long guidelines. Always check the original.\n\nLink in bio. #nursing #medstudent #medicine",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f13-guidelines-mode.jpg"
+   ],
+   "campaign_code": "instag-d22",
+   "status": "scheduled"
+  },
+  {
+   "id": "d22-tiktok-4",
+   "day": 22,
+   "date": "2026-12-29",
+   "weekday": "Tue",
+   "theme": "Guidelines (healthcare)",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v07-modes.mp4"
+   ],
+   "caption": "Med school reading, organised 🩺 (always check the source) #medstudent #nursingschool #studytok",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v07-modes.mp4"
+   ],
+   "campaign_code": "tiktok-d22",
+   "status": "scheduled"
+  },
+  {
+   "id": "d22-youtube-shorts-5",
+   "day": 22,
+   "date": "2026-12-29",
+   "weekday": "Tue",
+   "theme": "Guidelines (healthcare)",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v07-modes.mp4"
+   ],
+   "caption": "Summaries for long guidelines #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v07-modes.mp4"
+   ],
+   "campaign_code": "youtub-d22",
+   "status": "scheduled"
+  },
+  {
+   "id": "d23-x-1",
+   "day": 23,
+   "date": "2026-12-30",
+   "weekday": "Wed",
+   "theme": "Year-end recap",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [],
+   "caption": "Week 3 of JustSummarize, in numbers: [real downloads], [real summaries], [real countries]. Thank you. What should we build next?",
+   "needs_approval": false,
+   "note": "Use real numbers from App Store Connect only. Skip a number you don't have.",
+   "asset_urls": [],
+   "campaign_code": "x-d23",
+   "status": "scheduled"
+  },
+  {
+   "id": "d23-instagram-2",
+   "day": 23,
+   "date": "2026-12-30",
+   "weekday": "Wed",
+   "theme": "Year-end recap",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "carousel",
+   "assets": [
+    "assets/images/carousels/k1-meet/01.jpg",
+    "assets/images/carousels/k1-meet/02.jpg",
+    "assets/images/carousels/k1-meet/03.jpg",
+    "assets/images/carousels/k1-meet/04.jpg",
+    "assets/images/carousels/k1-meet/05.jpg",
+    "assets/images/carousels/k1-meet/06.jpg",
+    "assets/images/carousels/k1-meet/07.jpg"
+   ],
+   "caption": "New here? 60-second tour →\n\nLink in bio. #iphoneapps #productivity",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/06.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/07.jpg"
+   ],
+   "campaign_code": "instag-d23",
+   "status": "scheduled"
+  },
+  {
+   "id": "d23-tiktok-3",
+   "day": 23,
+   "date": "2026-12-30",
+   "weekday": "Wed",
+   "theme": "Year-end recap",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "If you only download one app before 2027 ✨ #iphoneapps #productivity #newyear",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "tiktok-d23",
+   "status": "scheduled"
+  },
+  {
+   "id": "d23-youtube-shorts-4",
+   "day": 23,
+   "date": "2026-12-30",
+   "weekday": "Wed",
+   "theme": "Year-end recap",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "The reading app for 2027 #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "youtub-d23",
+   "status": "scheduled"
+  },
+  {
+   "id": "d24-x-1",
+   "day": 24,
+   "date": "2026-12-31",
+   "weekday": "Thu",
+   "theme": "New Year's Eve",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q07-new-year.jpg"
+   ],
+   "caption": "2027 reading goal: understand more, not finish more.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q07-new-year.jpg"
+   ],
+   "campaign_code": "x-d24",
+   "status": "scheduled"
+  },
+  {
+   "id": "d24-instagram-2",
+   "day": 24,
+   "date": "2026-12-31",
+   "weekday": "Thu",
+   "theme": "New Year's Eve",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q07-new-year.jpg"
+   ],
+   "caption": "2027 reading goal: understand more, not finish more. Who's in?\n\nLink in bio. #newyearsresolution #reading #productivity",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q07-new-year.jpg"
+   ],
+   "campaign_code": "instag-d24",
+   "status": "scheduled"
+  },
+  {
+   "id": "d24-instagram-story-3",
+   "day": 24,
+   "date": "2026-12-31",
+   "weekday": "Thu",
+   "theme": "New Year's Eve",
+   "platform": "instagram-story",
+   "time_utc": "17:00",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s07-new-year.jpg"
+   ],
+   "caption": "Sticker: Question sticker: 'Your 2027 reading goal?'",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s07-new-year.jpg"
+   ],
+   "campaign_code": "instag-d24",
+   "status": "scheduled"
+  },
+  {
+   "id": "d24-threads-4",
+   "day": 24,
+   "date": "2026-12-31",
+   "weekday": "Thu",
+   "theme": "New Year's Eve",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q07-new-year.jpg"
+   ],
+   "caption": "2027 reading goal: understand more, not finish more.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q07-new-year.jpg"
+   ],
+   "campaign_code": "thread-d24",
+   "status": "scheduled"
+  },
+  {
+   "id": "d25-x-1",
+   "day": 25,
+   "date": "2027-01-01",
+   "weekday": "Fri",
+   "theme": "New Year",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "New year, same reading list? Start with the one line that matters.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "x-d25",
+   "status": "scheduled"
+  },
+  {
+   "id": "d25-instagram-2",
+   "day": 25,
+   "date": "2027-01-01",
+   "weekday": "Fri",
+   "theme": "New Year",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "reel",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "New year. Same reading list? Start with the one line that matters. Link in bio. #newyear #reading",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "instag-d25",
+   "status": "scheduled"
+  },
+  {
+   "id": "d25-tiktok-3",
+   "day": 25,
+   "date": "2027-01-01",
+   "weekday": "Fri",
+   "theme": "New Year",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "2027: read less, know more ✨ #newyear #productivity #reading",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "tiktok-d25",
+   "status": "scheduled"
+  },
+  {
+   "id": "d25-youtube-shorts-4",
+   "day": 25,
+   "date": "2027-01-01",
+   "weekday": "Fri",
+   "theme": "New Year",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "Read less, know more in 2027 #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "youtub-d25",
+   "status": "scheduled"
+  },
+  {
+   "id": "d25-linkedin-5",
+   "day": 25,
+   "date": "2027-01-01",
+   "weekday": "Fri",
+   "theme": "New Year",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/cards/q07-new-year.jpg"
+   ],
+   "caption": "My 2027 reading goal: understand more, not finish more.\n\nWhat's yours?",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q07-new-year.jpg"
+   ],
+   "campaign_code": "linked-d25",
+   "status": "scheduled"
+  },
+  {
+   "id": "d26-x-1",
+   "day": 26,
+   "date": "2027-01-02",
+   "weekday": "Sat",
+   "theme": "Back to work",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c01-long-way.jpg"
+   ],
+   "caption": "First week back. 400 unread emails, 30 reports, 12 tabs.\n\nThe one line that matters, a score, then you decide.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c01-long-way.jpg"
+   ],
+   "campaign_code": "x-d26",
+   "status": "scheduled"
+  },
+  {
+   "id": "d26-linkedin-2",
+   "day": 26,
+   "date": "2027-01-02",
+   "weekday": "Sat",
+   "theme": "Back to work",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c01-long-way.jpg"
+   ],
+   "caption": "Back-to-work reading pile? Try triage: one line and a Worth-It Score for each, full read only for the ones that earn it.\n\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c01-long-way.jpg"
+   ],
+   "campaign_code": "linked-d26",
+   "status": "scheduled"
+  },
+  {
+   "id": "d26-instagram-3",
+   "day": 26,
+   "date": "2027-01-02",
+   "weekday": "Sat",
+   "theme": "Back to work",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c01-long-way.jpg"
+   ],
+   "caption": "The long way vs. the one-line way. Back-to-work edition.\n\nLink in bio. #productivity #worklife",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c01-long-way.jpg"
+   ],
+   "campaign_code": "instag-d26",
+   "status": "scheduled"
+  },
+  {
+   "id": "d26-tiktok-4",
+   "day": 26,
+   "date": "2027-01-02",
+   "weekday": "Sat",
+   "theme": "Back to work",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "caption": "Back to work hack 💼 #productivity #worktok #ai",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "campaign_code": "tiktok-d26",
+   "status": "scheduled"
+  },
+  {
+   "id": "d26-youtube-shorts-5",
+   "day": 26,
+   "date": "2027-01-02",
+   "weekday": "Sat",
+   "theme": "Back to work",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "caption": "7 steps vs 1 #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v08-vs-copy-paste.mp4"
+   ],
+   "campaign_code": "youtub-d26",
+   "status": "scheduled"
+  },
+  {
+   "id": "d27-x-1",
+   "day": 27,
+   "date": "2027-01-03",
+   "weekday": "Sun",
+   "theme": "Highlighter vs Golden Line",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c04-highlighter.jpg"
+   ],
+   "caption": "Highlighting everything is highlighting nothing.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c04-highlighter.jpg"
+   ],
+   "campaign_code": "x-d27",
+   "status": "scheduled"
+  },
+  {
+   "id": "d27-instagram-2",
+   "day": 27,
+   "date": "2027-01-03",
+   "weekday": "Sun",
+   "theme": "Highlighter vs Golden Line",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c04-highlighter.jpg"
+   ],
+   "caption": "Your highlighter vs. the Golden Line. One of them knows what matters.\n\nLink in bio. #studytok #studytips #finalsweek #studentlife",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c04-highlighter.jpg"
+   ],
+   "campaign_code": "instag-d27",
+   "status": "scheduled"
+  },
+  {
+   "id": "d27-tiktok-3",
+   "day": 27,
+   "date": "2027-01-03",
+   "weekday": "Sun",
+   "theme": "Highlighter vs Golden Line",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "When you highlight the whole page 💛 #studytok #studytips #highlighter",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "tiktok-d27",
+   "status": "scheduled"
+  },
+  {
+   "id": "d27-youtube-shorts-4",
+   "day": 27,
+   "date": "2027-01-03",
+   "weekday": "Sun",
+   "theme": "Highlighter vs Golden Line",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v03-golden-line.mp4"
+   ],
+   "caption": "Highlighting everything = highlighting nothing #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4"
+   ],
+   "campaign_code": "youtub-d27",
+   "status": "scheduled"
+  },
+  {
+   "id": "d27-threads-5",
+   "day": 27,
+   "date": "2027-01-03",
+   "weekday": "Sun",
+   "theme": "Highlighter vs Golden Line",
+   "platform": "threads",
+   "time_utc": "15:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/comparisons/c04-highlighter.jpg"
+   ],
+   "caption": "Highlighting everything is highlighting nothing.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c04-highlighter.jpg"
+   ],
+   "campaign_code": "thread-d27",
+   "status": "scheduled"
+  },
+  {
+   "id": "d28-x-1",
+   "day": 28,
+   "date": "2027-01-04",
+   "weekday": "Mon",
+   "theme": "Back to class",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "caption": "New semester tip: record your lectures, get the topics in order, then make flashcards from them the same day.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f12-lecture-mode.jpg"
+   ],
+   "campaign_code": "x-d28",
+   "status": "scheduled"
+  },
+  {
+   "id": "d28-instagram-2",
+   "day": 28,
+   "date": "2027-01-04",
+   "weekday": "Mon",
+   "theme": "Back to class",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "carousel",
+   "assets": [
+    "assets/images/carousels/k2-finals/01.jpg",
+    "assets/images/carousels/k2-finals/02.jpg",
+    "assets/images/carousels/k2-finals/03.jpg",
+    "assets/images/carousels/k2-finals/04.jpg",
+    "assets/images/carousels/k2-finals/05.jpg",
+    "assets/images/carousels/k2-finals/06.jpg"
+   ],
+   "caption": "New semester, same kit. Save this →\n\nLink in bio. #studytok #studytips #finalsweek #studentlife",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/01.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/02.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/03.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/04.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/05.jpg",
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/06.jpg"
+   ],
+   "campaign_code": "instag-d28",
+   "status": "scheduled"
+  },
+  {
+   "id": "d28-tiktok-3",
+   "day": 28,
+   "date": "2027-01-04",
+   "weekday": "Mon",
+   "theme": "Back to class",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v09-finals.mp4"
+   ],
+   "caption": "New semester study plan 📚 #studytok #studytips #finalsweek #studentlife",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v09-finals.mp4"
+   ],
+   "campaign_code": "tiktok-d28",
+   "status": "scheduled"
+  },
+  {
+   "id": "d28-youtube-shorts-4",
+   "day": 28,
+   "date": "2027-01-04",
+   "weekday": "Mon",
+   "theme": "Back to class",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v09-finals.mp4"
+   ],
+   "caption": "Semester study plan #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v09-finals.mp4"
+   ],
+   "campaign_code": "youtub-d28",
+   "status": "scheduled"
+  },
+  {
+   "id": "d28-x-5",
+   "day": 28,
+   "date": "2027-01-04",
+   "weekday": "Mon",
+   "theme": "Back to class",
+   "platform": "x",
+   "time_utc": "21:00",
+   "kind": "post",
+   "assets": [],
+   "caption": "#OneLineChallenge highlights 👇",
+   "needs_approval": false,
+   "note": "Quote-repost 3–5 real entries. If there are none, skip this post.",
+   "asset_urls": [],
+   "campaign_code": "x-d28",
+   "status": "scheduled"
+  },
+  {
+   "id": "d29-x-1",
+   "day": 29,
+   "date": "2027-01-05",
+   "weekday": "Tue",
+   "theme": "Real reviews",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [],
+   "caption": "What people are saying about JustSummarize 👇",
+   "needs_approval": false,
+   "note": "Screenshot 2–3 real App Store reviews word for word. If there are none, ask instead: 'Using JustSummarize? A short App Store review helps more than you'd think.'",
+   "asset_urls": [],
+   "campaign_code": "x-d29",
+   "status": "scheduled"
+  },
+  {
+   "id": "d29-instagram-2",
+   "day": 29,
+   "date": "2027-01-05",
+   "weekday": "Tue",
+   "theme": "Real reviews",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "post",
+   "assets": [
+    "assets/images/launch/launch-portrait.jpg"
+   ],
+   "caption": "Thank you for the first month. If JustSummarize saved you some reading, a short App Store review helps us a lot. 🧡",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/launch/launch-portrait.jpg"
+   ],
+   "campaign_code": "instag-d29",
+   "status": "scheduled"
+  },
+  {
+   "id": "d29-tiktok-3",
+   "day": 29,
+   "date": "2027-01-05",
+   "weekday": "Tue",
+   "theme": "Real reviews",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v05-ask.mp4"
+   ],
+   "caption": "The summary that shows its sources ✅ #ai #studytok",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v05-ask.mp4"
+   ],
+   "campaign_code": "tiktok-d29",
+   "status": "scheduled"
+  },
+  {
+   "id": "d29-youtube-shorts-4",
+   "day": 29,
+   "date": "2027-01-05",
+   "weekday": "Tue",
+   "theme": "Real reviews",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v05-ask.mp4"
+   ],
+   "caption": "A summary you can check #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v05-ask.mp4"
+   ],
+   "campaign_code": "youtub-d29",
+   "status": "scheduled"
+  },
+  {
+   "id": "d30-x-1",
+   "day": 30,
+   "date": "2027-01-06",
+   "weekday": "Wed",
+   "theme": "Day 30: thank you",
+   "platform": "x",
+   "time_utc": "14:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "30 days of JustSummarize. Thank you for reading less and knowing more with us.\n\nWhat should we build next? Every reply gets read.\nhttps://apps.apple.com/app/id6758664118",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "x-d30",
+   "status": "scheduled"
+  },
+  {
+   "id": "d30-instagram-2",
+   "day": 30,
+   "date": "2027-01-06",
+   "weekday": "Wed",
+   "theme": "Day 30: thank you",
+   "platform": "instagram",
+   "time_utc": "16:00",
+   "kind": "reel",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "30 days. Thank you. What should we build next? 🧡 Link in bio.",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "instag-d30",
+   "status": "scheduled"
+  },
+  {
+   "id": "d30-linkedin-3",
+   "day": 30,
+   "date": "2027-01-06",
+   "weekday": "Wed",
+   "theme": "Day 30: thank you",
+   "platform": "linkedin",
+   "time_utc": "13:00",
+   "kind": "post",
+   "assets": [
+    "assets/videos/v01-launch-film-16x9.mp4"
+   ],
+   "caption": "30 days since launching JustSummarize. What I learned: [3 real lessons]. What's next: [roadmap].\n\nThank you to everyone who tried it.",
+   "needs_approval": true,
+   "note": "Founder writes the lessons. Real numbers only.",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film-16x9.mp4"
+   ],
+   "campaign_code": "linked-d30",
+   "status": "scheduled"
+  },
+  {
+   "id": "d30-tiktok-4",
+   "day": 30,
+   "date": "2027-01-06",
+   "weekday": "Wed",
+   "theme": "Day 30: thank you",
+   "platform": "tiktok",
+   "time_utc": "23:00",
+   "kind": "video",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "30 days live 🎉 thank you #iphoneapps #buildinpublic",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "tiktok-d30",
+   "status": "scheduled"
+  },
+  {
+   "id": "d30-youtube-shorts-5",
+   "day": 30,
+   "date": "2027-01-06",
+   "weekday": "Wed",
+   "theme": "Day 30: thank you",
+   "platform": "youtube-shorts",
+   "time_utc": "23:00",
+   "kind": "short",
+   "assets": [
+    "assets/videos/v01-launch-film.mp4"
+   ],
+   "caption": "30 days of JustSummarize #shorts",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4"
+   ],
+   "campaign_code": "youtub-d30",
+   "status": "scheduled"
+  },
+  {
+   "id": "d30-instagram-story-6",
+   "day": 30,
+   "date": "2027-01-06",
+   "weekday": "Wed",
+   "theme": "Day 30: thank you",
+   "platform": "instagram-story",
+   "time_utc": "17:00",
+   "kind": "story",
+   "assets": [
+    "assets/images/stories/s04-question.jpg"
+   ],
+   "caption": "Sticker: Question sticker: 'What should we build next?'",
+   "needs_approval": false,
+   "note": "",
+   "asset_urls": [
+    "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s04-question.jpg"
+   ],
+   "campaign_code": "instag-d30",
+   "status": "scheduled"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<script src="kit.js"></script><script src="motion.js"></script><script src="videos.js"></script></head>
+<body><div id="art"></div>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const vid = VIDEOS[id]; vid.w = vid.w || 1080; vid.h = vid.h || 1920;
+const art = document.getElementById("art");
+art.style.width = vid.w + "px"; art.style.height = vid.h + "px";
+let states = [];
+window.ready = document.fonts.load("900 40px Nunito").then(() => document.fonts.load("800 40px Nunito")).then(() => {
+  states = vid.scenes.map((sc) => { const layer = el("div", { position: "absolute", inset: 0 }); art.appendChild(layer); return { sc, layer, s: sc.build(layer, vid) }; });
+  return Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = r; i.onerror = r; })));
+}).then(() => true);
+window.render = (t) => {
+  for (const { sc, layer, s } of states) {
+    const on = t >= sc.from - 0.05 && t <= sc.to + 0.05;
+    layer.style.display = on ? "block" : "none";
+    if (on) sc.update(s, t, vid);
+  }
+  const imgs = [...document.images].filter((i) => !i.complete);
+  return Promise.all(imgs.map((i) => new Promise((r) => { i.onload = r; i.onerror = r; })));
+};
+window.meta = () => ({ w: vid.w, h: vid.h, dur: vid.dur, music: vid.music });
+</script></body></html>

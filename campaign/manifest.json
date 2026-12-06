@@ -1,0 +1,925 @@
+{
+ "assets": [
+  {
+   "path": "assets/images/banners/linkedin-1584x396.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/banners/linkedin-1584x396.jpg",
+   "bytes": 72492,
+   "type": "image",
+   "width": 1584,
+   "height": 396,
+   "alt": "Read less. Know more. JustSummarize for iPhone."
+  },
+  {
+   "path": "assets/images/banners/x-header-1500x500.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/banners/x-header-1500x500.jpg",
+   "bytes": 76415,
+   "type": "image",
+   "width": 1500,
+   "height": 500,
+   "alt": "Read less. Know more. The one line that matters, from anything you read."
+  },
+  {
+   "path": "assets/images/banners/youtube-2560x1440.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/banners/youtube-2560x1440.jpg",
+   "bytes": 165356,
+   "type": "image",
+   "width": 2560,
+   "height": 1440,
+   "alt": "Read less. Know more. JustSummarize for iPhone."
+  },
+  {
+   "path": "assets/images/cards/q01-tabs.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q01-tabs.jpg",
+   "bytes": 90849,
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "alt": "47 tabs open. 0 read."
+  },
+  {
+   "path": "assets/images/cards/q02-save-for-later.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q02-save-for-later.jpg",
+   "bytes": 127458,
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "alt": "Save for later is where articles go to die."
+  },
+  {
+   "path": "assets/images/cards/q03-attention.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q03-attention.jpg",
+   "bytes": 139923,
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "alt": "Don't read everything. Read what deserves your attention."
+  },
+  {
+   "path": "assets/images/cards/q04-worth-it.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q04-worth-it.jpg",
+   "bytes": 147806,
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "alt": "A score ring at 7: Is it worth reading in full? Now you know before you start."
+  },
+  {
+   "path": "assets/images/cards/q05-tldr-check.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q05-tldr-check.jpg",
+   "bytes": 137685,
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "alt": "TL;DR, but you can check it."
+  },
+  {
+   "path": "assets/images/cards/q06-finals.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q06-finals.jpg",
+   "bytes": 127433,
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "alt": "Finals week. 14 PDFs. 3 days. One app."
+  },
+  {
+   "path": "assets/images/cards/q07-new-year.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q07-new-year.jpg",
+   "bytes": 159195,
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "alt": "2027 reading goal: understand more, not finish more."
+  },
+  {
+   "path": "assets/images/cards/q08-one-line-challenge.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/cards/q08-one-line-challenge.jpg",
+   "bytes": 166406,
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "alt": "One Line Challenge: something long, one line."
+  },
+  {
+   "path": "assets/images/carousels/k1-meet/01.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/01.jpg",
+   "bytes": 181367,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Meet JustSummarize carousel, slide 1"
+  },
+  {
+   "path": "assets/images/carousels/k1-meet/02.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/02.jpg",
+   "bytes": 243649,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Meet JustSummarize carousel, slide 2"
+  },
+  {
+   "path": "assets/images/carousels/k1-meet/03.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/03.jpg",
+   "bytes": 229004,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Meet JustSummarize carousel, slide 3"
+  },
+  {
+   "path": "assets/images/carousels/k1-meet/04.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/04.jpg",
+   "bytes": 220249,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Meet JustSummarize carousel, slide 4"
+  },
+  {
+   "path": "assets/images/carousels/k1-meet/05.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/05.jpg",
+   "bytes": 208463,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Meet JustSummarize carousel, slide 5"
+  },
+  {
+   "path": "assets/images/carousels/k1-meet/06.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/06.jpg",
+   "bytes": 175269,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Meet JustSummarize carousel, slide 6"
+  },
+  {
+   "path": "assets/images/carousels/k1-meet/07.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k1-meet/07.jpg",
+   "bytes": 181597,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Meet JustSummarize carousel, slide 7"
+  },
+  {
+   "path": "assets/images/carousels/k2-finals/01.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/01.jpg",
+   "bytes": 133827,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Finals week survival kit carousel, slide 1"
+  },
+  {
+   "path": "assets/images/carousels/k2-finals/02.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/02.jpg",
+   "bytes": 214230,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Finals week survival kit carousel, slide 2"
+  },
+  {
+   "path": "assets/images/carousels/k2-finals/03.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/03.jpg",
+   "bytes": 214101,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Finals week survival kit carousel, slide 3"
+  },
+  {
+   "path": "assets/images/carousels/k2-finals/04.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/04.jpg",
+   "bytes": 204494,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Finals week survival kit carousel, slide 4"
+  },
+  {
+   "path": "assets/images/carousels/k2-finals/05.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/05.jpg",
+   "bytes": 221148,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Finals week survival kit carousel, slide 5"
+  },
+  {
+   "path": "assets/images/carousels/k2-finals/06.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k2-finals/06.jpg",
+   "bytes": 145740,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Finals week survival kit carousel, slide 6"
+  },
+  {
+   "path": "assets/images/carousels/k3-read-less/01.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/01.jpg",
+   "bytes": 138899,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "How to read less and remember more carousel, slide 1"
+  },
+  {
+   "path": "assets/images/carousels/k3-read-less/02.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/02.jpg",
+   "bytes": 157075,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "How to read less and remember more carousel, slide 2"
+  },
+  {
+   "path": "assets/images/carousels/k3-read-less/03.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/03.jpg",
+   "bytes": 143759,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "How to read less and remember more carousel, slide 3"
+  },
+  {
+   "path": "assets/images/carousels/k3-read-less/04.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/04.jpg",
+   "bytes": 134338,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "How to read less and remember more carousel, slide 4"
+  },
+  {
+   "path": "assets/images/carousels/k3-read-less/05.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/05.jpg",
+   "bytes": 137476,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "How to read less and remember more carousel, slide 5"
+  },
+  {
+   "path": "assets/images/carousels/k3-read-less/06.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/06.jpg",
+   "bytes": 142358,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "How to read less and remember more carousel, slide 6"
+  },
+  {
+   "path": "assets/images/carousels/k3-read-less/07.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k3-read-less/07.jpg",
+   "bytes": 154556,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "How to read less and remember more carousel, slide 7"
+  },
+  {
+   "path": "assets/images/carousels/k4-modes/01.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/01.jpg",
+   "bytes": 189199,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Six summary modes carousel, slide 1"
+  },
+  {
+   "path": "assets/images/carousels/k4-modes/02.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/02.jpg",
+   "bytes": 154852,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Six summary modes carousel, slide 2"
+  },
+  {
+   "path": "assets/images/carousels/k4-modes/03.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/03.jpg",
+   "bytes": 165471,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Six summary modes carousel, slide 3"
+  },
+  {
+   "path": "assets/images/carousels/k4-modes/04.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/04.jpg",
+   "bytes": 169799,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Six summary modes carousel, slide 4"
+  },
+  {
+   "path": "assets/images/carousels/k4-modes/05.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/05.jpg",
+   "bytes": 191954,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Six summary modes carousel, slide 5"
+  },
+  {
+   "path": "assets/images/carousels/k4-modes/06.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/06.jpg",
+   "bytes": 190322,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Six summary modes carousel, slide 6"
+  },
+  {
+   "path": "assets/images/carousels/k4-modes/07.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k4-modes/07.jpg",
+   "bytes": 176430,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Six summary modes carousel, slide 7"
+  },
+  {
+   "path": "assets/images/carousels/k5-founder/01.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/01.jpg",
+   "bytes": 149299,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Founder story carousel (needs approval), slide 1"
+  },
+  {
+   "path": "assets/images/carousels/k5-founder/02.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/02.jpg",
+   "bytes": 138059,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Founder story carousel (needs approval), slide 2"
+  },
+  {
+   "path": "assets/images/carousels/k5-founder/03.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/03.jpg",
+   "bytes": 147721,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Founder story carousel (needs approval), slide 3"
+  },
+  {
+   "path": "assets/images/carousels/k5-founder/04.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/04.jpg",
+   "bytes": 141046,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Founder story carousel (needs approval), slide 4"
+  },
+  {
+   "path": "assets/images/carousels/k5-founder/05.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/05.jpg",
+   "bytes": 124884,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Founder story carousel (needs approval), slide 5"
+  },
+  {
+   "path": "assets/images/carousels/k5-founder/06.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k5-founder/06.jpg",
+   "bytes": 142702,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Founder story carousel (needs approval), slide 6"
+  },
+  {
+   "path": "assets/images/carousels/k6-sources/01.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/01.jpg",
+   "bytes": 182868,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "What can you summarize carousel, slide 1"
+  },
+  {
+   "path": "assets/images/carousels/k6-sources/02.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/02.jpg",
+   "bytes": 159401,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "What can you summarize carousel, slide 2"
+  },
+  {
+   "path": "assets/images/carousels/k6-sources/03.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/03.jpg",
+   "bytes": 175108,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "What can you summarize carousel, slide 3"
+  },
+  {
+   "path": "assets/images/carousels/k6-sources/04.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/04.jpg",
+   "bytes": 150787,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "What can you summarize carousel, slide 4"
+  },
+  {
+   "path": "assets/images/carousels/k6-sources/05.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/05.jpg",
+   "bytes": 165894,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "What can you summarize carousel, slide 5"
+  },
+  {
+   "path": "assets/images/carousels/k6-sources/06.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/06.jpg",
+   "bytes": 159819,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "What can you summarize carousel, slide 6"
+  },
+  {
+   "path": "assets/images/carousels/k6-sources/07.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/carousels/k6-sources/07.jpg",
+   "bytes": 152816,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "What can you summarize carousel, slide 7"
+  },
+  {
+   "path": "assets/images/comparisons/c01-long-way.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c01-long-way.jpg",
+   "bytes": 159349,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "The long way, 20 minutes, versus one line and a Worth-It Score."
+  },
+  {
+   "path": "assets/images/comparisons/c02-vs-copy-paste.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c02-vs-copy-paste.jpg",
+   "bytes": 170264,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Seven steps to summarize with a chatbot versus one share to JustSummarize."
+  },
+  {
+   "path": "assets/images/comparisons/c03-subscription.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c03-subscription.jpg",
+   "bytes": 180302,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "A subscription versus JustSummarize credits that never expire."
+  },
+  {
+   "path": "assets/images/comparisons/c04-highlighter.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c04-highlighter.jpg",
+   "bytes": 158562,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "A page highlighted everywhere versus one Golden Line."
+  },
+  {
+   "path": "assets/images/comparisons/c05-recall.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c05-recall.jpg",
+   "bytes": 205936,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Rereading notes versus Study Notes, flashcards and Ask."
+  },
+  {
+   "path": "assets/images/comparisons/c06-save-for-later.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/comparisons/c06-save-for-later.jpg",
+   "bytes": 180186,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Save for later versus summarized now."
+  },
+  {
+   "path": "assets/images/features/f01-golden-line.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f01-golden-line.jpg",
+   "bytes": 217948,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "One line. The whole point. The Golden Line in the JustSummarize app."
+  },
+  {
+   "path": "assets/images/features/f02-worth-it-score.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f02-worth-it-score.jpg",
+   "bytes": 214696,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Worth reading in full? The Worth-It Score of 7 with its reason."
+  },
+  {
+   "path": "assets/images/features/f03-ask.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f03-ask.jpg",
+   "bytes": 213972,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Ask it anything. A question and an answer that quotes the source."
+  },
+  {
+   "path": "assets/images/features/f04-six-modes.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f04-six-modes.jpg",
+   "bytes": 212180,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Six summary modes: Quick TL;DR, Key Points, Study Notes, Research Paper, Guidelines, Meeting or Lecture."
+  },
+  {
+   "path": "assets/images/features/f05-sources.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f05-sources.jpg",
+   "bytes": 194316,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Anything you have to read: PDF, Scan, Record and YouTube buttons in the app."
+  },
+  {
+   "path": "assets/images/features/f06-library.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f06-library.jpg",
+   "bytes": 167850,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Find it again in a second: the searchable history of summaries."
+  },
+  {
+   "path": "assets/images/features/f07-privacy.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f07-privacy.jpg",
+   "bytes": 207834,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Private by default: the app's privacy settings with cloud processing switched off."
+  },
+  {
+   "path": "assets/images/features/f08-languages.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f08-languages.jpg",
+   "bytes": 197767,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Summaries in 24 languages, listed by name."
+  },
+  {
+   "path": "assets/images/features/f09-credits.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f09-credits.jpg",
+   "bytes": 180650,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "10 free, no subscription: credit packs of 50, 100 and 200."
+  },
+  {
+   "path": "assets/images/features/f10-paste.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f10-paste.jpg",
+   "bytes": 234138,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Paste. Tap. Done. Text pasted into the app's input box."
+  },
+  {
+   "path": "assets/images/features/f11-research-mode.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f11-research-mode.jpg",
+   "bytes": 158379,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Research Paper mode: Objective, Methods, Results, Limitations, Bottom line."
+  },
+  {
+   "path": "assets/images/features/f12-lecture-mode.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f12-lecture-mode.jpg",
+   "bytes": 149398,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Meeting or Lecture mode: Topics, Decisions, Action items."
+  },
+  {
+   "path": "assets/images/features/f13-guidelines-mode.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/features/f13-guidelines-mode.jpg",
+   "bytes": 196710,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Guidelines mode: recommendations, who it applies to, doses kept as written."
+  },
+  {
+   "path": "assets/images/launch/launch-landscape.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/launch/launch-landscape.jpg",
+   "bytes": 233570,
+   "type": "image",
+   "width": 1600,
+   "height": 900,
+   "alt": "Read less. Know more. JustSummarize on iPhone with the Golden Line enlarged."
+  },
+  {
+   "path": "assets/images/launch/launch-portrait.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/launch/launch-portrait.jpg",
+   "bytes": 227969,
+   "type": "image",
+   "width": 1080,
+   "height": 1350,
+   "alt": "Meet JustSummarize: an iPhone showing a summary, with its Golden Line enlarged."
+  },
+  {
+   "path": "assets/images/launch/launch-square.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/launch/launch-square.jpg",
+   "bytes": 143188,
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "alt": "JustSummarize app icon with the headline Read less. Know more., a gold line, and Free on the App Store."
+  },
+  {
+   "path": "assets/images/launch/launch-story.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/launch/launch-story.jpg",
+   "bytes": 245016,
+   "type": "image",
+   "width": 1080,
+   "height": 1920,
+   "alt": "It's live. Read less. Know more. An iPhone shows a summary and its Golden Line."
+  },
+  {
+   "path": "assets/images/launch/og-1200x630.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/launch/og-1200x630.jpg",
+   "bytes": 131627,
+   "type": "image",
+   "width": 1200,
+   "height": 630,
+   "alt": "JustSummarize for iPhone: Read less. Know more."
+  },
+  {
+   "path": "assets/images/product-hunt/ph-1.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-1.jpg",
+   "bytes": 167778,
+   "type": "image",
+   "width": 1270,
+   "height": 760,
+   "alt": "JustSummarize product-hunt ph-1"
+  },
+  {
+   "path": "assets/images/product-hunt/ph-2.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-2.jpg",
+   "bytes": 167563,
+   "type": "image",
+   "width": 1270,
+   "height": 760,
+   "alt": "JustSummarize product-hunt ph-2"
+  },
+  {
+   "path": "assets/images/product-hunt/ph-3.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-3.jpg",
+   "bytes": 162324,
+   "type": "image",
+   "width": 1270,
+   "height": 760,
+   "alt": "JustSummarize product-hunt ph-3"
+  },
+  {
+   "path": "assets/images/product-hunt/ph-4.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-4.jpg",
+   "bytes": 170302,
+   "type": "image",
+   "width": 1270,
+   "height": 760,
+   "alt": "JustSummarize product-hunt ph-4"
+  },
+  {
+   "path": "assets/images/product-hunt/ph-5.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-5.jpg",
+   "bytes": 162897,
+   "type": "image",
+   "width": 1270,
+   "height": 760,
+   "alt": "JustSummarize product-hunt ph-5"
+  },
+  {
+   "path": "assets/images/product-hunt/ph-thumbnail-240.png",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/product-hunt/ph-thumbnail-240.png",
+   "bytes": 24648,
+   "type": "image",
+   "width": 240,
+   "height": 240,
+   "alt": "JustSummarize product-hunt ph-thumbnail-240"
+  },
+  {
+   "path": "assets/images/stories/s01-live.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s01-live.jpg",
+   "bytes": 244965,
+   "type": "image",
+   "width": 1080,
+   "height": 1920,
+   "alt": "JustSummarize stories s01-live"
+  },
+  {
+   "path": "assets/images/stories/s02-poll-tabs.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s02-poll-tabs.jpg",
+   "bytes": 174180,
+   "type": "image",
+   "width": 1080,
+   "height": 1920,
+   "alt": "JustSummarize stories s02-poll-tabs"
+  },
+  {
+   "path": "assets/images/stories/s03-try-free.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s03-try-free.jpg",
+   "bytes": 280113,
+   "type": "image",
+   "width": 1080,
+   "height": 1920,
+   "alt": "JustSummarize stories s03-try-free"
+  },
+  {
+   "path": "assets/images/stories/s04-question.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s04-question.jpg",
+   "bytes": 176748,
+   "type": "image",
+   "width": 1080,
+   "height": 1920,
+   "alt": "JustSummarize stories s04-question"
+  },
+  {
+   "path": "assets/images/stories/s05-finals.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s05-finals.jpg",
+   "bytes": 184779,
+   "type": "image",
+   "width": 1080,
+   "height": 1920,
+   "alt": "JustSummarize stories s05-finals"
+  },
+  {
+   "path": "assets/images/stories/s06-holidays.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s06-holidays.jpg",
+   "bytes": 147224,
+   "type": "image",
+   "width": 1080,
+   "height": 1920,
+   "alt": "JustSummarize stories s06-holidays"
+  },
+  {
+   "path": "assets/images/stories/s07-new-year.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s07-new-year.jpg",
+   "bytes": 170001,
+   "type": "image",
+   "width": 1080,
+   "height": 1920,
+   "alt": "JustSummarize stories s07-new-year"
+  },
+  {
+   "path": "assets/images/stories/s08-challenge.jpg",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/images/stories/s08-challenge.jpg",
+   "bytes": 164572,
+   "type": "image",
+   "width": 1080,
+   "height": 1920,
+   "alt": "JustSummarize stories s08-challenge"
+  },
+  {
+   "path": "assets/videos/v01-launch-film-16x9.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film-16x9.mp4",
+   "bytes": 5464075,
+   "type": "video",
+   "width": 1920,
+   "height": 1080,
+   "seconds": 30.0,
+   "description": "30-second launch film (16:9 for X, LinkedIn, YouTube)"
+  },
+  {
+   "path": "assets/videos/v01-launch-film.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v01-launch-film.mp4",
+   "bytes": 15732156,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 30.0,
+   "description": "30-second launch film (9:16, sound on, captions burned in)"
+  },
+  {
+   "path": "assets/videos/v02-too-long.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v02-too-long.mp4",
+   "bytes": 4882199,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 10.0,
+   "description": "10-second teaser: Too long? (9:16, sound on, captions burned in)"
+  },
+  {
+   "path": "assets/videos/v03-golden-line.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v03-golden-line.mp4",
+   "bytes": 8000118,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 15.0,
+   "description": "The Golden Line (9:16, sound on, captions burned in)"
+  },
+  {
+   "path": "assets/videos/v04-worth-it.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v04-worth-it.mp4",
+   "bytes": 3843526,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 15.0,
+   "description": "The Worth-It Score (9:16, sound on, captions burned in)"
+  },
+  {
+   "path": "assets/videos/v05-ask.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v05-ask.mp4",
+   "bytes": 3993305,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 15.0,
+   "description": "Ask, with answers that quote the source (9:16, sound on, captions burned in)"
+  },
+  {
+   "path": "assets/videos/v06-sources.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v06-sources.mp4",
+   "bytes": 4103043,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 15.0,
+   "description": "What you can summarize (9:16, sound on, captions burned in)"
+  },
+  {
+   "path": "assets/videos/v07-modes.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v07-modes.mp4",
+   "bytes": 3460706,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 15.0,
+   "description": "Six modes (9:16, sound on, captions burned in)"
+  },
+  {
+   "path": "assets/videos/v08-vs-copy-paste-16x9.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v08-vs-copy-paste-16x9.mp4",
+   "bytes": 2317750,
+   "type": "video",
+   "width": 1920,
+   "height": 1080,
+   "seconds": 20.0,
+   "description": "Seven steps or one (16:9 for X, LinkedIn, YouTube)"
+  },
+  {
+   "path": "assets/videos/v08-vs-copy-paste.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v08-vs-copy-paste.mp4",
+   "bytes": 5165974,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 20.0,
+   "description": "Seven steps or one (9:16, sound on, captions burned in)"
+  },
+  {
+   "path": "assets/videos/v09-finals.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v09-finals.mp4",
+   "bytes": 5064057,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 15.0,
+   "description": "Finals week plan (9:16, sound on, captions burned in)"
+  },
+  {
+   "path": "assets/videos/v10-founder.mp4",
+   "url": "https://raw.githubusercontent.com/mustafanabilios/justsummarize/main/campaign/assets/videos/v10-founder.mp4",
+   "bytes": 7079573,
+   "type": "video",
+   "width": 1080,
+   "height": 1920,
+   "seconds": 20.0,
+   "description": "Founder: built without a Mac (needs approval) (9:16, sound on, captions burned in)"
+  }
+ ]
+}
