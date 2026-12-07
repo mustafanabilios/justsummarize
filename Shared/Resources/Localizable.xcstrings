@@ -1531,6 +1531,40 @@
         }
       }
     },
+    "Continue without an account": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تابع بدون حساب"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Konto fortfahren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar sin cuenta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer sans compte"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar sem conta"
+          }
+        }
+      }
+    },
     "Copied": {
       "localizations": {
         "ar": {
@@ -2173,6 +2207,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anteriores"
+          }
+        }
+      }
+    },
+    "Error code: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز الخطأ: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlercode: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código de error: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code d’erreur : %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código do erro: %@"
           }
         }
       }
@@ -5777,6 +5845,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entre para guardar seus resumos no iCloud e abri-los em seus outros dispositivos."
+          }
+        }
+      }
+    },
+    "Sign in with Apple isn’t available right now. Every feature works without an account, and you can sign in later from the You tab.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الدخول عبر Apple غير متاح الآن. كل الميزات تعمل بدون حساب، ويمكنك تسجيل الدخول لاحقًا من صفحة «أنت»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Apple anmelden ist gerade nicht verfügbar. Alles funktioniert auch ohne Konto, und du kannst dich später unter „Du“ anmelden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Apple no está disponible ahora. Todas las funciones van sin cuenta y puedes iniciar sesión más tarde desde Tú."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion avec Apple n’est pas disponible pour le moment. Tout fonctionne sans compte, et vous pourrez vous connecter plus tard depuis Vous."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrar com a Apple não está disponível agora. Tudo funciona sem conta, e você pode entrar depois em Você."
+          }
+        }
+      }
+    },
+    "Sign in with Apple isn’t available right now. Every feature works without an account.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الدخول عبر Apple غير متاح الآن. كل الميزات تعمل بدون حساب."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Apple anmelden ist gerade nicht verfügbar. Alles funktioniert auch ohne Konto."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Apple no está disponible ahora. Todas las funciones van sin cuenta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion avec Apple n’est pas disponible pour le moment. Tout fonctionne sans compte."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrar com a Apple não está disponível agora. Tudo funciona sem conta."
           }
         }
       }

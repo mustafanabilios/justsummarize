@@ -54,23 +54,35 @@ struct SignInStep: View {
                         .foregroundStyle(Theme.accent)
                         .frame(height: 54)
                         .transition(.opacity.combined(with: .scale(scale: 0.9)))
-                } else {
-                    if failed {
-                        Text("Sign in didn’t work. Try again, or continue without an account.")
+                } else if failed {
+                    // Never a dead end: say what happened, and make going on without an account the main action.
+                    VStack(spacing: 6) {
+                        Text("Sign in with Apple isn’t available right now. Every feature works without an account, and you can sign in later from the You tab.")
                             .font(.footnote)
                             .foregroundStyle(Theme.inkSecondary)
                             .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let code = model.account.lastFailureCode {
+                            Text("Error code: \(String(code))")
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(Theme.inkSecondary)
+                        }
                     }
-                    SignInWithAppleButton(.signIn) { request in
-                        AccountService.configure(request)
-                    } onCompletion: { result in
-                        finish(result)
+                    .accessibilityElement(children: .combine)
+                    Button(action: onDone) {
+                        Text("Continue without an account")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, minHeight: 54)
                     }
-                    .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-                    .frame(height: 54)
-                    .clipShape(.rect(cornerRadius: Theme.radius, style: .continuous))
-                    .accessibilityIdentifier("signin.apple")
-                    Button("Not now", action: onDone)
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.roundedRectangle(radius: Theme.radius))
+                    .accessibilityIdentifier("signin.continue")
+                    signInButton
+                        .frame(height: 48)
+                } else {
+                    signInButton
+                        .frame(height: 54)
+                    Button("Continue without an account", action: onDone)
                         .font(.subheadline.weight(.semibold))
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("signin.skip")
@@ -83,6 +95,17 @@ struct SignInStep: View {
         .sensoryFeedback(.impact(weight: .light), trigger: risen)
         .sensoryFeedback(.success, trigger: isDone)
         .task { await play() }
+    }
+
+    private var signInButton: some View {
+        SignInWithAppleButton(.signIn) { request in
+            AccountService.configure(request)
+        } onCompletion: { result in
+            finish(result)
+        }
+        .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+        .clipShape(.rect(cornerRadius: Theme.radius, style: .continuous))
+        .accessibilityIdentifier("signin.apple")
     }
 
     // MARK: Scene

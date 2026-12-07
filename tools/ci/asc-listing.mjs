@@ -142,6 +142,18 @@ if (on("SCREENSHOTS")) {
   }
 }
 
+// 4a. Remove every app preview (PREVIEW_DELETE=1).
+if (on("PREVIEW_DELETE")) {
+  say("Removing app previews:");
+  for (const l of localizations) {
+    for (const set of await all(`/v1/appStoreVersionLocalizations/${l.id}/appPreviewSets`)) {
+      for (const p of await all(`/v1/appPreviewSets/${set.id}/appPreviews`)) {
+        await step(`${l.attributes.locale}: remove ${p.attributes.fileName}`, () => api("DELETE", `/v1/appPreviews/${p.id}`));
+      }
+    }
+  }
+}
+
 // 4. App previews: one 6.9-inch preview per localization.
 if (on("PREVIEW")) {
   say("App previews:");

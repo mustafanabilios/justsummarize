@@ -2,6 +2,7 @@ import AuthenticationServices
 import CoreLogic
 import Foundation
 import Observation
+import OSLog
 import UIKit
 
 /// Who is signed in with Apple, and the picture shown for them.
@@ -28,6 +29,10 @@ public final class AccountService {
     public private(set) var avatar: UIImage?
     public private(set) var avatarData: Data?
     public private(set) var profileUpdatedAt = Date(timeIntervalSince1970: 0)
+    /// The code of the last failed sign-in (ASAuthorizationError or NSError), shown small so a report can quote it.
+    public private(set) var lastFailureCode: Int?
+
+    @ObservationIgnored private let log = Logger(subsystem: "com.vibecode.gistaudio.ancrms", category: "account")
 
     @ObservationIgnored private let defaults = SharedContainer.defaults
 
@@ -62,9 +67,17 @@ public final class AccountService {
     public func complete(_ result: Result<ASAuthorization, Error>) -> Outcome {
         switch result {
         case .failure(let error):
-            return (error as? ASAuthorizationError)?.code == .canceled ? .cancelled : .failed
+            if (error as? ASAuthorizationError)?.code == .canceled { return .cancelled }
+            let ns = error as NSError
+            lastFailureCode = ns.code
+            log.error("Sign in with Apple failed: \(ns.domain, privacy: .public) \(ns.code, privacy: .public)")
+            return .failed
         case .success(let authorization):
-            guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential else { return .failed }
+            guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential else {
+                lastFailureCode = -1
+                return .failed
+            }
+            lastFailureCode = nil
             if let current = userID, current != credential.user { clearProfile() }
             userID = credential.user
             defaults.set(credential.user, forKey: Key.userID)

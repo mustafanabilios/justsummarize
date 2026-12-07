@@ -300,9 +300,12 @@ private struct AccountSection: View {
                 .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                 .accessibilityIdentifier("you.signIn")
                 if failed {
-                    Text("Sign in didn’t work. Try again, or continue without an account.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Sign in with Apple isn’t available right now. Every feature works without an account.")
+                        if let code = model.account.lastFailureCode { Text("Error code: \(String(code))").monospacedDigit() }
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
                 }
             }
         } header: {

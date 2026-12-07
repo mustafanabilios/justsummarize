@@ -25,6 +25,10 @@ on:
         description: "Replace the app preview video"
         type: boolean
         default: false
+      remove_previews:
+        description: "Remove every app preview"
+        type: boolean
+        default: false
       creative:
         description: "Header and search results images"
         type: boolean
@@ -58,6 +62,7 @@ jobs:
           TEXT: ${{ inputs.text && '1' || '0' }}
           SCREENSHOTS: ${{ inputs.screenshots && '1' || '0' }}
           PREVIEW: ${{ inputs.preview && '1' || '0' }}
+          PREVIEW_DELETE: ${{ inputs.remove_previews && '1' || '0' }}
           CREATIVE: ${{ inputs.creative && '1' || '0' }}
           PRIVACY_URL: ${{ inputs.privacy_url }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
