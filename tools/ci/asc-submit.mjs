@@ -32,6 +32,10 @@ try {
   say("version added to the submission");
 } catch (e) { say(`add version: ${e.message}`); }
 const items = await all(`/v1/reviewSubmissions/${submission.id}/items`);
+if (!items.length) {
+  for (const p of await all(`/v1/apps/${APP_ID}/inAppPurchasesV2`)) say(`IAP ${p.attributes.productId}: ${p.attributes.state}`);
+  throw new Error("Nothing could be added to the submission; see the reasons above");
+}
 say(`submission items: ${items.length}`);
 await api("PATCH", `/v1/reviewSubmissions/${submission.id}`, { data: { type: "reviewSubmissions", id: submission.id, attributes: { submitted: true } } });
 say("SUBMITTED for review");

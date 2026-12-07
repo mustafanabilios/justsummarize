@@ -28,8 +28,9 @@ export const api = async (method, path, body) => {
   if (response.status === 204) return {};
   const json = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const detail = (json.errors ?? []).map((e) => `${e.code}: ${e.detail ?? e.title}${e.source?.pointer ? ` (${e.source.pointer})` : ""}`).join(" | ") || JSON.stringify(json);
-    throw new Error(`${method} ${path.replace(/^https:\/\/[^/]+/, "")} -> ${response.status} ${detail.slice(0, 600)}`);
+    const assoc = (e) => { const a = e.meta?.associatedErrors; if (!a) return ""; return " [" + Object.entries(a).map(([k, v]) => `${k}: ${v.map((x) => `${x.code} ${x.detail ?? x.title}`).join("; ")}`).join(" | ") + "]"; };
+    const detail = (json.errors ?? []).map((e) => `${e.code}: ${e.detail ?? e.title}${e.source?.pointer ? ` (${e.source.pointer})` : ""}${assoc(e)}`).join(" | ") || JSON.stringify(json);
+    throw new Error(`${method} ${path.replace(/^https:\/\/[^/]+/, "")} -> ${response.status} ${detail.slice(0, 3000)}`);
   }
   return json;
 };
