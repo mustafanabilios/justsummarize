@@ -1,0 +1,26 @@
+name: diag-siwa
+# Read-only diagnosis of Sign in with Apple: App ID capabilities and the entitlements in the signing profile.
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: App ID capabilities
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: node tools/ci/asc-siwa.mjs
+      - name: Profile entitlements
+        env:
+          PROFILE_B64: ${{ secrets.PROFILE_B64 }}
+        run: |
+          echo "$PROFILE_B64" | base64 --decode > p.mobileprovision
+          security cms -D -i p.mobileprovision > p.plist
+          /usr/libexec/PlistBuddy -c "Print :Name" p.plist
+          /usr/libexec/PlistBuddy -c "Print :ExpirationDate" p.plist
+          /usr/libexec/PlistBuddy -c "Print :Entitlements" p.plist | grep -v "team-identifier" 
+          rm -f p.mobileprovision p.plist
