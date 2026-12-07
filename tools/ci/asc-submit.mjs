@@ -22,8 +22,26 @@ for (const p of await all(`/v1/apps/${APP_ID}/inAppPurchasesV2`)) {
   } catch (e) { say(`IAP ${p.attributes.productId}: ${e.message}`); }
 }
 
-// Reuse an open review submission, or start one.
-const open = (await all(`/v1/reviewSubmissions?filter[app]=${APP_ID}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW`))[0];
+// A rejected submission that already holds this version is resubmitted as is (Apple requires it).
+const subs = await all(`/v1/reviewSubmissions?filter[app]=${APP_ID}&filter[platform]=IOS`);
+subs.forEach((s) => say(`submission ${s.id}: ${s.attributes.state}`));
+for (const s of subs.filter((s) => s.attributes.state === "READY_FOR_REVIEW")) {
+  const its = await all(`/v1/reviewSubmissions/${s.id}/items`);
+  if (!its.length) { await api("PATCH", `/v1/reviewSubmissions/${s.id}`, { data: { type: "reviewSubmissions", id: s.id, attributes: { canceled: true } } }).catch(() => {}); say(`canceled empty ${s.id}`); }
+}
+const unresolved = subs.find((s) => s.attributes.state === "UNRESOLVED_ISSUES");
+if (unresolved) {
+  const its = await all(`/v1/reviewSubmissions/${unresolved.id}/items?include=appStoreVersion`);
+  say(`resubmitting ${unresolved.id} with ${its.length} item(s): ${its.map((i) => i.attributes.state).join(", ")}`);
+  await api("PATCH", `/v1/reviewSubmissions/${unresolved.id}`, { data: { type: "reviewSubmissions", id: unresolved.id, attributes: { submitted: true } } });
+  say("SUBMITTED for review");
+  for (const p of await all(`/v1/apps/${APP_ID}/inAppPurchasesV2`)) say(`IAP ${p.attributes.productId}: ${p.attributes.state}`);
+  const after = (await all(`/v1/apps/${APP_ID}/appStoreVersions?filter[versionString]=${VERSION}&filter[platform]=IOS`))[0];
+  say(`Version ${VERSION}: ${after.attributes.appStoreState}`);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, "```\n" + out.join("\n") + "\n```\n");
+  process.exit(0);
+}
+const open = subs.find((s) => s.attributes.state === "READY_FOR_REVIEW");
 const submission = open ?? (await api("POST", "/v1/reviewSubmissions", { data: { type: "reviewSubmissions", attributes: { platform: "IOS" },
   relationships: { app: { data: { type: "apps", id: APP_ID } } } } })).data;
 try {
