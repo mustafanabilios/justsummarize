@@ -16,7 +16,7 @@ Sign in with Apple is optional in JustSummarize. It is only used to sync the use
 
 We have verified that the App ID has the Sign in with Apple capability and that the distribution profile and the signed build carry the com.apple.developer.applesignin entitlement. The failure appears when Sign in with Apple cannot complete on the device (for example, when no Apple Account is signed in and credentials are typed into the sheet).
 
-In build [NEW BUILD NUMBER] we made sure this can never block access to the app:
+In build 2612070943 we made sure this can never block access to the app:
 - The sign-in page's secondary button now reads "Continue without an account" (it previously read "Not now").
 - If Sign in with Apple fails for any reason, the page explains that every feature works without an account, shows the error code, and makes "Continue without an account" the main button. The person can try signing in again at any time from the You tab.
 
