@@ -8,7 +8,7 @@ How to try each input:
 - PDF: Home > "Try a sample PDF" (shown while the library is empty), or PDF to choose a file.
 - Scan: Scan > use the camera or choose photos of a printed page.
 - Audio: Record > record about 30 seconds of speech, or import an audio file.
-- YouTube: YouTube > paste a link to a video that has captions, e.g. https://www.youtube.com/watch?v=jNQXAC9IVRw
+- YouTube: YouTube > paste a link to a video that has captions, e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ
 - Share Sheet: share a Safari page, a PDF from Files, or selected text to JustSummarize.
 - After a summary: Ask, Flashcards, Share Card and Export are in the bar at the bottom.
 
