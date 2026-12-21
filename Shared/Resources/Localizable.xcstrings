@@ -35,6 +35,40 @@
         }
       }
     },
+    "%@ of %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ من %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ von %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sur %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de %@"
+          }
+        }
+      }
+    },
     "%lld cards": {
       "localizations": {
         "ar": {
@@ -575,6 +609,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adicionar créditos"
+          }
+        }
+      }
+    },
+    "Add credits and we’ll carry on with the rest of the pile.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف كريدت وسنكمل باقي الروابط."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge Credits hinzu, dann machen wir mit dem Rest weiter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade créditos y seguiremos con el resto de la pila."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez des crédits et nous poursuivrons avec le reste de la pile."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione créditos e seguimos com o resto da pilha."
           }
         }
       }
@@ -1633,6 +1701,40 @@
         }
       }
     },
+    "Couldn’t read": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّرت القراءة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht lesbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo leer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture impossible"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler"
+          }
+        }
+      }
+    },
     "Couldn’t sync": {
       "localizations": {
         "ar": {
@@ -2143,6 +2245,40 @@
         }
       }
     },
+    "Each link becomes a saved summary in your History.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل رابط يصبح ملخصًا محفوظًا في السجل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Link wird eine gespeicherte Zusammenfassung in deinem Verlauf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada enlace se convierte en un resumen guardado en tu historial."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque lien devient un résumé enregistré dans votre historique."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada link vira um resumo salvo no seu histórico."
+          }
+        }
+      }
+    },
     "Each square is half an hour.": {
       "localizations": {
         "ar": {
@@ -2619,6 +2755,40 @@
         }
       }
     },
+    "Get credits": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على كريدت"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credits holen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtener créditos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenir des crédits"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obter créditos"
+          }
+        }
+      }
+    },
     "Golden Line": {
       "localizations": {
         "ar": {
@@ -2891,6 +3061,40 @@
         }
       }
     },
+    "In the queue": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الانتظار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Warteschlange"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En cola"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na fila"
+          }
+        }
+      }
+    },
     "JustSummarize": {
       "localizations": {
         "ar": {
@@ -3159,6 +3363,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Link"
+          }
+        }
+      }
+    },
+    "Links found: %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الروابط المكتشفة: %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefundene Links: %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlaces encontrados: %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liens trouvés : %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links encontrados: %lld"
           }
         }
       }
@@ -3499,6 +3737,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mais popular"
+          }
+        }
+      }
+    },
+    "New pile": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كومة جديدة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Liste"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva pila"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle pile"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova pilha"
           }
         }
       }
@@ -3911,6 +4183,74 @@
         }
       }
     },
+    "One credit per link we summarize, none for a link we can’t read. Credits: %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كريدت واحد لكل رابط نلخّصه، ولا شيء للرابط الذي لا نستطيع قراءته. الكريدت: %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Credit pro zusammengefasstem Link, keiner für einen Link, den wir nicht lesen können. Credits: %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un crédito por enlace que resumimos, ninguno por un enlace que no podemos leer. Créditos: %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un crédit par lien résumé, aucun pour un lien illisible. Crédits : %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um crédito por link resumido, nenhum por um link que não conseguimos ler. Créditos: %lld"
+          }
+        }
+      }
+    },
+    "One link per line, or paste a whole list": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابط في كل سطر، أو الصق قائمة كاملة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Link pro Zeile oder eine ganze Liste einfügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un enlace por línea, o pega una lista entera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lien par ligne, ou collez une liste entière"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um link por linha, ou cole uma lista inteira"
+          }
+        }
+      }
+    },
     "One-time purchase. No subscription. Credits never expire.": {
       "localizations": {
         "ar": {
@@ -4281,6 +4621,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cole um link ou texto"
+          }
+        }
+      }
+    },
+    "Paste up to 20 links, articles or YouTube videos. We summarize each one and rank them by what’s worth your time.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصق حتى 20 رابطًا لمقالات أو فيديوهات يوتيوب. نلخّص كل رابط ونرتّبها حسب ما يستحق وقتك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge bis zu 20 Links zu Artikeln oder YouTube-Videos ein. Wir fassen jeden zusammen und ordnen sie danach, was deine Zeit wert ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega hasta 20 enlaces de artículos o vídeos de YouTube. Resumimos cada uno y los ordenamos según lo que merece tu tiempo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez jusqu’à 20 liens d’articles ou de vidéos YouTube. Nous résumons chacun et les classons selon ce qui mérite votre temps."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole até 20 links de artigos ou vídeos do YouTube. Resumimos cada um e os ordenamos pelo que vale seu tempo."
+          }
+        }
+      }
+    },
+    "Paste up to 20 links. See which deserve your time.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصق حتى 20 رابطًا، واعرف أيها يستحق وقتك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge bis zu 20 Links ein. Sieh, welche deine Zeit wert sind."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega hasta 20 enlaces. Descubre cuáles merecen tu tiempo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez jusqu’à 20 liens. Voyez lesquels méritent votre temps."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole até 20 links. Veja quais merecem seu tempo."
           }
         }
       }
@@ -4795,6 +5203,40 @@
         }
       }
     },
+    "Reading you can leave: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة يمكنك تركها: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesezeit, die du dir sparen kannst: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lectura que puedes dejar: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture que vous pouvez laisser : %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leitura que você pode deixar: %@"
+          }
+        }
+      }
+    },
     "Reading…": {
       "localizations": {
         "ar": {
@@ -5165,6 +5607,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exemplos aproximados. O tempo depende da fonte."
+          }
+        }
+      }
+    },
+    "Safe to skip": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك تخطّيه"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kann übersprungen werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes saltarlo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez passer"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pode pular"
           }
         }
       }
@@ -6151,6 +6627,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Algo deu errado ao resumir."
+          }
+        }
+      }
+    },
+    "Sorting your pile…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نفرز روابطك…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Liste wird sortiert …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasificando tu pila…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tri de votre pile…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organizando sua pilha…"
           }
         }
       }
@@ -7413,6 +7923,40 @@
         }
       }
     },
+    "The summary is enough": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملخص يكفي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zusammenfassung reicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El resumen basta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le résumé suffit"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O resumo basta"
+          }
+        }
+      }
+    },
     "The summary service is unavailable right now.": {
       "localizations": {
         "ar": {
@@ -7991,6 +8535,40 @@
         }
       }
     },
+    "Too many tabs?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عندك تبويبات كثيرة؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu viele Tabs?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Demasiadas pestañas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trop d’onglets ?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abas demais?"
+          }
+        }
+      }
+    },
     "Transcription isn’t available for this language on this iPhone.": {
       "localizations": {
         "ar": {
@@ -8021,6 +8599,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "A transcrição não está disponível neste idioma neste iPhone."
+          }
+        }
+      }
+    },
+    "Triage": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفرز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triaje"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tri"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triagem"
+          }
+        }
+      }
+    },
+    "Triage %lld links": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افرز %lld روابط"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Links sichten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasificar %lld enlaces"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trier %lld liens"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fazer triagem de %lld links"
+          }
+        }
+      }
+    },
+    "Triage a reading pile": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افرز كومة قراءاتك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leseliste sichten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasifica tu pila de lectura"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triez votre pile de lecture"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faça a triagem da sua pilha de leitura"
+          }
+        }
+      }
+    },
+    "Triage links": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افرز الروابط"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links sichten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasificar enlaces"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trier les liens"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fazer triagem dos links"
           }
         }
       }
@@ -8531,6 +9245,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aguardando aprovação"
+          }
+        }
+      }
+    },
+    "Waiting for credits: %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بانتظار الكريدت: %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten auf Credits: %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando créditos: %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de crédits : %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguardando créditos: %lld"
           }
         }
       }
@@ -9079,6 +9827,40 @@
         }
       }
     },
+    "Worth reading in full": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستحق القراءة كاملًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lohnt sich ganz zu lesen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merece leerse entero"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mérite une lecture complète"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vale a leitura completa"
+          }
+        }
+      }
+    },
     "Worth reading in full?": {
       "localizations": {
         "ar": {
@@ -9143,6 +9925,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nota de relevância"
+          }
+        }
+      }
+    },
+    "Worth-It Score: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "درجة الجدوى: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lohnt-sich-Wert: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntuación de interés: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note d’intérêt : %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota de relevância: %@"
           }
         }
       }
@@ -9483,6 +10299,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seus créditos ficaram guardados neste iPhone. Continue de onde parou."
+          }
+        }
+      }
+    },
+    "Your pile, sorted": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روابطك مفروزة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Liste, sortiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu pila, clasificada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre pile, triée"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua pilha, organizada"
           }
         }
       }

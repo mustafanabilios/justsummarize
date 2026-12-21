@@ -1,1 +1,4 @@
-Refeito do zero: mais rápido e leve, IA privada no aparelho, árabe, resumos de YouTube e voz, perguntas e flashcards. Comece com 10 créditos de presente.
+Novo: Triagem, para sua pilha de leitura.
+Cole até 20 links (artigos ou vídeos do YouTube) e o JustSummarize lê todos e os ordena pela Nota de relevância: vale a leitura completa, o resumo basta ou pode pular. Toque em qualquer um para abrir o resumo.
+Cole dois ou mais links no Início e a Triagem abre sozinha. Um crédito por link resumido, nada por um link que não conseguimos ler.
+Além disso: o texto compartilhado de outros apps agora é lido corretamente, qualquer que seja a codificação.

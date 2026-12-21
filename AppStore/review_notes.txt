@@ -9,6 +9,10 @@ How to try each input:
 - Scan: Scan > use the camera or choose photos of a printed page.
 - Audio: Record > record about 30 seconds of speech, or import an audio file.
 - YouTube: YouTube > paste a link to a video that has captions, e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ
+- Triage (new in 3.1): Home > "Triage a reading pile", paste these two lines and tap "Triage 2 links":
+  https://en.wikipedia.org/wiki/Sleep
+  https://en.wikipedia.org/wiki/Memory
+  Each link is summarized (one credit each) and sorted by Worth-It Score; tap a row to open its summary. Pasting two or more links into the Home field opens Triage too.
 - Share Sheet: share a Safari page, a PDF from Files, or selected text to JustSummarize.
 - After a summary: Ask, Flashcards, Share Card and Export are in the bar at the bottom.
 

@@ -1,1 +1,4 @@
-Von Grund auf neu: schneller, schlanker, private KI auf dem Gerät, Arabisch, YouTube- und Sprachzusammenfassungen, Fragen und Lernkarten. Zum Start 10 Credits geschenkt.
+Neu: Sichten, für deinen Lesestapel.
+Füge bis zu 20 Links ein (Artikel oder YouTube-Videos). JustSummarize liest alle und sortiert sie nach Lohnt-sich-Wert: lohnt sich ganz zu lesen, die Zusammenfassung reicht oder kann übersprungen werden. Tippe auf eine Zeile, um ihre Zusammenfassung zu öffnen.
+Füge auf Start zwei oder mehr Links ein, und Sichten öffnet sich von selbst. Ein Credit pro zusammengefasstem Link, keiner für einen Link, den wir nicht lesen können.
+Außerdem: Text aus anderen Apps wird jetzt unabhängig von seiner Kodierung richtig gelesen.

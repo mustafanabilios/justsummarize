@@ -1,1 +1,4 @@
-Rebuilt from the ground up: faster, lighter, private on-device AI, Arabic, YouTube and voice summaries, Ask and Flashcards. Start with 10 free credits.
+New: Triage, for the reading pile.
+Paste up to 20 links (articles or YouTube videos) and JustSummarize reads every one, then sorts them by Worth-It Score: worth reading in full, the summary is enough, or safe to skip. Tap any row to open its summary.
+Paste two or more links on Home and Triage opens by itself. One credit per link we summarize, nothing for a link we can’t read.
+Also: text shared from other apps is now read correctly whatever its encoding.

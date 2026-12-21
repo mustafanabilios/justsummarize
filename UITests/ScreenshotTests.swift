@@ -41,7 +41,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     private func capture(language: String, locale: String) {
         let app = XCUIApplication()
-        app.launchArguments = ["-resetState", "-skipSplash", "-noPreview", "-mockEngine", "-inMemoryStore", "-seedDemoData", "-skipOnboarding", "-forcePro",
+        app.launchArguments = ["-resetState", "-skipSplash", "-noPreview", "-mockEngine", "-inMemoryStore", "-seedDemoData", "-skipOnboarding", "-forcePro", "-demoTriage",
                                "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launch()
 
@@ -70,6 +70,11 @@ final class ScreenshotTests: XCTestCase {
 
         app.buttons["tab.history"].waitAndTap()
         snap(app, "\(language)-6-languages")
+
+        app.buttons["tab.home"].waitAndTap()
+        app.element("home.triage").waitAndTap()
+        XCTAssertTrue(app.element("triage.result").waitForExistence(timeout: 15))
+        snap(app, "\(language)-7-triage")
     }
 
     @MainActor

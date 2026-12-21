@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 
 struct HomeView: View {
     private enum Sheet: String, Identifiable {
-        case record, youtube, camera
+        case record, youtube, camera, triage
         var id: String { rawValue }
     }
 
@@ -25,6 +25,8 @@ struct HomeView: View {
     @State private var paywall: PaywallReason?
     @State private var sendCount = 0
     @State private var isCasting = false
+    /// Links handed to Triage when the composer holds a pile rather than one source.
+    @State private var triageText = ""
     @Environment(\.summarizeSource) private var summarizeSource
     @FocusState private var isEditing: Bool
     @Namespace private var zoom
@@ -56,6 +58,11 @@ struct HomeView: View {
                         .padding(.horizontal, -Theme.spacing)
                         .entrance(1)
                     sourceTiles.entrance(2)
+                    TriageEntry {
+                        triageText = ""
+                        sheet = .triage
+                    }
+                    .entrance(3)
                     if !model.isUnlimited, model.balance <= CreditRules.lowBalance {
                         LowBalanceCard(balance: model.balance) { paywall = model.balance == 0 ? .outOfCredits : .topUp }
                             .entrance(3)
@@ -143,6 +150,9 @@ struct HomeView: View {
                         if !images.isEmpty { start(.images(images)) }
                     }
                     .ignoresSafeArea()
+                case .triage:
+                    TriageView(text: triageText)
+                        .presentationDetents([.large])
                 }
             }
             .confirmationDialog("Scan a page", isPresented: $isChoosingScan) {
@@ -182,6 +192,7 @@ struct HomeView: View {
     private var inputCard: some View {
         let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
         let isEmpty = input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let isPile = Triage.isPile(input)
         return VStack(alignment: .leading, spacing: 12) {
             TextField("", text: $input,
                       prompt: Text("Paste a link or text").foregroundStyle(.white.opacity(0.62)),
@@ -216,8 +227,9 @@ struct HomeView: View {
                 Button {
                     cast()
                 } label: {
-                    Label("Summarize", systemImage: "arrow.up")
+                    Label(isPile ? LocalizedStringKey("Triage") : LocalizedStringKey("Summarize"), systemImage: isPile ? "rectangle.stack.fill" : "arrow.up")
                         .symbolEffect(.bounce.up, value: sendCount)
+                        .contentTransition(.symbolEffect(.replace))
                 }
                 .buttonStyle(HeroSendStyle())
                 .overlay { BurstRing(trigger: sendCount, color: Theme.goldFill).frame(width: 90, height: 90) }
@@ -289,6 +301,13 @@ struct HomeView: View {
     private func cast() {
         guard !isCasting else { return }
         isEditing = false
+        // Two or more links are a reading pile: Triage ranks them instead of summarizing the first.
+        if Triage.isPile(input) {
+            triageText = input
+            input = ""
+            sheet = .triage
+            return
+        }
         guard model.canSummarize else {
             paywall = .outOfCredits
             return
@@ -340,6 +359,47 @@ private struct SourceTile: View {
             .raised()
         }
         .buttonStyle(PressableButtonStyle(scale: 0.9))
+    }
+}
+
+/// The way into Triage: a wide card under the source tiles, because a reading pile is a
+/// different job from one source.
+private struct TriageEntry: View {
+    let action: () -> Void
+    @State private var taps = 0
+
+    var body: some View {
+        Button {
+            taps += 1
+            action()
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "rectangle.stack.badge.play.fill")
+                    .font(.title3)
+                    .foregroundStyle(Theme.accent)
+                    .symbolEffect(.bounce.up.byLayer, value: taps)
+                    .frame(width: 46, height: 46)
+                    .background(Theme.accentSoft, in: .circle)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Triage a reading pile")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Theme.ink)
+                    Text("Paste up to 20 links. See which deserve your time.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .raised()
+        }
+        .buttonStyle(PressableButtonStyle(scale: 0.97))
+        .accessibilityIdentifier("home.triage")
     }
 }
 

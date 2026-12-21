@@ -51,8 +51,10 @@ struct SharedItemLoader {
         if let provider = first(.url), let url = await url(provider), !url.isFileURL {
             return .raw(url.absoluteString)
         }
-        if let provider = first(.plainText), let data = await data(provider, .plainText) {
-            return .raw(String(decoding: data, as: UTF8.self))
+        // Loaded as a string, not raw bytes: apps share text in UTF-8 or UTF-16, and the
+        // system decodes either one.
+        if let provider = first(.plainText), let text = await text(provider) {
+            return .raw(text)
         }
         return nil
     }
@@ -65,6 +67,14 @@ struct SharedItemLoader {
         await withCheckedContinuation { continuation in
             _ = provider.loadDataRepresentation(for: type) { @Sendable data, _ in
                 continuation.resume(returning: data)
+            }
+        }
+    }
+
+    private func text(_ provider: NSItemProvider) async -> String? {
+        await withCheckedContinuation { continuation in
+            _ = provider.loadObject(ofClass: String.self) { @Sendable text, _ in
+                continuation.resume(returning: text)
             }
         }
     }

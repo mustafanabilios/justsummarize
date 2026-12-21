@@ -1,1 +1,4 @@
-Entièrement reconstruite : plus rapide et légère, IA privée sur l’appareil, arabe, résumés YouTube et vocaux, questions et fiches. 10 crédits offerts au départ.
+Nouveau : Tri, pour votre pile de lecture.
+Collez jusqu’à 20 liens (articles ou vidéos YouTube) : JustSummarize les lit tous puis les classe par Note d’intérêt : mérite une lecture complète, le résumé suffit, ou vous pouvez passer. Touchez une ligne pour ouvrir son résumé.
+Collez deux liens ou plus sur l’Accueil et le Tri s’ouvre tout seul. Un crédit par lien résumé, rien pour un lien illisible.
+Aussi : le texte partagé depuis d’autres apps est désormais bien lu, quel que soit son encodage.

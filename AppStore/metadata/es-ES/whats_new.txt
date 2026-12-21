@@ -1,1 +1,4 @@
-Reconstruida desde cero: más rápida y ligera, IA privada en el dispositivo, árabe, resúmenes de YouTube y voz, preguntas y tarjetas. Empieza con 10 créditos de regalo.
+Novedad: Triaje, para tu pila de lectura.
+Pega hasta 20 enlaces (artículos o vídeos de YouTube) y JustSummarize los lee todos y los ordena por Puntuación de interés: merece leerse entero, el resumen basta o puedes saltarlo. Toca cualquiera para abrir su resumen.
+Pega dos o más enlaces en Inicio y Triaje se abre solo. Un crédito por enlace que resumimos, nada por un enlace que no podemos leer.
+Además: el texto compartido desde otras apps se lee bien sea cual sea su codificación.

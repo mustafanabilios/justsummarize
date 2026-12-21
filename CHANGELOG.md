@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.1
+### Added
+- **Triage**: paste up to 20 links (articles or YouTube videos) and get them back summarized and ranked by
+  Worth-It Score, in three groups: worth reading in full, the summary is enough, safe to skip. Two links run at a
+  time as Quick TL;DRs, each one a normal saved summary that opens from the list. The card shows how much reading
+  the pile lets you leave, from each source's real length.
+- Home recognises a pasted pile of two or more links: the send button becomes "Triage" and opens it.
+- Credits: one per link that is summarized, none for a link that can't be read. A pile bigger than the balance
+  runs what it can and waits for credits for the rest. Cloud consent is asked once for the whole pile.
+
+### Fixed
+- The Share Extension reads shared text as a string, so text from apps that share UTF-16 is no longer garbled.
+
 ## 3.0
 A full native rebuild in Swift and SwiftUI, replacing the React Native app.
 
