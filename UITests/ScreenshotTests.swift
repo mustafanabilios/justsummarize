@@ -75,6 +75,14 @@ final class ScreenshotTests: XCTestCase {
         app.element("home.triage").waitAndTap()
         XCTAssertTrue(app.element("triage.result").waitForExistence(timeout: 15))
         snap(app, "\(language)-7-triage")
+
+        // What's New, as someone updating from the last version sees it.
+        app.terminate()
+        app.launchArguments.append("-showWhatsNew")
+        app.launch()
+        XCTAssertTrue(app.buttons["whatsnew.continue"].waitForExistence(timeout: 15))
+        snap(app, "\(language)-8-whatsnew")
+        app.buttons["whatsnew.continue"].tap()
     }
 
     @MainActor

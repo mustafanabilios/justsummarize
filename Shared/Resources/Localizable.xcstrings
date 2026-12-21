@@ -2925,6 +2925,40 @@
         }
       }
     },
+    "Here’s what changed since you last opened JustSummarize.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا ما تغيّر منذ آخر مرة فتحت فيها JustSummarize."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das hat sich seit deinem letzten Besuch in JustSummarize geändert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto es lo que ha cambiado desde la última vez que abriste JustSummarize."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voici ce qui a changé depuis votre dernière visite dans JustSummarize."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja o que mudou desde a última vez que você abriu o JustSummarize."
+          }
+        }
+      }
+    },
     "History": {
       "localizations": {
         "ar": {
@@ -4217,6 +4251,40 @@
         }
       }
     },
+    "One credit per link we summarize. A link we can’t read costs nothing.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كريدت واحد لكل رابط نلخّصه. والرابط الذي لا نستطيع قراءته مجاني."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Credit pro zusammengefasstem Link. Ein Link, den wir nicht lesen können, kostet nichts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un crédito por enlace que resumimos. Un enlace que no podemos leer no cuesta nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un crédit par lien résumé. Un lien illisible ne coûte rien."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um crédito por link resumido. Um link que não conseguimos ler não custa nada."
+          }
+        }
+      }
+    },
     "One link per line, or paste a whole list": {
       "localizations": {
         "ar": {
@@ -4625,6 +4693,40 @@
         }
       }
     },
+    "Paste a pile on Home": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصق الكومة في الرئيسية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste auf Start einfügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega la pila en Inicio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez la pile sur l’Accueil"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole a pilha no Início"
+          }
+        }
+      }
+    },
     "Paste up to 20 links, articles or YouTube videos. We summarize each one and rank them by what’s worth your time.": {
       "localizations": {
         "ar": {
@@ -4659,6 +4761,40 @@
         }
       }
     },
+    "Paste up to 20 links. Each one is summarized and sorted: worth reading in full, the summary is enough, or safe to skip.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصق حتى 20 رابطًا. يُلخَّص كل رابط ويُصنَّف: يستحق القراءة كاملًا، أو الملخص يكفي، أو يمكنك تخطّيه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge bis zu 20 Links ein. Jeder wird zusammengefasst und einsortiert: lohnt sich ganz zu lesen, die Zusammenfassung reicht oder kann übersprungen werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega hasta 20 enlaces. Cada uno se resume y se clasifica: merece leerse entero, el resumen basta o puedes saltarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez jusqu’à 20 liens. Chacun est résumé et classé : mérite une lecture complète, le résumé suffit, ou vous pouvez passer."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole até 20 links. Cada um é resumido e classificado: vale a leitura completa, o resumo basta ou pode pular."
+          }
+        }
+      }
+    },
     "Paste up to 20 links. See which deserve your time.": {
       "localizations": {
         "ar": {
@@ -4689,6 +4825,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cole até 20 links. Veja quais merecem seu tempo."
+          }
+        }
+      }
+    },
+    "Pay only for what we read": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ادفع فقط مقابل ما نقرؤه"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahl nur für das, was wir lesen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paga solo por lo que leemos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne payez que ce que nous lisons"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pague só pelo que lemos"
+          }
+        }
+      }
+    },
+    "Polishing up the app to the perfect experience": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صقل التطبيق لتجربة مثالية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feinschliff für das perfekte Erlebnis"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puliendo la app para una experiencia perfecta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des finitions pour une expérience parfaite"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refinando o app para a experiência perfeita"
           }
         }
       }
@@ -6593,6 +6797,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pular"
+          }
+        }
+      }
+    },
+    "Small fixes and refinements all through the app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إصلاحات وتحسينات صغيرة في كل أنحاء التطبيق."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleine Korrekturen und Verbesserungen in der ganzen App."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeños arreglos y mejoras en toda la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De petites corrections et améliorations dans toute l’app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequenas correções e melhorias em todo o app."
           }
         }
       }
@@ -8739,6 +8977,40 @@
         }
       }
     },
+    "Triage your reading pile": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افرز كومة قراءاتك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichte deinen Lesestapel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasifica tu pila de lectura"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Triez votre pile de lecture"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faça a triagem da sua pilha de leitura"
+          }
+        }
+      }
+    },
     "Try a sample PDF": {
       "localizations": {
         "ar": {
@@ -8905,6 +9177,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ative o iCloud Drive nos Ajustes e permita que o JustSummarize o use."
+          }
+        }
+      }
+    },
+    "Two or more links in the Home field and the button turns into Triage.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابطان أو أكثر في خانة الرئيسية، ويتحوّل الزر إلى «الفرز»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwei oder mehr Links im Feld auf Start, und die Taste wird zu „Sichten“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con dos o más enlaces en Inicio, el botón se convierte en Triaje."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux liens ou plus dans le champ de l’Accueil, et le bouton devient Tri."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dois ou mais links no campo do Início e o botão vira Triagem."
           }
         }
       }
@@ -9177,6 +9483,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versão"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versão %@"
           }
         }
       }
@@ -9687,6 +10027,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "O que você mais vai resumir?"
+          }
+        }
+      }
+    },
+    "What’s New": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما الجديد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuigkeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades"
           }
         }
       }

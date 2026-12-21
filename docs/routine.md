@@ -14,15 +14,20 @@ App Store version.
 3. **One big feature**: brainstorm widely, pick the one that solves a real problem for people who read and
    summarize a lot. It must run on the iPhone or within current usage (no new monthly cost) and keep every
    rule in CLAUDE.md.
-4. **Checks**: parse, strings (6 languages), rules, CoreLogic tests, backend tests, CI compile, then the
+4. **What's New in the app**: add the version to `WhatsNew.releases`
+   (`Packages/Core/Sources/CoreLogic/WhatsNew.swift`): each big change as its own note (symbol, title,
+   one sentence), and every small fix folded into the closing `.polish` line, "Polishing up the app to the
+   perfect experience". Strings in all six languages. The sheet opens once, the first time someone opens
+   the updated app; new installs don't see it.
+5. **Checks**: parse, strings (6 languages), rules, CoreLogic tests, backend tests, CI compile, then the
    simulator screenshots.
-5. **Store**: raise `MARKETING_VERSION`, write What's New and update the description and promotional text in
+6. **Store**: raise `MARKETING_VERSION`, write What's New and update the description and promotional text in
    every language, add a screenshot for the new feature (`screenshots` workflow → composer), create the
    version with `store-listing` (version = the new number).
-6. **TestFlight**: `ios-testflight` from the release branch, attach the build (`store-listing` prepare).
-7. **Review**: 48 hours after TestFlight, unless MustafaNabil objects, `submit-review` with
+7. **TestFlight**: `ios-testflight` from the release branch, attach the build (`store-listing` prepare).
+8. **Review**: 48 hours after TestFlight, unless MustafaNabil objects, `submit-review` with
    automatic release on approval.
-8. **Report**: a summary for MustafaNabil of what changed and why, then schedule the next round.
+9. **Report**: a summary for MustafaNabil of what changed and why, then schedule the next round.
 
 ## Log
 | Version | Branch | Feature | Fixes |

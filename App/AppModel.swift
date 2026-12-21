@@ -66,12 +66,40 @@ final class AppModel {
         sync.resetState()
     }
 
+    /// This version's What's New notes, waiting to be shown once the splash has gone.
+    private(set) var pendingWhatsNew: [ReleaseNote] = []
+
+    /// Decides whether this launch shows What's New. Screenshot and test runs skip it unless
+    /// they ask for it with -showWhatsNew.
+    func prepareWhatsNew() {
+        let current = AppConfig.appVersion
+        var decision = WhatsNew.decide(current: current, lastSeen: settings.whatsNewSeenVersion,
+                                       hasOnboarded: settings.hasOnboarded)
+        if LaunchArguments.has("-showWhatsNew") {
+            decision = .show
+        } else if LaunchArguments.has("-skipOnboarding"), decision == .show {
+            decision = .record
+        }
+        switch decision {
+        case .show: pendingWhatsNew = WhatsNew.notes(for: current)
+        case .record: settings.whatsNewSeenVersion = current
+        case .nothing: break
+        }
+    }
+
+    /// The sheet was closed: it doesn't come back until the next version.
+    func finishWhatsNew() {
+        pendingWhatsNew = []
+        settings.whatsNewSeenVersion = AppConfig.appVersion
+    }
+
     /// Work deferred until after the first frame.
     func bootstrap(context: ModelContext) async {
         guard !didBootstrap else { return }
         didBootstrap = true
         settings.sessionCount += 1
         if LaunchArguments.has("-skipOnboarding") { settings.hasOnboarded = true }
+        prepareWhatsNew()
         if LaunchArguments.has("-seedDemoData") { DemoData.seed(in: context) }
         await LegacyMigration.runIfNeeded(settings: settings, context: context)
         sync.onLibraryChanged = { [weak self] in self?.usageRevision += 1 }

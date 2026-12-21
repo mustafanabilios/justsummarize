@@ -27,6 +27,7 @@ public final class AppSettings {
         static let savedSeconds = "stats.savedSeconds"
         static let installID = "identity.installID"
         static let appUserID = "identity.appUserID"
+        static let whatsNewSeen = "settings.whatsNewSeen"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -56,6 +57,8 @@ public final class AppSettings {
     /// Reading time actually saved by finished summaries.
     public var savedSeconds: Double { didSet { defaults.set(savedSeconds, forKey: Key.savedSeconds) } }
     public var appUserID: String? { didSet { defaults.set(appUserID, forKey: Key.appUserID) } }
+    /// The last version whose What's New sheet was shown (or skipped on a new install).
+    public var whatsNewSeenVersion: String? { didSet { defaults.set(whatsNewSeenVersion, forKey: Key.whatsNewSeen) } }
     @ObservationIgnored public let installID: String
 
     public init(defaults: UserDefaults = SharedContainer.defaults) {
@@ -75,6 +78,7 @@ public final class AppSettings {
         itemsPerWeek = defaults.integer(forKey: Key.itemsPerWeek)
         legacyMigrationDone = defaults.bool(forKey: Key.migrated)
         appUserID = defaults.string(forKey: Key.appUserID)
+        whatsNewSeenVersion = defaults.string(forKey: Key.whatsNewSeen)
         estimatedSavedMinutesPerWeek = defaults.double(forKey: Key.estimate)
         savedSeconds = defaults.double(forKey: Key.savedSeconds)
         if let existing = defaults.string(forKey: Key.installID) {
