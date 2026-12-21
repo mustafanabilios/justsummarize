@@ -12,6 +12,12 @@ const build = (await api("GET", `/v1/appStoreVersions/${v.id}/build`)).data;
 if (!build) throw new Error("No build attached");
 say(`Build ${build.attributes.version}`);
 
+// Release on approval, as agreed for the product routine.
+if (v.attributes.releaseType !== "AFTER_APPROVAL") {
+  await api("PATCH", `/v1/appStoreVersions/${v.id}`, { data: { type: "appStoreVersions", id: v.id, attributes: { releaseType: "AFTER_APPROVAL" } } });
+  say("release: automatically after approval");
+}
+
 // First-time in-app purchases are reviewed with the version, so they are queued first.
 for (const p of await all(`/v1/apps/${APP_ID}/inAppPurchasesV2`)) {
   if (!p.attributes.productId.includes(".credits") || p.attributes.state !== "READY_TO_SUBMIT") continue;
