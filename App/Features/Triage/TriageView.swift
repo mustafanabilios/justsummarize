@@ -226,7 +226,6 @@ struct TriageView: View {
                 .padding(.vertical, 4)
             }
         }
-        .padding(Theme.spacing)
         .card()
     }
 
@@ -248,8 +247,6 @@ struct TriageView: View {
                 }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Theme.spacing)
         .card()
     }
 
@@ -273,7 +270,6 @@ struct TriageView: View {
                         .buttonStyle(.bordered)
                         .disabled(!model.canSummarize)
                 }
-                .padding(Theme.spacing)
                 .card()
             }
         }
@@ -364,8 +360,6 @@ private struct TriageRow: View {
                 .foregroundStyle(.tertiary)
                 .padding(.top, 4)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
         .card()
     }
 }
