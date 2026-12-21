@@ -1,0 +1,56 @@
+{
+ "en": [
+  "Read less.\nKnow more.",
+  "Too many tabs?\nTriage them.",
+  "Paste a link, a PDF or any text.",
+  "Key points, study notes or a quick TL;DR.",
+  "Ask it anything.",
+  "Private by default.",
+  "Find every summary again."
+ ],
+ "ar": [
+  "اقرأ أقل.\nاعرف أكثر.",
+  "تبويبات كثيرة؟\nافرزها.",
+  "الصق رابطًا أو PDF أو أي نص.",
+  "نقاط أساسية أو ملاحظات دراسية أو خلاصة سريعة.",
+  "اسأله أي شيء.",
+  "خصوصيتك أولًا.",
+  "اعثر على كل ملخص لاحقًا."
+ ],
+ "es": [
+  "Lee menos.\nSabe más.",
+  "¿Demasiadas pestañas?\nClasifícalas.",
+  "Pega un enlace, un PDF o cualquier texto.",
+  "Puntos clave, apuntes o un TL;DR rápido.",
+  "Pregúntale lo que quieras.",
+  "Privado por defecto.",
+  "Encuentra cualquier resumen."
+ ],
+ "fr": [
+  "Lisez moins.\nSachez plus.",
+  "Trop d’onglets ?\nTriez-les.",
+  "Collez un lien, un PDF ou un texte.",
+  "Points clés, fiches ou un résumé express.",
+  "Posez-lui toutes vos questions.",
+  "Privé par défaut.",
+  "Retrouvez chaque résumé."
+ ],
+ "de": [
+  "Weniger lesen.\nMehr wissen.",
+  "Zu viele Tabs?\nSichte sie.",
+  "Link, PDF oder Text einfügen.",
+  "Kernpunkte, Lernnotizen oder ein kurzes TL;DR.",
+  "Frag es, was du willst.",
+  "Standardmäßig privat.",
+  "Jede Zusammenfassung wiederfinden."
+ ],
+ "pt-BR": [
+  "Leia menos.\nSaiba mais.",
+  "Abas demais?\nFaça a triagem.",
+  "Cole um link, um PDF ou qualquer texto.",
+  "Pontos-chave, notas de estudo ou um TL;DR rápido.",
+  "Pergunte o que quiser.",
+  "Privado por padrão.",
+  "Encontre qualquer resumo."
+ ]
+}

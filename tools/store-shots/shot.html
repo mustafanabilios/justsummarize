@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Nunito"; font-weight: 900; src: url(node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2); }
+  @font-face { font-family: "Nunito"; font-weight: 900; src: url(node_modules/@fontsource/nunito/files/nunito-latin-ext-900-normal.woff2); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "Nunito"; font-weight: 800; src: url(node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2); }
+  @font-face { font-family: "Nunito"; font-weight: 800; src: url(node_modules/@fontsource/nunito/files/nunito-latin-ext-800-normal.woff2); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "Readex"; font-weight: 700; src: url(node_modules/@fontsource/readex-pro/files/readex-pro-arabic-700-normal.woff2); }
+  @font-face { font-family: "Readex"; font-weight: 500; src: url(node_modules/@fontsource/readex-pro/files/readex-pro-arabic-500-normal.woff2); }
+  html, body { margin: 0; background: #000; }
+  #s { position: relative; width: 1320px; height: 2868px; overflow: hidden; color: #fff; font-family: "Nunito", "Readex", sans-serif; }
+  #s.ar { font-family: "Readex", sans-serif; }
+  #pano { position: absolute; top: 0; width: 7920px; height: 2868px; }
+  #cap { position: absolute; left: 100px; right: 100px; top: 210px; font-weight: 900; font-size: 116px; line-height: 1.0; letter-spacing: -0.025em; white-space: pre-line; }
+  .ar #cap { font-weight: 700; letter-spacing: 0; line-height: 1.3; font-size: 108px; }
+  #sub { position: absolute; left: 100px; right: 100px; font-weight: 800; font-size: 54px; line-height: 1.25; color: rgba(255,255,255,.78); }
+  .ar #sub { font-weight: 500; }
+  .phone { position: absolute; width: 1090px; border-radius: 172px; padding: 26px; background: linear-gradient(145deg, #3a3f4c, #14161c 40%, #24272f);
+    box-shadow: 0 0 0 4px #5a6070 inset, 0 90px 160px rgba(2,10,40,.6), 0 30px 60px rgba(2,10,40,.4); transform-origin: 50% 0; }
+  .phone .scr { border-radius: 148px; overflow: hidden; background: #F6F4F2; }
+  .phone img { display: block; width: 100%; }
+  .call { position: absolute; border-radius: 52px; background-repeat: no-repeat; background-color: #F6F4F2;
+    box-shadow: 0 60px 110px rgba(2,10,40,.6), 0 0 0 6px rgba(255,181,71,.95), 0 0 90px rgba(255,181,71,.5); }
+  .big { font-weight: 900; }
+</style>
+</head>
+<body>
+<div id="s"><svg id="pano"></svg><div id="cap"></div><div id="sub"></div></div>
+<script>
+const q = new URLSearchParams(location.search);
+const n = Number(q.get("n")), lang = q.get("lang"), rtl = lang === "ar";
+const img = q.get("img"), crop = Number(q.get("crop") || 0);
+const s = document.getElementById("s");
+if (rtl) { s.classList.add("ar"); s.dir = "rtl"; }
+const W = 1320, H = 2868, N = Number(q.get('total') || 6);
+
+// One panorama across all six screens: deep blue, a wall of text that thins out from the
+// first screen, and one gold line that runs unbroken through every screen.
+const pano = document.getElementById("pano");
+const NS = "http://www.w3.org/2000/svg";
+pano.setAttribute("viewBox", `0 0 ${W * N} ${H}`);
+// In Arabic the story runs right to left: screen 1 is the rightmost slice.
+const slice = rtl ? N - n : n - 1;
+pano.style.left = -slice * W + "px";
+pano.style.width = W * N + "px";
+let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let svg = `<defs>
+  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0A2A6B"/><stop offset=".35" stop-color="#0047B8"/><stop offset=".7" stop-color="#0B3FA8"/><stop offset="1" stop-color="#071E52"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2A7FFF" stop-opacity=".55"/><stop offset="1" stop-color="#2A7FFF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#FFB547" stop-opacity="0"/><stop offset=".03" stop-color="#FFB547"/><stop offset=".97" stop-color="#FFC56B"/><stop offset="1" stop-color="#FFC56B" stop-opacity="0"/></linearGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="${W * N}" height="${H}" fill="url(#bg)"/>`;
+for (let i = 0; i < N; i++) svg += `<ellipse cx="${(rtl ? N - 1 - i : i) * W + W * (0.3 + rnd() * 0.4)}" cy="${H * (0.45 + rnd() * 0.3)}" rx="900" ry="1200" fill="url(#glow)"/>`;
+const g = [];
+for (let r = 0; r * 44 < H; r++) {
+  const y = 30 + r * 44;
+  if (rnd() < 0.08) continue;
+  let x = -20; const end = 1500 + rnd() * 900;
+  while (x < end) {
+    const w = 50 + rnd() * 220;
+    const fade = Math.max(0, 1 - Math.max(0, x - 500) / (end - 500));
+    if (fade > 0.02) g.push(`<rect x="${rtl ? W * N - x - w : x}" y="${y}" width="${w}" height="16" rx="8" fill="#9CC2FF" opacity="${((0.12 + rnd() * 0.2) * fade).toFixed(3)}"/>`);
+    x += w + 18;
+  }
+}
+svg += g.join("");
+// The gold line: one gentle wave across the panorama, under the headlines.
+const pts = [];
+for (let x = -100; x <= W * N + 100; x += 40) pts.push(`${x},${(930 + Math.sin(x / 1300) * 90).toFixed(1)}`);
+svg += `<polyline points="${pts.join(" ")}" fill="none" stroke="#FFB547" stroke-width="40" stroke-linecap="round" opacity=".5" filter="url(#blur)"/>`;
+svg += `<polyline points="${pts.join(" ")}" fill="none" stroke="url(#gold)" stroke-width="20" stroke-linecap="round"/>`;
+pano.innerHTML = svg;
+
+// Caption.
+const cap = document.getElementById("cap");
+cap.textContent = q.get("cap");
+const sub = document.getElementById("sub");
+sub.textContent = q.get("sub") || "";
+
+// Phone layouts, different on every screen.
+const L = {
+  1: { left: 420, top: 1320, rot: 9, w: 1090 },
+  2: { left: 115, top: 1120, rot: 0, w: 1090 },
+  3: { left: 115, top: 1120, rot: 0, w: 1090 },
+  4: { left: 115, top: 1120, rot: 0, w: 1090 },
+  5: { left: 115, top: 1120, rot: 0, w: 1090 },
+  6: { left: 115, top: 1120, rot: 0, w: 1090 },
+  7: { left: 115, top: 1120, rot: 0, w: 1090 },
+}[n];
+if (n === 1) { cap.style.fontSize = (rtl ? 170 : 180) + "px"; cap.style.top = "250px"; }
+const phone = document.createElement("div");
+phone.className = "phone";
+const left = rtl ? W - L.left - L.w : L.left;
+Object.assign(phone.style, { left: left + "px", top: L.top + "px", width: L.w + "px", transform: `rotate(${rtl ? -L.rot : L.rot}deg)` });
+phone.innerHTML = `<div class="scr"><img id="im"></div>`;
+s.appendChild(phone);
+const im = phone.querySelector("#im");
+im.style.marginTop = -(crop * (L.w - 52) / 1320) + "px";
+
+// Pieces of the screen that break out of the phone, magnified.
+for (const spec of (q.get("calls") || "").split(";").filter(Boolean)) {
+  const [rect, place] = spec.split("@");
+  const [x, y, w, h] = rect.split(",").map(Number);
+  const [top, rot, cw = 1180] = place.split(",").map(Number);
+  const k = cw / w;
+  const el = document.createElement("div");
+  el.className = "call";
+  // top -1: sit exactly over the same piece inside the (upright) phone.
+  const sc = (L.w - 52) / 1320;
+  const autoTop = L.top + 26 + (y - crop) * sc - (h * k - h * sc) / 2;
+  const centre = left + L.w / 2;
+  Object.assign(el.style, { left: (top === -1 ? centre - cw / 2 : (W - cw) / 2) + "px", width: cw + "px", top: (top === -1 ? autoTop : top) + "px", height: h * k + "px",
+    backgroundImage: `url("${img}")`, backgroundSize: `${1320 * k}px auto`, backgroundPosition: `${-x * k}px ${-y * k}px`,
+    transform: `rotate(${rtl ? -rot : rot}deg)` });
+  s.appendChild(el);
+}
+im.onload = () => document.fonts.ready.then(() => {
+  let size = parseFloat(getComputedStyle(cap).fontSize);
+  const maxH = n === 1 ? 640 : 420;
+  while (cap.scrollHeight > maxH && size > 60) { size -= 4; cap.style.fontSize = size + "px"; }
+  sub.style.top = cap.offsetTop + cap.offsetHeight + 36 + "px";
+  document.body.dataset.ready = "1";
+});
+im.src = img;
+</script>
+</body>
+</html>

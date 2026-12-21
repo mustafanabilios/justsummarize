@@ -5,7 +5,7 @@ language folder or file when there is one, otherwise English.
 
 | Path | What | Size |
 |---|---|---|
-| `screenshots/<lang>/1.png` … `6.png` | 6.9-inch iPhone screenshots, in order | 1320 × 2868 |
+| `screenshots/<lang>/1.png` … `7.png` | 6.9-inch iPhone screenshots, in order | 1320 × 2868 |
 | `preview/<lang>.mp4` | App preview, 29.5 s, 30 fps, H.264, stereo AAC | 886 × 1920 |
 | `header/<lang>.png` | Product page header (iOS 27 App Store) | 3840 × 1646, no alpha |
 | `search/<lang>.png` | Search results image (iOS 27 App Store) | 3840 × 2560, no alpha |
