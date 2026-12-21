@@ -14,6 +14,7 @@ struct YouView: View {
     @State private var isManaging = false
     @State private var restoreMessage: String?
     @State private var isRestoring = false
+    @State private var whatsNew: WhatsNewPage?
 
     private var storeURL: URL? { URL(string: "https://apps.apple.com/app/id\(AppConfig.appStoreID)") }
 
@@ -101,6 +102,12 @@ struct YouView: View {
                         if let url = storeURL.flatMap({ URL(string: $0.absoluteString + "?action=write-review") }) { openURL(url) }
                     }
                     if let storeURL { ShareLink("Share the app", item: storeURL) }
+                    if !WhatsNew.notes(for: AppConfig.appVersion).isEmpty {
+                        Button("What’s New") {
+                            whatsNew = WhatsNewPage(version: AppConfig.appVersion, notes: WhatsNew.notes(for: AppConfig.appVersion))
+                        }
+                        .accessibilityIdentifier("you.whatsnew")
+                    }
                     LabeledContent("Version", value: AppConfig.appVersion)
                 } header: {
                     Text("About")
@@ -118,6 +125,7 @@ struct YouView: View {
             .navigationTitle("You")
             .manageSubscriptionsSheet(isPresented: $isManaging)
             .paywallSheet($paywall)
+            .sheet(item: $whatsNew) { page in WhatsNewView(version: page.version, notes: page.notes) }
             .sensoryFeedback(.selection, trigger: settings.enginePreference)
         }
     }

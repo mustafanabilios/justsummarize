@@ -1,6 +1,13 @@
 import Core
 import SwiftUI
 
+/// One version's page of What's New.
+struct WhatsNewPage: Identifiable {
+    let version: String
+    let notes: [ReleaseNote]
+    var id: String { version }
+}
+
 /// Shown once after an update: what changed in this version, the big things first and the
 /// small fixes folded into one closing line.
 struct WhatsNewView: View {

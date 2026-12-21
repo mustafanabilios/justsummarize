@@ -10,9 +10,8 @@ struct RootView: View {
     @State private var isSplashing = !LaunchArguments.has("-skipSplash")
     /// Links the Home input card to the processing scene that grows out of it.
     @Namespace private var summarizing
-    @State private var showsWhatsNew = false
-    /// Held here so the sheet keeps its rows while it slides away.
-    @State private var whatsNewNotes: [ReleaseNote] = []
+    /// The sheet carries its own notes, so it never opens on a stale, empty list.
+    @State private var whatsNew: WhatsNewPage?
     private let links = DeepLinkCenter.shared
 
     var body: some View {
@@ -49,11 +48,10 @@ struct RootView: View {
             guard !isSplashing, !model.pendingWhatsNew.isEmpty, model.settings.hasOnboarded else { return }
             try? await Task.sleep(for: .milliseconds(650))
             guard !Task.isCancelled, model.activeJob == nil else { return }
-            whatsNewNotes = model.pendingWhatsNew
-            showsWhatsNew = true
+            whatsNew = WhatsNewPage(version: AppConfig.appVersion, notes: model.pendingWhatsNew)
         }
-        .sheet(isPresented: $showsWhatsNew, onDismiss: { model.finishWhatsNew() }) {
-            WhatsNewView(version: AppConfig.appVersion, notes: whatsNewNotes)
+        .sheet(item: $whatsNew, onDismiss: { model.finishWhatsNew() }) { page in
+            WhatsNewView(version: page.version, notes: page.notes)
         }
         .onOpenURL { model.handle($0, context: context) }
         .onChange(of: scenePhase) { _, phase in
