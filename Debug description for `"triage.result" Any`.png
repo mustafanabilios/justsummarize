@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.vibecode.gistaudio.ancrms'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate '"triage.result" IN identifiers'
+      ↪︎Find: First Match
