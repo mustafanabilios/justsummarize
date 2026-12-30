@@ -1,4 +1,6 @@
-Neu: Sichten, für deinen Lesestapel.
-Füge bis zu 20 Links ein (Artikel oder YouTube-Videos). JustSummarize liest alle und sortiert sie nach Lohnt-sich-Wert: lohnt sich ganz zu lesen, die Zusammenfassung reicht oder kann übersprungen werden. Tippe auf eine Zeile, um ihre Zusammenfassung zu öffnen.
-Füge auf Start zwei oder mehr Links ein, und Sichten öffnet sich von selbst. Ein Credit pro zusammengefasstem Link, keiner für einen Link, den wir nicht lesen können.
-Außerdem: Text aus anderen Apps wird jetzt unabhängig von seiner Kodierung richtig gelesen.
+Neu: Überblicke.
+Gib ein Thema ein, „Photosynthese“ oder „die Französische Revolution“, und erhalte es aus offenen Quellen. Kurz zum Verstehen, Prüfung für alle Seiten, mit einer Zahl in jeder Zeile, die ihre Quelle öffnet.
+Nenne ein Thema aus den Nachrichten und lies es vom Anfang bis zum Neuesten.
+Nachrichten von heute: Wähle einen Bereich oder dein Land und höre die letzten 24 Stunden in unter fünf Minuten, gratis, auch bei gesperrtem Bildschirm.
+Außerdem: Ein paar Worte auf der Startseite werden zum Überblick, und Cloud-Zusammenfassungen laufen über einen Dienst, der nicht mit deinem Text trainiert.
+Dazu kleine Verbesserungen in der ganzen App.

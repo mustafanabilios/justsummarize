@@ -1,11 +1,11 @@
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
-// Seven screens; Triage (new in 3.1) is second.
+// Nine screens; Briefs and the news (new in 3.2) are second and third.
 (async () => {
   const [raw, out, only = ""] = process.argv.slice(2);
   const caps = JSON.parse(fs.readFileSync(path.join(__dirname, "captions.json"), "utf8"));
   const subs = JSON.parse(fs.readFileSync(path.join(__dirname, "subs.json"), "utf8"));
-  const order = ["1-golden-line", "7-triage", "2-sources", "3-score", "4-ask", "5-privacy", "6-languages"];
+  const order = ["1-golden-line", "11-brief-exam", "9-briefs", "7-triage", "2-sources", "3-score", "4-ask", "5-privacy", "6-languages"];
   const callsFor = (lang, name) => {
     const ar = lang === "ar";
     return ({
@@ -25,7 +25,7 @@ const fs = require("fs"), path = require("path");
     for (let n = 1; n <= order.length; n++) {
       const name = order[n - 1];
       const img = path.resolve(raw, `${lang}-${name}.png`);
-      const u = `file://${__dirname}/shot.html?total=7&lang=${lang}&n=${n}&cap=${encodeURIComponent(caps[lang][n - 1])}&sub=${encodeURIComponent(subs[lang][n - 1])}&img=${encodeURIComponent(img)}&crop=${n === 1 ? 1150 : 0}&calls=${encodeURIComponent(callsFor(lang, name))}`;
+      const u = `file://${__dirname}/shot.html?total=9&lang=${lang}&n=${n}&cap=${encodeURIComponent(caps[lang][n - 1])}&sub=${encodeURIComponent(subs[lang][n - 1])}&img=${encodeURIComponent(img)}&crop=${n === 1 ? 1150 : 0}&calls=${encodeURIComponent(callsFor(lang, name))}`;
       await page.goto(u);
       await page.waitForSelector("body[data-ready='1']");
       await page.locator("#s").screenshot({ path: path.join(out, lang, `${n}.png`) });

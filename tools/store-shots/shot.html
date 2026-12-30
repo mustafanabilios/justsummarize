@@ -89,7 +89,7 @@ const L = {
   5: { left: 115, top: 1120, rot: 0, w: 1090 },
   6: { left: 115, top: 1120, rot: 0, w: 1090 },
   7: { left: 115, top: 1120, rot: 0, w: 1090 },
-}[n];
+}[n] || { left: 115, top: 1120, rot: 0, w: 1090 };
 if (n === 1) { cap.style.fontSize = (rtl ? 170 : 180) + "px"; cap.style.top = "250px"; }
 const phone = document.createElement("div");
 phone.className = "phone";

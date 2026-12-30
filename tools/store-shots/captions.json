@@ -1,6 +1,8 @@
 {
  "en": [
   "Read less.\nKnow more.",
+  "Name anything.\nGet every side.",
+  "Today’s news,\nread to you.",
   "Too many tabs?\nTriage them.",
   "Paste a link, a PDF or any text.",
   "Key points, study notes or a quick TL;DR.",
@@ -10,6 +12,8 @@
  ],
  "ar": [
   "اقرأ أقل.\nاعرف أكثر.",
+  "اكتب أي موضوع.\nافهم كل جوانبه.",
+  "أخبار اليوم\nمقروءة لك.",
   "تبويبات كثيرة؟\nافرزها.",
   "الصق رابطًا أو PDF أو أي نص.",
   "نقاط أساسية أو ملاحظات دراسية أو خلاصة سريعة.",
@@ -19,6 +23,8 @@
  ],
  "es": [
   "Lee menos.\nSabe más.",
+  "Nombra un tema.\nVelo entero.",
+  "Las noticias,\nleídas para ti.",
   "¿Demasiadas pestañas?\nClasifícalas.",
   "Pega un enlace, un PDF o cualquier texto.",
   "Puntos clave, apuntes o un TL;DR rápido.",
@@ -28,6 +34,8 @@
  ],
  "fr": [
   "Lisez moins.\nSachez plus.",
+  "Nommez un sujet.\nVoyez-le en entier.",
+  "L’actualité,\nlue pour vous.",
   "Trop d’onglets ?\nTriez-les.",
   "Collez un lien, un PDF ou un texte.",
   "Points clés, fiches ou un résumé express.",
@@ -37,6 +45,8 @@
  ],
  "de": [
   "Weniger lesen.\nMehr wissen.",
+  "Nenne ein Thema.\nSieh alle Seiten.",
+  "Nachrichten,\nvorgelesen.",
   "Zu viele Tabs?\nSichte sie.",
   "Link, PDF oder Text einfügen.",
   "Kernpunkte, Lernnotizen oder ein kurzes TL;DR.",
@@ -46,6 +56,8 @@
  ],
  "pt-BR": [
   "Leia menos.\nSaiba mais.",
+  "Diga um tema.\nVeja todos os lados.",
+  "As notícias,\nlidas para você.",
   "Abas demais?\nFaça a triagem.",
   "Cole um link, um PDF ou qualquer texto.",
   "Pontos-chave, notas de estudo ou um TL;DR rápido.",

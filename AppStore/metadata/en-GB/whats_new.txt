@@ -1,4 +1,6 @@
-New: Triage, for the reading pile.
-Paste up to 20 links (articles or YouTube videos) and JustSummarize reads every one, then sorts them by Worth-It Score: worth reading in full, the summary is enough, or safe to skip. Tap any row to open its summary.
-Paste two or more links on Home and Triage opens by itself. One credit per link we summarize, nothing for a link we can’t read.
-Also: text shared from other apps is now read correctly whatever its encoding.
+New: Briefs.
+Type any subject, “photosynthesis” or “the French Revolution”, and get it from open sources. Quick for the grasp, Exam for every side of it, with a number on each line that opens its source.
+Name a story in the news and read it from its beginning to the latest events.
+Today’s news: pick a field or your country and hear its last 24 hours in under five minutes, free, with the screen locked if you like.
+Also: a few words typed on Home now become a brief, and cloud summaries run on a service that doesn’t train on your text.
+Plus small fixes and refinements all through the app.

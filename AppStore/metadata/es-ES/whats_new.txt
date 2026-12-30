@@ -1,4 +1,6 @@
-Novedad: Triaje, para tu pila de lectura.
-Pega hasta 20 enlaces (artículos o vídeos de YouTube) y JustSummarize los lee todos y los ordena por Puntuación de interés: merece leerse entero, el resumen basta o puedes saltarlo. Toca cualquiera para abrir su resumen.
-Pega dos o más enlaces en Inicio y Triaje se abre solo. Un crédito por enlace que resumimos, nada por un enlace que no podemos leer.
-Además: el texto compartido desde otras apps se lee bien sea cual sea su codificación.
+Novedad: Temas.
+Escribe cualquier tema, «fotosíntesis» o «la Revolución francesa», y recíbelo a partir de fuentes abiertas. Rápido para captarlo, Examen para verlo entero, con un número en cada línea que abre su fuente.
+Nombra algo de la actualidad y léelo desde el principio hasta lo último.
+Noticias de hoy: elige un área o tu país y escucha sus últimas 24 horas en menos de cinco minutos, gratis, también con la pantalla bloqueada.
+Además: unas palabras escritas en Inicio se convierten en un tema, y los resúmenes en la nube usan un servicio que no entrena con tu texto.
+Y pequeñas mejoras en toda la app.
