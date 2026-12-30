@@ -178,7 +178,8 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
   }
   // Each free model has its own daily allowance: the good writers first, then the one that is always there.
   const names = best ? (env.GEMINI_BEST_MODELS || "gemini-4-hydrogen,gemini-3.8-flash").split(",").map((n) => n.trim()).filter(Boolean) : [];
-  const wait = Number(env.HEDGE_MS) || 45_000;
+  // A good writer needs up to 50 seconds; the small one takes five, so it steps in last.
+  const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : [45_000, 15_000];
   const chain: { name: string; provider: Provider }[] = [
     ...names.map((name) => ({ name, provider: gemini(env, name) })),
     { name: "gemini-lite", provider: gemini(env) },
@@ -199,7 +200,7 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
             const current = chain[next++];
             if (!current) return;
             running++;
-            if (next < chain.length) timer = setTimeout(start, wait);
+            if (next < chain.length) timer = setTimeout(start, waits[Math.min(next - 1, waits.length - 1)]);
             current.provider.generate(prompt, schema, maxTokens).then((value) => {
               if (done) return;
               done = true;
