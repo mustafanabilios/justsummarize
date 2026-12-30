@@ -60,7 +60,8 @@ export class Desk {
       const made = await write(publicProvider(this.env, from, true), subject, language);
       await this.state.storage.put("brief", made);
       // Settled subjects keep; a story goes stale, and a brief from the small model gets another chance soon.
-      const hours = made.engine === "gemini-lite" ? 2 : made.kind === "story" ? 5 : 24 * 30;
+      const small = made.engine === "gemini-lite" || (made.engine === "Cloudflare" && allowsGeminiFree(this.env, from));
+      const hours = small ? 2 : made.kind === "story" ? 5 : 24 * 30;
       await this.state.storage.setAlarm(Date.now() + hours * HOUR);
       return made;
     })().finally(() => { this.writing = undefined; });

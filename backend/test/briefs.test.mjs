@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import worker, { Desk } from "../.test-build/index.js";
-import { assemble, figures, isInLanguage, matching, verifier } from "../.test-build/briefs.js";
+import { subjectKey, assemble, figures, isInLanguage, matching, verifier } from "../.test-build/briefs.js";
 import { aboutCountry, editionDay } from "../.test-build/news.js";
-import { allowsGeminiFree } from "../.test-build/provider.js";
+import { allowsGeminiFree, publicProvider } from "../.test-build/provider.js";
 import { cleanArticle, paperText, parseEvents, parseFeed } from "../.test-build/sources.js";
 import { encode, samples } from "../.test-build/voice.js";
 
@@ -158,6 +158,27 @@ test("Europe gets its own edition from Workers AI and the device voice", async (
   const audio = await get("/v1/news/audio?field=world&lang=de", "DE");
   assert.equal(audio.status, 404);
   assert.equal((await audio.json()).error, "no_studio_voice");
+});
+
+test("spelling and synonyms lead to the same brief", () => {
+  const key = (core, scope) => subjectKey({ core, scope, kind: "topic", english: "", field: "health" }, "en");
+  assert.equal(key("iron deficiency anemia", "children"), key("Iron-deficiency anaemia", "paediatrics"));
+  assert.notEqual(key("acute gastroenteritis", "children"), key("acute gastroenteritis", "adults"));
+});
+
+test("a slow writer is joined by the next one, and the first answer wins", async () => {
+  env.HEDGE_MS = "20";
+  const base = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes("gemini-4-hydrogen")) return new Promise((r) => setTimeout(() => r(new Response("", { status: 500 })), 400));
+    if (String(url).includes("gemini-3.8-flash:")) return new Response("", { status: 429 });
+    return base(url, init);
+  };
+  const ai = publicProvider(env, "PS", true);
+  const started = Date.now();
+  assert.equal((await ai.generate({ system: "", user: "" }, {}, 100)).title, "N");
+  assert.equal(ai.used, "gemini-lite");
+  assert.ok(Date.now() - started < 300);
 });
 
 test("news and briefs leave part of the free allowance for people's own summaries", async () => {

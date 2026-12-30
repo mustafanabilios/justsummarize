@@ -220,9 +220,18 @@ export async function plan(ai: Provider, topic: string, wanted: BriefKind | "aut
   };
 }
 
+const SAME: [RegExp, string][] = [
+  [/^(child|children|childhood|kid|kids|infant|infants|p(a)?ediatrics?)$/, "child"],
+  [/^(adult|adults)$/, "adult"],
+];
+/** One spelling for British and American words, and for the words people swap. */
+const canonical = (word: string) => SAME.find(([re]) => re.test(word))?.[1] ?? word.replace(/ae|oe/g, "e").replace(/our$/, "or").replace(/([^s])s$/, "$1").replace(/isation$/, "ization");
+
 /** The same subject, however it was typed: people who ask about it share one brief. */
-export const subjectKey = (p: Plan, language: string) =>
-  ["brief", language.toLowerCase(), p.kind, `${p.core} ${p.scope}`.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w && !/^(the|a|an|of|in|and|for)$/.test(w)).sort().join("-").slice(0, 160)].join(":");
+export const subjectKey = (p: Plan, language: string) => {
+  const words = `${p.core} ${p.scope}`.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w && !/^(the|a|an|of|in|and|for|with)$/.test(w));
+  return ["brief", language.toLowerCase(), p.kind, [...new Set(words.map(canonical))].sort().join("-").slice(0, 160)].join(":");
+};
 
 /** Writes the brief from open sources. */
 export async function write(ai: Provider, p: Plan, language: string): Promise<Brief> {

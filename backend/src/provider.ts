@@ -178,25 +178,49 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
   }
   // Each free model has its own daily allowance: the good writers first, then the one that is always there.
   const names = best ? (env.GEMINI_BEST_MODELS || "gemini-4-hydrogen,gemini-3.8-flash").split(",").map((n) => n.trim()).filter(Boolean) : [];
+  const wait = Number(env.HEDGE_MS) || 45_000;
   const chain: { name: string; provider: Provider }[] = [
     ...names.map((name) => ({ name, provider: gemini(env, name) })),
     { name: "gemini-lite", provider: gemini(env) },
-    ...(env.AI ? [{ name: "Cloudflare", provider: sharedWorkersAI(env) }] : []),
   ];
+  const reserveWriter = env.AI ? sharedWorkersAI(env) : undefined;
   const result: Provider = {
+    // Free models are sometimes slow or refuse. The next one starts when one fails, or alongside
+    // it when it takes too long, and the first answer wins.
     async generate(prompt, schema, maxTokens) {
-      let last: unknown;
-      for (const next of chain) {
-        try {
-          const value = await next.provider.generate(prompt, schema, maxTokens);
-          result.used = next.name;
-          return value;
-        } catch (error) {
-          last = error;
-          console.log(`next after ${next.name}`);
-        }
+      try {
+        return await new Promise((resolve, reject) => {
+          let next = 0;
+          let running = 0;
+          let timer: ReturnType<typeof setTimeout> | undefined;
+          let done = false;
+          const start = () => {
+            clearTimeout(timer);
+            const current = chain[next++];
+            if (!current) return;
+            running++;
+            if (next < chain.length) timer = setTimeout(start, wait);
+            current.provider.generate(prompt, schema, maxTokens).then((value) => {
+              if (done) return;
+              done = true;
+              clearTimeout(timer);
+              result.used = current.name;
+              resolve(value);
+            }, (error) => {
+              running--;
+              if (done) return;
+              console.log(`next after ${current.name}`);
+              if (next < chain.length) start();
+              else if (running === 0) reject(error);
+            });
+          };
+          start();
+        });
+      } catch (error) {
+        if (!reserveWriter) throw error;
+        result.used = "Cloudflare";
+        return reserveWriter.generate(prompt, schema, maxTokens);
       }
-      throw last;
     },
   };
   return result;

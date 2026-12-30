@@ -7,6 +7,8 @@ export interface Env {
   /** "gemini" lets public material (news, topic briefs) use Gemini's free service outside the EEA, UK and Switzerland. */
   PUBLIC_PROVIDER?: string;
   GEMINI_BEST_MODELS?: string;
+  /** How long a slow model has before the next one starts beside it. */
+  HEDGE_MS?: string;
   GEMINI_TTS_MODEL?: string;
   /** The part of Workers AI's free allowance (10,000 neurons a day) that briefs and news may use. */
   PUBLIC_NEURONS_DAILY?: string;

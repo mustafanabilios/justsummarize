@@ -14,8 +14,8 @@ const news = (f, l, extra = "") => `/v1/news?field=${f}&lang=${l}&installId=lab-
 try {
   writeFileSync("backend/s.json", JSON.stringify({ GEMINI_API_KEY: process.env.GEMINI_API_KEY })); console.log("## secret " + sh("npx wrangler secret bulk s.json -c lab.toml").slice(-80)); sh("rm s.json");
   await ready(); await new Promise((r) => setTimeout(r, 8000));
-  for (const topic of ["iron deficiency anemia in children", "Iron deficiency anaemia, paediatrics"]) console.log("## G brief en " + await lab("/v1/brief", { topic, kind: "auto", language: "en" }));
-  console.log("## G topic ar " + await lab("/v1/brief", { topic: "التضخم الاقتصادي", kind: "auto", language: "ar" }));
+  for (const topic of ["febrile seizures in children", "Febrile seizure, paediatrics"]) console.log("## G brief en " + await lab("/v1/brief", { topic, kind: "auto", language: "en" }));
+  console.log("## G topic ar " + await lab("/v1/brief", { topic: "الثقوب السوداء", kind: "auto", language: "ar" }));
   const text = "قرر المجلس البلدي يوم الثلاثاء توسيع شبكة الحافلات باثني عشر خطًا جديدًا خلال العامين القادمين بكلفة أربعين مليون دولار. وقال مسؤولون إن التمويل سيأتي من منح حكومية ومن زيادة صغيرة في رسوم المواقف. ".repeat(12);
   console.log("## W summary ar " + await lab("/v1/summarize", { jobId: randomUUID(), stage: "full", title: "", text, mode: "keyPoints", length: "medium", language: "ar" }));
 } finally { console.log("## cleanup " + sh("npx wrangler delete -c lab.toml --force").slice(-160)); }
