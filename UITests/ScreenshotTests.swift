@@ -76,6 +76,22 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.element("triage.result").waitForExistence(timeout: 15))
         snap(app, "\(language)-7-triage")
 
+        // Briefs: the page, then one brief in full.
+        app.terminate()
+        app.launch()
+        app.buttons["tab.briefs"].waitAndTap()
+        XCTAssertTrue(app.element("news.title").waitForExistence(timeout: 15))
+        snap(app, "\(language)-9-briefs")
+        let topic = app.element("briefs.topic")
+        topic.waitAndTap()
+        topic.typeText("Photosynthesis")
+        app.buttons["briefs.send"].waitAndTap()
+        XCTAssertTrue(app.element("brief.title").waitForExistence(timeout: 20))
+        snap(app, "\(language)-10-brief-quick")
+        app.buttons["brief.depth.full"].waitAndTap()
+        app.swipeUp(velocity: .slow)
+        snap(app, "\(language)-11-brief-exam")
+
         // What's New, as someone updating from the last version sees it.
         app.terminate()
         app.launchArguments.append("-showWhatsNew")

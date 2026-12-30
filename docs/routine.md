@@ -33,3 +33,4 @@ App Store version.
 | Version | Branch | Feature | Fixes |
 |---|---|---|---|
 | 3.1 | release/3.1 | Triage: up to 20 links ranked by Worth-It Score | Share Extension text encoding |
+| 3.2 | release/3.2 | Briefs: any subject, whole stories and a daily news bulletin | Cloud processing moved to a service that doesn't train on people's text; privacy texts corrected |

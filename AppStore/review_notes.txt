@@ -13,9 +13,11 @@ How to try each input:
   https://en.wikipedia.org/wiki/Sleep
   https://en.wikipedia.org/wiki/Memory
   Each link is summarized (one credit each) and sorted by Worth-It Score; tap a row to open its summary. Pasting two or more links into the Home field opens Triage too.
+- Briefs (new in 3.2): Briefs tab > type "Photosynthesis" and tap the arrow. The first time, the app explains where the subject goes and asks to allow it. Writing takes about a minute and costs one credit. Tap a small number to see its source; switch between Quick and Exam.
+- News (new in 3.2): Briefs tab > play. The bulletin is written by AI from public sources (listed under "Read it, with sources") and read by a synthetic voice, labelled "AI voice". The first listener of the day may wait up to a minute. Background audio is used only to go on reading the bulletin or a brief with the screen locked.
 - Share Sheet: share a Safari page, a PDF from Files, or selected text to JustSummarize.
 - After a summary: Ask, Flashcards, Share Card and Export are in the bar at the bottom.
 
 YouTube is text in, text out: only the public caption text of a video is read and summarized. No video or audio is downloaded, stored, converted or played, and there is no download option.
 
-AI: where Apple Intelligence supports the device and language, summaries are made on the device. Otherwise the app asks for consent once, then sends the text to our server, which summarizes it with an AI model on Cloudflare Workers AI. The server does not store the content or log it. Every result is labelled "On-device" or "Cloud". Summaries can contain errors; the app says so and links back to the source.
+AI: where Apple Intelligence supports the device and language, summaries are made on the device. Otherwise the app asks for consent once, then sends the text to our server, which summarizes it with an AI model on Cloudflare Workers AI. The server does not store the content or log it. The Briefs page sends only the name of a subject, after its own consent; outside the EEA, UK and Switzerland it uses Google's Gemini API, as the consent text says. Every result is labelled "On-device" or "Cloud". Summaries can contain errors; the app says so and links back to the source.

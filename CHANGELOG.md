@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.2
+### Added
+- **Briefs**, a new page in the dock. Type any subject and get it from open sources (Wikipedia, and for health and
+  science the guidelines and reviews on Europe PMC). Two depths from one request: **Quick**, and **Exam** with every
+  side of the subject, the points people get wrong and questions with hidden answers. Every line carries numbers that
+  open its sources. Costs one credit, charged when the brief arrives.
+- **Stories**: a subject still in the news becomes a timeline from its beginning to the latest dated events.
+- **Today's news**: a bulletin of the last 24 hours for five fields or any country, at most five minutes, free. It is
+  read by a studio voice where that is available and by the iPhone's best voice elsewhere, with a transcript, sources,
+  lock-screen controls and an optional daily reminder.
+- Home recognises a few words that aren't a link as a subject, and offers a brief instead of an error.
+
+### Changed
+- Cloud summaries, questions and flashcards now run on Cloudflare Workers AI, which doesn't train on them. The privacy
+  policy and the consent text say so; the earlier text named Google's paid service, which was not what was in use.
+- One model error no longer fails a cloud request: it is tried once more.
+
 ## 3.1
 ### Added
 - **Triage**: paste up to 20 links (articles or YouTube videos) and get them back summarized and ranked by
