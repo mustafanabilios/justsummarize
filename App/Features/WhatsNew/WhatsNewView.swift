@@ -45,6 +45,7 @@ struct WhatsNewView: View {
         .pageBackground()
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("whatsnew.sheet")
     }
 

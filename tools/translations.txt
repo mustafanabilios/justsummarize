@@ -339,7 +339,7 @@ Briefs|الموجزات|Resúmenes|Synthèses|Überblicke|Resumos
 Brief|موجز|Resumen temático|Synthèse|Überblick|Resumo temático
 Brief me|أوجِز لي|Explícame|Fais le point|Überblick|Explique
 Name anything. Get every side of it, with sources.|اكتب أي موضوع، واحصل على كل جوانبه مع المصادر.|Nombra cualquier tema y míralo por todos sus lados, con fuentes.|Nommez un sujet, voyez-en tous les aspects, sources à l’appui.|Nenne ein Thema und sieh es von allen Seiten, mit Quellen.|Diga um tema e veja todos os lados dele, com fontes.
-One credit a brief. The news is free.|رصيد واحد لكل موجز، والأخبار مجانية.|Un crédito por tema. Las noticias son gratis.|Un crédit par synthèse. Les infos sont gratuites.|Ein Credit pro Überblick. Die Nachrichten sind gratis.|Um crédito por tema. As notícias são grátis.
+One credit a brief. The news is free.|كريدت واحد لكل موجز، والأخبار مجانية.|Un crédito por tema. Las noticias son gratis.|Un crédit par synthèse. Les infos sont gratuites.|Ein Credit pro Überblick. Die Nachrichten sind gratis.|Um crédito por tema. As notícias são grátis.
 What do you want to know?|ماذا تريد أن تعرف؟|¿Qué quieres saber?|Que voulez-vous savoir ?|Was möchtest du wissen?|O que você quer saber?
 Write the brief|اكتب الموجز|Escribir el resumen|Rédiger la synthèse|Überblick schreiben|Escrever o resumo
 Acute gastroenteritis in children|التهاب المعدة والأمعاء الحاد عند الأطفال|Gastroenteritis aguda en niños|Gastro-entérite aiguë de l’enfant|Akute Gastroenteritis bei Kindern|Gastroenterite aguda em crianças

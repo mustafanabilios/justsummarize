@@ -175,7 +175,7 @@ struct BriefScreen: View {
     private var quick: some View {
         VStack(alignment: .leading, spacing: 16) {
             ForEach(Array(brief.quick.enumerated()), id: \.offset) { index, line in
-                Text(Self.text(line))
+                Text(text(line))
                     .font(.title3)
                     .lineSpacing(4)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -253,7 +253,7 @@ struct BriefScreen: View {
     private func point(_ line: BriefLine) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Circle().fill(Theme.accentFill).frame(width: 5, height: 5).offset(y: -3).accessibilityHidden(true)
-            Text(Self.text(line)).lineSpacing(3)
+            Text(text(line)).lineSpacing(3)
         }
     }
 
@@ -264,7 +264,7 @@ struct BriefScreen: View {
                     .font(.footnote.weight(.bold))
                     .foregroundStyle(Theme.gold)
             }
-            Text(Self.text(line)).lineSpacing(3)
+            Text(text(line)).lineSpacing(3)
         }
     }
 
@@ -297,7 +297,7 @@ struct BriefScreen: View {
                 .foregroundStyle(Theme.gold)
                 .accessibilityAddTraits(.isHeader)
             ForEach(Array(brief.traps.enumerated()), id: \.offset) { _, line in
-                Text(Self.text(line)).lineSpacing(3)
+                Text(text(line)).lineSpacing(3)
             }
         }
         .padding(18)
@@ -311,7 +311,7 @@ struct BriefScreen: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(verbatim: item.question).font(.headline)
                     if revealed.contains(index) {
-                        Text(Self.text(BriefLine(text: item.answer, sources: item.sources)))
+                        Text(text(BriefLine(text: item.answer, sources: item.sources)))
                             .lineSpacing(3)
                             .transition(reduceMotion ? .opacity : AnyTransition(.blurReplace))
                     } else {
@@ -339,7 +339,8 @@ struct BriefScreen: View {
     // MARK: Text
 
     /// The line with its source numbers as small links, and what comes before a colon in bold.
-    static func text(_ line: BriefLine) -> AttributedString {
+    private func text(_ line: BriefLine) -> AttributedString {
+        let isRightToLeft = OutputLanguages.isRightToLeft(summary.languageCode)
         var out = AttributedString()
         if let colon = line.text.firstIndex(of: ":"), line.text[..<colon].split(separator: " ").count <= 5,
            line.text.index(after: colon) < line.text.endIndex, line.text[line.text.index(after: colon)] == " " {
@@ -349,8 +350,11 @@ struct BriefScreen: View {
         } else {
             out += AttributedString(line.text)
         }
+        // Right-to-left marks keep the numbers at the end of the line after a Latin word such as "ATP".
+        let edge = isRightToLeft ? "\u{200F}" : ""
+        if !line.sources.isEmpty { out += AttributedString(edge) }
         for number in line.sources {
-            var mark = AttributedString("\u{2009}\(number)")
+            var mark = AttributedString("\u{2009}\(number)\(edge)")
             mark.link = URL(string: "source://\(number)")
             mark.font = .caption2.weight(.bold)
             mark.baselineOffset = 6

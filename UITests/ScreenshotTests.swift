@@ -89,7 +89,10 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.element("brief.title").waitForExistence(timeout: 20))
         snap(app, "\(language)-10-brief-quick")
         app.buttons["brief.depth.full"].waitAndTap()
-        app.swipeUp(velocity: .slow)
+        // Just far enough for the sections to start under the bar.
+        let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+        middle.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)),
+                     withVelocity: .slow, thenHoldForDuration: 0.3)
         snap(app, "\(language)-11-brief-exam")
 
         // What's New, as someone updating from the last version sees it.

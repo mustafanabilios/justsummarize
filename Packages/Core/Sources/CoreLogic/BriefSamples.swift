@@ -52,12 +52,12 @@ public enum BriefSamples {
             "As plantas transformam luz, água e gás carbônico em açúcar e liberam o oxigênio que respiramos.",
         ],
         "q1": [
-            "Equation: 6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 O₂.",
-            "المعادلة: ‎6 CO₂ + 6 H₂O + ضوء ← C₆H₁₂O₆ + 6 O₂.",
-            "Ecuación: 6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂.",
-            "Équation : 6 CO₂ + 6 H₂O + lumière → C₆H₁₂O₆ + 6 O₂.",
-            "Gleichung: 6 CO₂ + 6 H₂O + Licht → C₆H₁₂O₆ + 6 O₂.",
-            "Equação: 6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂.",
+            "Equation: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.",
+            "المعادلة: ماء + ثاني أكسيد الكربون + ضوء ← سكر + أكسجين.",
+            "Ecuación: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.",
+            "Équation : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.",
+            "Gleichung: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.",
+            "Equação: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.",
         ],
         "q2": [
             "Place: the chloroplast. Light reactions in the thylakoid membrane, the Calvin cycle in the stroma.",
