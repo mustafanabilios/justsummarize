@@ -1,0 +1,16 @@
+// What the free services really give us. Prints sizes, statuses and short excerpts; never a key.
+const G = process.env.GEMINI_API_KEY, CF = process.env.CLOUDFLARE_API_TOKEN, ACC = process.env.CLOUDFLARE_ACCOUNT_ID;
+const show = (name, x) => console.log(`## ${name}: ${String(x).replace(/\s+/g, " ").slice(0, 900)}`);
+async function t(name, fn) { try { show(name, await fn()); } catch (e) { show(name, "ERR " + e.message); } }
+const get = async (u, h = {}) => { const r = await fetch(u, { headers: { "user-agent": "JustSummarize/3.2 (app briefs)", ...h }, signal: AbortSignal.timeout(25000) }); return r.status + " " + (await r.text()); };
+const gem = async (model, extra = {}) => { const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": G, "content-type": "application/json" }, body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Say ok" }] }], generationConfig: { maxOutputTokens: 5 }, ...extra }) }); return r.status + " " + (await r.text()); };
+await t("gemini flash-lite", () => gem("gemini-3.5-flash-lite"));
+await t("gemini paid-only model (tells the tier)", () => gem("gemini-4-carbon"));
+await t("cloud tts with this key", async () => { const r = await fetch("https://texttospeech.googleapis.com/v1/voices?languageCode=ar-XA", { headers: { "x-goog-api-key": G } }); return r.status + " " + (await r.text()).slice(0, 500); });
+await t("workers ai models", async () => { const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACC}/ai/models/search?per_page=200&task=Text%20Generation`, { headers: { authorization: `Bearer ${CF}` } }); const d = await r.json(); return r.status + " " + (d.result ? d.result.map((m) => m.name).join(" ") : JSON.stringify(d.errors)); });
+await t("workers ai run", async () => { const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACC}/ai/run/@cf/openai/gpt-oss-20b`, { method: "POST", headers: { authorization: `Bearer ${CF}` }, body: JSON.stringify({ messages: [{ role: "user", content: "Say ok" }], max_tokens: 20 }) }); return r.status + " " + (await r.text()); });
+const d = new Date(Date.now() - 864e5), day = `${d.getUTCFullYear()}_${d.toLocaleString("en", { month: "long", timeZone: "UTC" })}_${d.getUTCDate()}`;
+await t("wikipedia current events", () => get(`https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&page=Portal:Current_events/${day}`));
+await t("wikipedia search", () => get("https://en.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=acute%20gastroenteritis%20in%20pediatrics&gsrlimit=4&prop=extracts&exintro=1&explaintext=1&exlimit=4"));
+await t("europe pmc", () => get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=3&query=" + encodeURIComponent('acute gastroenteritis children (PUB_TYPE:"Practice Guideline" OR PUB_TYPE:"Review") sort_cited:y')));
+for (const q of ["artificial intelligence", "football"]) { await t("gdelt " + q, () => get(`https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(`"${q}" sourcelang:english`)}&mode=artlist&format=json&timespan=1d&maxrecords=8&sort=hybridrel`)); await new Promise((r) => setTimeout(r, 7000)); }
