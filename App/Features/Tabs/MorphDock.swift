@@ -2,11 +2,11 @@ import Core
 import SwiftData
 import SwiftUI
 
-/// A dock of three glass segments. The chosen one stretches into a capsule with its own
-/// controls while the other two shrink to circles; their contents dissolve into each other
+/// A dock of four glass segments. The chosen one stretches into a capsule with its own
+/// controls while the others shrink to circles; their contents dissolve into each other
 /// as the glass flows.
 struct MorphDock: View {
-    static let height: CGFloat = 66
+    static let height: CGFloat = 60
 
     @Binding var selection: AppTab
     @Binding var showsEngineMenu: Bool
@@ -47,11 +47,19 @@ struct MorphDock: View {
 
     var body: some View {
         GlassEffectContainer(spacing: 16) {
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 segment(.home, title: "Home") { homeControls } collapsed: {
                     Image(systemName: "house.fill")
                         .font(.title2)
                         .symbolEffect(.bounce.down, value: taps[.home, default: 0])
+                }
+                segment(.briefs, title: "Briefs") { briefsCard } collapsed: {
+                    // Shows that the news is still playing from any page.
+                    Image(systemName: model.news.player.state == .playing ? "waveform" : "text.magnifyingglass")
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(model.news.player.state == .playing ? Theme.accent : Theme.ink)
+                        .contentTransition(.symbolEffect(.replace))
+                        .symbolEffect(.bounce.down, value: taps[.briefs, default: 0])
                 }
                 segment(.history, title: "History") { historyCard } collapsed: {
                     Image(systemName: "clock.arrow.circlepath")
@@ -169,6 +177,52 @@ struct MorphDock: View {
         }
     }
 
+    // MARK: Briefs: the page and the bulletin's play button
+
+    private var briefsCard: some View {
+        HStack(spacing: 8) {
+            Button {
+                model.briefsPath = []
+            } label: {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Briefs")
+                        .font(.subheadline.weight(.bold))
+                    Text(LocalizedStringKey(model.settings.newsField.titleKey))
+                        .font(.caption)
+                        .foregroundStyle(Theme.inkSecondary)
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .contentShape(.rect)
+            }
+            .buttonStyle(PressableButtonStyle(scale: 0.96))
+            .accessibilityAddTraits(.isSelected)
+            .accessibilityIdentifier("tab.briefs")
+            if model.news.edition != nil {
+                Button {
+                    model.news.toggle()
+                } label: {
+                    Image(systemName: isNewsPlaying ? "pause.fill" : "play.fill")
+                        .font(.headline)
+                        .foregroundStyle(Theme.navy)
+                        .contentTransition(.symbolEffect(.replace))
+                        .frame(width: 44, height: 44)
+                        .background(Theme.goldFill, in: .circle)
+                }
+                .buttonStyle(PressableButtonStyle(scale: 0.85))
+                .accessibilityLabel(isNewsPlaying ? "Pause" : "Play")
+                .transition(morph)
+            }
+        }
+        .padding(.leading, 18)
+        .padding(.trailing, 8)
+        .animation(reduceMotion ? nil : Motion.bouncy, value: model.news.edition != nil)
+    }
+
+    private var isNewsPlaying: Bool { model.news.player.state == .playing }
+
     // MARK: History: a card with the library's size
 
     private var historyCard: some View {
@@ -204,7 +258,7 @@ struct MorphDock: View {
     // MARK: You: the avatar, the engine in use and a button that changes it
 
     private var avatar: some View {
-        AvatarView(size: 48)
+        AvatarView(size: 44)
             .overlay(alignment: .bottomTrailing) {
                 Circle()
                     .fill(model.settings.enginePreference.tint)
@@ -214,8 +268,8 @@ struct MorphDock: View {
     }
 
     private var youCard: some View {
-        HStack(spacing: 9) {
-            avatar
+        // The avatar is at the top of the page; here the words need its room.
+        HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 1) {
                 Text("You")
                     .font(.subheadline.weight(.bold))
@@ -238,15 +292,15 @@ struct MorphDock: View {
                     .font(.headline)
                     .foregroundStyle(model.settings.enginePreference.symbolColor)
                     .contentTransition(.symbolEffect(.replace))
-                    .frame(width: 46, height: 46)
+                    .frame(width: 44, height: 44)
                     .background(model.settings.enginePreference.tint, in: .circle)
             }
             .buttonStyle(PressableButtonStyle(scale: 0.85))
             .accessibilityLabel("AI engine")
             .accessibilityIdentifier("dock.engine")
         }
-        .padding(.leading, 9)
-        .padding(.trailing, 10)
+        .padding(.leading, 18)
+        .padding(.trailing, 8)
     }
 
     private func select(_ tab: AppTab) {
@@ -275,7 +329,7 @@ private struct RewindIcon: View {
             .font(.title3.weight(.semibold))
             .foregroundStyle(Theme.accent)
             .rotationEffect(.degrees(reduceMotion ? 0 : turns))
-            .frame(width: 50, height: 50)
+            .frame(width: 44, height: 44)
             .background(Theme.accentSoft, in: .circle)
             .onAppear { spin() }
             .onChange(of: trigger) { _, _ in spin() }

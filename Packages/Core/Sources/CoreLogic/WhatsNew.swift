@@ -24,6 +24,15 @@ public struct ReleaseNote: Sendable, Equatable, Identifiable {
 /// small folded into `ReleaseNote.polish`.
 public enum WhatsNew {
     public static let releases: [String: [ReleaseNote]] = [
+        "3.2": [
+            ReleaseNote(symbol: "text.magnifyingglass", titleKey: "Briefs: name anything",
+                        bodyKey: "Type a subject and get it from open sources, with a number on every line that leads to its source. Quick for the grasp, Exam for every side of it."),
+            ReleaseNote(symbol: "clock.arrow.trianglehead.counterclockwise.rotate.90", titleKey: "Whole stories",
+                        bodyKey: "Name something in the news and read how it began, its turning points and the latest events."),
+            ReleaseNote(symbol: "headphones", titleKey: "Today’s news, read to you",
+                        bodyKey: "Pick a field or your country and hear its last 24 hours in under five minutes, free. It keeps playing with the screen locked."),
+            .polish,
+        ],
         "3.1": [
             ReleaseNote(symbol: "rectangle.stack.badge.play.fill", titleKey: "Triage your reading pile",
                         bodyKey: "Paste up to 20 links. Each one is summarized and sorted: worth reading in full, the summary is enough, or safe to skip."),

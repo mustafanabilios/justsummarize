@@ -1,7 +1,7 @@
 import Core
 import SwiftUI
 
-/// The three pages and the morphing dock above them. Pages stay alive once visited, so
+/// The four pages and the morphing dock above them. Pages stay alive once visited, so
 /// scroll positions and navigation survive a tab change.
 struct MainTabView: View {
     @Environment(AppModel.self) private var model
@@ -14,6 +14,7 @@ struct MainTabView: View {
     private var showsDock: Bool {
         switch model.tab {
         case .home: model.homePath.isEmpty
+        case .briefs: model.briefsPath.isEmpty
         case .history: model.historyPath.isEmpty
         case .you: true
         }
@@ -70,6 +71,10 @@ struct MainTabView: View {
             .ignoresSafeArea(.keyboard, edges: .bottom)
         }
         .animation(reduceMotion ? nil : Motion.morph, value: showsDock)
+        // Watched here, because a brief can finish while another page is in front.
+        .onChange(of: model.briefJob?.phase) { _, phase in
+            if case .done(let id) = phase { model.finishBrief(id) }
+        }
         .onChange(of: model.tab) { _, tab in
             showsEngineMenu = false
             visited.insert(tab)
@@ -81,6 +86,7 @@ struct MainTabView: View {
     private func page(_ tab: AppTab) -> some View {
         switch tab {
         case .home: HomeView()
+        case .briefs: BriefsView()
         case .history: HistoryView()
         case .you: YouView()
         }

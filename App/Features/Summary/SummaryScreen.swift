@@ -10,7 +10,12 @@ struct SummaryLoader: View {
 
     var body: some View {
         if let summary = SummaryStore.find(id, in: context) {
-            SummaryScreen(summary: summary)
+            // A brief synced from another iPhone has no archive here and opens as a plain summary.
+            if summary.kind == .topic, let brief = BriefArchive.brief(for: id) {
+                BriefScreen(summary: summary, brief: brief)
+            } else {
+                SummaryScreen(summary: summary)
+            }
         } else {
             ContentUnavailableView("This summary no longer exists.", systemImage: "trash")
         }

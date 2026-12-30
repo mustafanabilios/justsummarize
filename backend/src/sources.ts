@@ -13,7 +13,7 @@ export interface Item {
 const UA = { "user-agent": "JustSummarize/3.2 (https://justsummarize-api.mustafanabilinvesting.workers.dev/support)" };
 
 async function fetchText(url: string): Promise<string> {
-  const response = await fetch(url, { headers: UA, signal: AbortSignal.timeout(12_000) });
+  const response = await fetch(url, { headers: UA, signal: AbortSignal.timeout(9_000) });
   if (!response.ok) throw new Error(`source ${response.status}`);
   return response.text();
 }
@@ -169,12 +169,10 @@ export async function research(core: string, scope: string): Promise<Item[]> {
   const found = [...guidelines, ...open, ...reviews].filter((x) => x.text.length > 200);
   const unique = found.filter((x, i) => found.findIndex((y) => y.url === x.url) === i).slice(0, 7);
   // The figures an exam asks for (doses, thresholds) are in the body, not the abstract.
-  let read = 0;
-  for (const paper of unique) {
-    if (!paper.open || read >= 2) continue;
-    const body = await fetchText(`https://www.ebi.ac.uk/europepmc/webservices/rest/${paper.open}/fullTextXML`).then((x) => paperText(x)).catch(() => "");
-    if (body.length > 2000) { paper.text = body; read++; }
-  }
+  const bodies = await Promise.all(unique.filter((x) => x.open).slice(0, 3).map(async (paper) => ({
+    paper, body: await fetchText(`https://www.ebi.ac.uk/europepmc/webservices/rest/${paper.open}/fullTextXML`).then((x) => paperText(x)).catch(() => ""),
+  })));
+  for (const { paper, body } of bodies.filter((x) => x.body.length > 2000).slice(0, 2)) paper.text = body;
   return unique.map(({ open: _, ...item }) => item);
 }
 

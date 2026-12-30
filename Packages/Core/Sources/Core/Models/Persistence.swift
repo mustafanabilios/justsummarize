@@ -78,6 +78,7 @@ public enum SummaryStore {
     }
 
     public static func delete(_ summary: Summary, in context: ModelContext) {
+        BriefArchive.remove(summary.id)
         context.delete(summary)
         try? context.save()
     }

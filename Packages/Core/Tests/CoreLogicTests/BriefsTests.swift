@@ -69,6 +69,21 @@ final class BriefsTests: XCTestCase {
         XCTAssertTrue(bars.allSatisfy { (0.25...1).contains($0) })
     }
 
+    func testEditionDayStartsAtThree() {
+        XCTAssertEqual(NewsEdition.day(Date(timeIntervalSince1970: 1_798_596_000)), "2026-12-29") // 02:00 UTC on the 30th
+        XCTAssertEqual(NewsEdition.day(Date(timeIntervalSince1970: 1_798_600_200)), "2026-12-30") // 03:10
+    }
+
+    func testStoriesAreReadAsAStory() {
+        var story = brief
+        XCTAssertEqual(story.spoken, ["The Moon pulls the sea.", "Two a day"])
+        story.kind = .story
+        story.timeline = [BriefLine(text: "It began", sources: [1], date: "2014")]
+        story.latest = [BriefLine(text: "Talks resume", sources: [1])]
+        XCTAssertEqual(story.spoken, ["The Moon pulls the sea.", "2014: It began", "Talks resume"])
+        XCTAssertEqual(NewsTimeline(texts: story.spoken).segments.count, 3)
+    }
+
     func testNewsLanguage() {
         XCTAssertEqual(NewsEdition.language(for: "pt-PT"), "pt-BR")
         XCTAssertEqual(NewsEdition.language(for: "ar"), "ar")

@@ -193,9 +193,10 @@ struct HomeView: View {
         let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
         let isEmpty = input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let isPile = Triage.isPile(input)
+        let isSubject = !isPile && subject != nil
         return VStack(alignment: .leading, spacing: 12) {
             TextField("", text: $input,
-                      prompt: Text("Paste a link or text").foregroundStyle(.white.opacity(0.62)),
+                      prompt: Text("Paste a link or text, or name a subject").foregroundStyle(.white.opacity(0.62)),
                       axis: .vertical)
                 .lineLimit(2...7)
                 .focused($isEditing)
@@ -227,7 +228,8 @@ struct HomeView: View {
                 Button {
                     cast()
                 } label: {
-                    Label(isPile ? LocalizedStringKey("Triage") : LocalizedStringKey("Summarize"), systemImage: isPile ? "rectangle.stack.fill" : "arrow.up")
+                    Label(isPile ? LocalizedStringKey("Triage") : isSubject ? LocalizedStringKey("Brief me") : LocalizedStringKey("Summarize"),
+                          systemImage: isPile ? "rectangle.stack.fill" : isSubject ? "text.magnifyingglass" : "arrow.up")
                         .symbolEffect(.bounce.up, value: sendCount)
                         .contentTransition(.symbolEffect(.replace))
                 }
@@ -297,6 +299,12 @@ struct HomeView: View {
         }
     }
 
+    /// A few words that aren't a link are a subject to look up, not a text to shorten.
+    private var subject: String? {
+        guard case .text(let text) = LinkParser.parse(input), text.count < IngestedDocument.minimumCharacters else { return nil }
+        return BriefTopic.subject(from: text)
+    }
+
     /// The moment of pressing Summarize: the card gathers light, then opens into the scene.
     private func cast() {
         guard !isCasting else { return }
@@ -306,6 +314,11 @@ struct HomeView: View {
             triageText = input
             input = ""
             sheet = .triage
+            return
+        }
+        if let subject {
+            input = ""
+            model.openBriefs(topic: subject)
             return
         }
         guard model.canSummarize else {

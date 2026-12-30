@@ -96,6 +96,14 @@ public struct Brief: Codable, Sendable, Equatable {
         self.language = language
     }
 
+    /// What a voice reads: the takeaway, then the short version, the story so far and the newest events.
+    public var spoken: [String] {
+        let short = quick.map(\.text).joined(separator: " ")
+        let unfolded = timeline.map { [$0.date, $0.text].compactMap { $0 }.joined(separator: ": ") }
+        guard kind == .story else { return [takeaway, short] }
+        return [takeaway] + unfolded + latest.map(\.text)
+    }
+
     /// Whether any source is Wikipedia, whose licence asks to be named.
     public var usesWikipedia: Bool { sources.contains { $0.publisher == "Wikipedia" } }
 
@@ -239,6 +247,13 @@ public struct NewsEdition: Codable, Sendable, Equatable {
 
     public static let languages = ["en", "ar", "es", "fr", "de", "pt-BR"]
 
+    /// The day an edition belongs to: a new one starts at three in the morning UTC, as on the server.
+    public static func day(_ date: Date = Date()) -> String {
+        let parts = Calendar(identifier: .iso8601).dateComponents(in: TimeZone(identifier: "UTC") ?? .gmt, from: date.addingTimeInterval(-3 * 3600))
+        let two = { (value: Int?) in value.map { $0 < 10 ? "0\($0)" : "\($0)" } ?? "00" }
+        return "\(parts.year ?? 0)-\(two(parts.month))-\(two(parts.day))"
+    }
+
     /// The bulletin's language for someone who reads `code`.
     public static func language(for code: String) -> String {
         let base = code.split(separator: "-").first.map(String.init) ?? code
@@ -269,6 +284,14 @@ public struct NewsTimeline: Sendable, Equatable {
         if !edition.intro.isEmpty { parts.append((nil, edition.intro)) }
         parts += edition.stories.enumerated().map { ($0.offset, $0.element.text) }
         if !edition.close.isEmpty { parts.append((nil, edition.close)) }
+        self.init(parts: parts)
+    }
+
+    public init(texts: [String]) {
+        self.init(parts: texts.filter { !$0.isEmpty }.enumerated().map { ($0.offset, $0.element) })
+    }
+
+    private init(parts: [(Int?, String)]) {
         // A pause between stories counts like a few letters.
         let weights = parts.map { Double($0.1.count) + 12 }
         let total = max(weights.reduce(0, +), 1)
@@ -290,6 +313,9 @@ public struct NewsTimeline: Sendable, Equatable {
     public func start(ofStory story: Int) -> Double {
         segments.first { $0.story == story }?.start ?? 0
     }
+
+    /// Listening time at an even news pace, for a voice whose recording isn't here yet.
+    public var estimatedSeconds: Double { segments.reduce(0) { $0 + Double($1.text.count) } / 14 }
 
     /// Heights for the wave drawing, from the words themselves so each edition has its own shape.
     public static func bars(for edition: NewsEdition, count: Int) -> [Double] {

@@ -1,6 +1,7 @@
 import Core
 import SwiftData
 import SwiftUI
+import UserNotifications
 
 @main
 struct JustSummarizeApp: App {
@@ -9,6 +10,7 @@ struct JustSummarizeApp: App {
     init() {
         LaunchArguments.apply()
         Theme.applyNavigationAppearance()
+        UNUserNotificationCenter.current().delegate = NotificationOpener.shared
         _model = State(initialValue: AppModel())
     }
 
@@ -20,6 +22,16 @@ struct JustSummarizeApp: App {
                 .fontDesign(.rounded)
         }
         .modelContainer(Persistence.shared)
+    }
+}
+
+/// Opens the Briefs page when the daily news reminder is tapped.
+final class NotificationOpener: NSObject, UNUserNotificationCenterDelegate, Sendable {
+    static let shared = NotificationOpener()
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        guard response.notification.request.identifier == NewsReminder.id else { return }
+        await MainActor.run { DeepLinkCenter.shared.openNews = true }
     }
 }
 

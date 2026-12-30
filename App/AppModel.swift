@@ -3,15 +3,16 @@ import Observation
 import SwiftData
 import SwiftUI
 
-/// The three pages, in the order the dock shows them.
+/// The four pages, in the order the dock shows them.
 enum AppTab: Int, CaseIterable, Identifiable {
-    case home, history, you
+    case home, briefs, history, you
 
     var id: Int { rawValue }
 
     var identifier: String {
         switch self {
         case .home: "home"
+        case .briefs: "briefs"
         case .history: "history"
         case .you: "you"
         }
@@ -29,6 +30,8 @@ enum HomeCommand {
 final class DeepLinkCenter {
     static let shared = DeepLinkCenter()
     var openLastSummary = false
+    /// The daily news reminder was tapped.
+    var openNews = false
     private init() {}
 }
 
@@ -40,12 +43,18 @@ final class AppModel {
     let credits = SharedContainer.credits
     let account = AccountService.shared
     let sync = SyncService.shared
+    let news = NewsDesk()
 
     var tab: AppTab = .home
     var homePath: [UUID] = []
+    var briefsPath: [UUID] = []
     var historyPath: [UUID] = []
     var homeCommand: HomeCommand?
     var activeJob: SummaryJob?
+    /// The brief being written, kept here so leaving the page doesn't stop it.
+    private(set) var briefJob: BriefJob?
+    /// A subject typed on Home, waiting for the Briefs page to pick it up.
+    var briefTopic: String?
     /// Bumped whenever the library or balance may have changed, so counts are read again.
     private(set) var usageRevision = 0
     @ObservationIgnored private var didBootstrap = false
@@ -111,6 +120,34 @@ final class AppModel {
     func startJob(_ input: JobInput, options: SummaryOptions? = nil, context: ModelContext) {
         activeJob = SummaryJob(input: input, options: options ?? settings.defaultOptions, context: context,
                                settings: settings, credits: credits)
+    }
+
+    var isWritingBrief: Bool { briefJob?.phase == .writing }
+
+    func startBrief(topic: String, kind: BriefKind, context: ModelContext) {
+        briefJob?.cancel()
+        let job = BriefJob(topic: topic, kind: kind, language: settings.briefLanguage, context: context,
+                           settings: settings, credits: credits)
+        briefJob = job
+        job.start()
+    }
+
+    func dismissBriefJob() {
+        briefJob?.cancel()
+        briefJob = nil
+    }
+
+    /// The brief is saved: open it if its page is in front, otherwise leave it in the list.
+    func finishBrief(_ id: UUID) {
+        briefJob = nil
+        refreshUsage()
+        if tab == .briefs, briefsPath.isEmpty { briefsPath = [id] }
+    }
+
+    func openBriefs(topic: String) {
+        briefsPath = []
+        briefTopic = topic
+        tab = .briefs
     }
 
     func openSummary(_ id: UUID) {

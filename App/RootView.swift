@@ -57,6 +57,12 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.refreshUsage() }
         }
+        .onChange(of: links.openNews, initial: true) { _, requested in
+            guard requested else { return }
+            links.openNews = false
+            model.briefsPath = []
+            model.tab = .briefs
+        }
         .onChange(of: links.openLastSummary, initial: true) { _, requested in
             guard requested else { return }
             links.openLastSummary = false

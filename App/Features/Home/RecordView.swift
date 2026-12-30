@@ -59,6 +59,8 @@ struct RecordView: View {
             }
             .pageBackground()
             .navigationTitle("Voice")
+            // The microphone and the newsreader can't share the room.
+            .onAppear { model.news.player.pause() }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

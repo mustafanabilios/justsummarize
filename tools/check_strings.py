@@ -19,7 +19,7 @@ CALL = re.compile(
 TERNARY = re.compile(r"(?:Text|Button|action|accessibilityLabel|accessibilityHint)\([^\"]*\?\s*\"([^\"\\]+)\"\s*:\s*\"([^\"\\]+)\"")
 KEYED = re.compile(r"(?:case [\w.(), ]+:|case \.\w+\([^)]*\):)\s*\"([A-Z][^\"\\]*)\"")
 INT_HINTS = ("count", "Count", "known", "remaining", "limit", "stepNumber", "stepTotal", "balance", "credits", "left", "weeks",
-             "owned", "questionsPerCredit")
+             "owned", "questionsPerCredit", "minutes(")
 
 
 def key_for(literal):
@@ -31,14 +31,14 @@ def key_for(literal):
 used = {}
 files = [*ROOT.glob("App/**/*.swift"), *ROOT.glob("ShareExtension/*.swift"), *ROOT.glob("Packages/Core/Sources/**/*.swift")]
 for path in files:
-    if path.name in {"SampleContent.swift", "DemoData.swift", "MockEngine.swift", "Prompts.swift"}:
+    if path.name in {"SampleContent.swift", "BriefSamples.swift", "DemoData.swift", "MockEngine.swift", "Prompts.swift"}:
         continue
     source = path.read_text(encoding="utf-8")
     found = [m.group(1) for m in CALL.finditer(source)]
     for m in TERNARY.finditer(source):
         found += m.groups()
     if path.name in {"L10n.swift", "AppError.swift", "Export.swift", "OnboardingView.swift",
-                     "MorphDock.swift", "HistoryView.swift", "WelcomeGift.swift", "CondenseScene.swift"}:
+                     "MorphDock.swift", "Briefs.swift", "BriefScreen.swift", "HistoryView.swift", "WelcomeGift.swift", "CondenseScene.swift"}:
         found += [m.group(1) for m in KEYED.finditer(source)]
     for literal in found:
         key = key_for(literal)

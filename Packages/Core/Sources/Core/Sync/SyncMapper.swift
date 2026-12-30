@@ -28,6 +28,7 @@ enum SyncMapper {
     /// Writes the changes from other devices into the library.
     static func apply(upserts: [SyncSummary], deletes: [UUID], in context: ModelContext) {
         for id in deletes {
+            BriefArchive.remove(id)
             if let existing = SummaryStore.find(id, in: context) { context.delete(existing) }
         }
         for item in upserts {

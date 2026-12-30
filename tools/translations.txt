@@ -87,7 +87,6 @@ Start recording|بدء التسجيل|Iniciar grabación|Démarrer l’enregistr
 Scan a page|مسح صفحة|Escanear una página|Numériser une page|Seite scannen|Digitalizar uma página
 Use camera|استخدام الكاميرا|Usar la cámara|Utiliser l’appareil photo|Kamera verwenden|Usar a câmera
 Choose photos|اختيار صور|Elegir fotos|Choisir des photos|Fotos auswählen|Escolher fotos
-Paste a link or text|الصق رابطًا أو نصًا|Pega un enlace o texto|Collez un lien ou du texte|Link oder Text einfügen|Cole um link ou texto
 Clear|مسح|Borrar|Effacer|Leeren|Limpar
 PDF|PDF|PDF|PDF|PDF|PDF
 Scan|مسح ضوئي|Escanear|Numériser|Scannen|Digitalizar
@@ -336,3 +335,87 @@ Paste a pile on Home|الصق الكومة في الرئيسية|Pega la pila en
 Two or more links in the Home field and the button turns into Triage.|رابطان أو أكثر في خانة الرئيسية، ويتحوّل الزر إلى «الفرز».|Con dos o más enlaces en Inicio, el botón se convierte en Triaje.|Deux liens ou plus dans le champ de l’Accueil, et le bouton devient Tri.|Zwei oder mehr Links im Feld auf Start, und die Taste wird zu „Sichten“.|Dois ou mais links no campo do Início e o botão vira Triagem.
 Pay only for what we read|ادفع فقط مقابل ما نقرؤه|Paga solo por lo que leemos|Ne payez que ce que nous lisons|Zahl nur für das, was wir lesen|Pague só pelo que lemos
 One credit per link we summarize. A link we can’t read costs nothing.|كريدت واحد لكل رابط نلخّصه. والرابط الذي لا نستطيع قراءته مجاني.|Un crédito por enlace que resumimos. Un enlace que no podemos leer no cuesta nada.|Un crédit par lien résumé. Un lien illisible ne coûte rien.|Ein Credit pro zusammengefasstem Link. Ein Link, den wir nicht lesen können, kostet nichts.|Um crédito por link resumido. Um link que não conseguimos ler não custa nada.
+Briefs|الموجزات|Resúmenes|Synthèses|Überblicke|Resumos
+Brief|موجز|Resumen temático|Synthèse|Überblick|Resumo temático
+Brief me|أوجِز لي|Explícame|Fais le point|Überblick|Explique
+Name anything. Get every side of it, with sources.|اكتب أي موضوع، واحصل على كل جوانبه مع المصادر.|Nombra cualquier tema y míralo por todos sus lados, con fuentes.|Nommez un sujet, voyez-en tous les aspects, sources à l’appui.|Nenne ein Thema und sieh es von allen Seiten, mit Quellen.|Diga um tema e veja todos os lados dele, com fontes.
+One credit a brief. The news is free.|رصيد واحد لكل موجز، والأخبار مجانية.|Un crédito por tema. Las noticias son gratis.|Un crédit par synthèse. Les infos sont gratuites.|Ein Credit pro Überblick. Die Nachrichten sind gratis.|Um crédito por tema. As notícias são grátis.
+What do you want to know?|ماذا تريد أن تعرف؟|¿Qué quieres saber?|Que voulez-vous savoir ?|Was möchtest du wissen?|O que você quer saber?
+Write the brief|اكتب الموجز|Escribir el resumen|Rédiger la synthèse|Überblick schreiben|Escrever o resumo
+Acute gastroenteritis in children|التهاب المعدة والأمعاء الحاد عند الأطفال|Gastroenteritis aguda en niños|Gastro-entérite aiguë de l’enfant|Akute Gastroenteritis bei Kindern|Gastroenterite aguda em crianças
+The war in Ukraine|الحرب في أوكرانيا|La guerra en Ucrania|La guerre en Ukraine|Der Krieg in der Ukraine|A guerra na Ucrânia
+Inflation|التضخم|La inflación|L’inflation|Inflation|Inflação
+The French Revolution|الثورة الفرنسية|La Revolución francesa|La Révolution française|Die Französische Revolution|A Revolução Francesa
+Kind of brief|نوع الموجز|Tipo de resumen|Type de synthèse|Art des Überblicks|Tipo de resumo
+Choose for me|اختر لي|Elegir por mí|Choisir pour moi|Automatisch wählen|Escolher por mim
+Subject to study|موضوع للدراسة|Tema de estudio|Sujet à étudier|Thema zum Lernen|Tema de estudo
+Story in the news|قصة في الأخبار|Historia de actualidad|Sujet d’actualité|Thema in den Nachrichten|Assunto do noticiário
+Brief options|خيارات الموجز|Opciones del resumen|Options de la synthèse|Optionen für den Überblick|Opções do resumo
+Your briefs|موجزاتك|Tus temas|Vos synthèses|Deine Überblicke|Seus temas
+Language|اللغة|Idioma|Langue|Sprache|Idioma
+Cancel|إلغاء|Cancelar|Annuler|Abbrechen|Cancelar
+Reading open sources and writing. This takes about a minute, and you can use the app meanwhile.|نقرأ المصادر المفتوحة ونكتب. يستغرق ذلك نحو دقيقة، ويمكنك استخدام التطبيق في هذه الأثناء.|Leyendo fuentes abiertas y escribiendo. Tarda cerca de un minuto; mientras, puedes usar la app.|Lecture de sources ouvertes et rédaction. Cela prend environ une minute ; l’app reste utilisable entre-temps.|Offene Quellen werden gelesen, dann wird geschrieben. Das dauert etwa eine Minute; du kannst die App weiter nutzen.|Lendo fontes abertas e escrevendo. Leva cerca de um minuto; enquanto isso, use o app à vontade.
+How Briefs work|كيف تعمل الموجزات|Cómo funcionan los resúmenes temáticos|Comment fonctionnent les synthèses|So funktionieren Überblicke|Como funcionam os resumos temáticos
+Our server looks the subject up in open sources, and an AI model writes the brief from them. News bulletins come from the same server.|يبحث خادمنا عن الموضوع في مصادر مفتوحة، ثم يكتب نموذج ذكاء اصطناعي الموجز منها. وتأتي نشرات الأخبار من الخادم نفسه.|Nuestro servidor busca el tema en fuentes abiertas y un modelo de IA escribe el resumen a partir de ellas. Los boletines vienen del mismo servidor.|Notre serveur cherche le sujet dans des sources ouvertes, puis un modèle d’IA en rédige la synthèse. Les journaux viennent du même serveur.|Unser Server sucht das Thema in offenen Quellen, und ein KI-Modell schreibt daraus den Überblick. Die Nachrichten kommen vom selben Server.|Nosso servidor procura o tema em fontes abertas e um modelo de IA escreve o resumo a partir delas. Os boletins vêm do mesmo servidor.
+Outside the EEA, the UK and Switzerland, this uses Google’s free AI service. Google may use what it receives to improve its products, and its reviewers may read it. So type only the name of a subject, never anything personal.|خارج المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، تُستخدم خدمة Google المجانية للذكاء الاصطناعي. قد تستخدم Google ما يصلها لتحسين منتجاتها، وقد يقرؤه مراجعون لديها. لذا اكتب اسم الموضوع فقط، ولا تكتب أي شيء شخصي.|Fuera del EEE, el Reino Unido y Suiza se usa el servicio gratuito de IA de Google. Google puede usar lo que recibe para mejorar sus productos y sus revisores pueden leerlo. Escribe solo el nombre de un tema, nunca nada personal.|Hors de l’EEE, du Royaume-Uni et de la Suisse, le service d’IA gratuit de Google est utilisé. Google peut se servir de ce qu’il reçoit pour améliorer ses produits, et ses réviseurs peuvent le lire. N’écrivez donc que le nom d’un sujet, jamais rien de personnel.|Außerhalb des EWR, des Vereinigten Königreichs und der Schweiz wird Googles kostenloser KI-Dienst genutzt. Google kann Empfangenes zur Verbesserung seiner Produkte verwenden, und Prüfer können es lesen. Gib daher nur den Namen eines Themas ein, nie etwas Persönliches.|Fora do EEE, do Reino Unido e da Suíça, é usado o serviço gratuito de IA do Google. O Google pode usar o que recebe para melhorar seus produtos, e revisores podem ler. Digite só o nome de um tema, nunca algo pessoal.
+Your documents, summaries and questions are never part of this.|مستنداتك وملخصاتك وأسئلتك ليست جزءًا من ذلك أبدًا.|Tus documentos, resúmenes y preguntas nunca forman parte de esto.|Vos documents, résumés et questions n’en font jamais partie.|Deine Dokumente, Zusammenfassungen und Fragen gehören nie dazu.|Seus documentos, resumos e perguntas nunca fazem parte disso.
+Allow Briefs and news|السماح بالموجزات والأخبار|Permitir temas y noticias|Autoriser synthèses et infos|Überblicke und Nachrichten erlauben|Permitir temas e notícias
+Today’s news|أخبار اليوم|Noticias de hoy|L’actualité du jour|Nachrichten von heute|Notícias de hoje
+News settings|إعدادات الأخبار|Ajustes de noticias|Réglages des infos|Nachrichten-Einstellungen|Ajustes de notícias
+World|العالم|Mundo|Monde|Welt|Mundo
+Politics & Law|السياسة والقانون|Política y justicia|Politique et droit|Politik & Recht|Política e justiça
+Tech & AI|التقنية والذكاء الاصطناعي|Tecnología e IA|Tech et IA|Technik & KI|Tecnologia e IA
+Health & Science|الصحة والعلوم|Salud y ciencia|Santé et sciences|Gesundheit & Wissenschaft|Saúde e ciência
+Planet|الكوكب|Planeta|Planète|Planet|Planeta
+My country|بلدي|Mi país|Mon pays|Mein Land|Meu país
+The last 24 hours of a field, read to you in under five minutes.|آخر 24 ساعة في مجال تختاره، مقروءة لك في أقل من خمس دقائق.|Las últimas 24 horas de un tema, leídas en menos de cinco minutos.|Les dernières 24 heures d’un domaine, lues en moins de cinq minutes.|Die letzten 24 Stunden eines Bereichs, in unter fünf Minuten vorgelesen.|As últimas 24 horas de uma área, lidas em menos de cinco minutos.
+Hear today’s bulletin|استمع إلى نشرة اليوم|Escuchar el boletín de hoy|Écouter le journal du jour|Heutige Ausgabe anhören|Ouvir o boletim de hoje
+Gathering the last 24 hours…|نجمع أخبار آخر 24 ساعة…|Reuniendo las últimas 24 horas…|Collecte des dernières 24 heures…|Die letzten 24 Stunden werden gesammelt…|Reunindo as últimas 24 horas…
+The first listener of the day waits a little. After that it’s instant.|أول مستمع في اليوم ينتظر قليلًا، ثم تصل النشرة فورًا للجميع.|Quien escucha primero espera un poco. Después es inmediato.|Le premier auditeur du jour patiente un peu. Ensuite, c’est immédiat.|Wer am Tag zuerst hört, wartet kurz. Danach geht es sofort.|Quem ouve primeiro espera um pouco. Depois é na hora.
+Stories: %lld. About %lld min.|القصص: %lld. نحو %lld د.|Noticias: %lld. Unos %lld min.|Sujets : %lld. Environ %lld min.|Meldungen: %lld. Etwa %lld Min.|Notícias: %lld. Cerca de %lld min.
+Start now with my iPhone’s voice|ابدأ الآن بصوت هاتفي|Empezar ya con la voz de mi iPhone|Commencer avec la voix de mon iPhone|Jetzt mit der Stimme meines iPhones starten|Começar já com a voz do meu iPhone
+Read it, with sources|اقرأها مع المصادر|Leerlo, con fuentes|Lire, avec les sources|Lesen, mit Quellen|Ler, com fontes
+AI voice|صوت اصطناعي|Voz de IA|Voix IA|KI-Stimme|Voz de IA
+Speed|السرعة|Velocidad|Vitesse|Tempo|Velocidade
+Previous story|القصة السابقة|Noticia anterior|Sujet précédent|Vorherige Meldung|Notícia anterior
+Next story|القصة التالية|Noticia siguiente|Sujet suivant|Nächste Meldung|Próxima notícia
+Play|تشغيل|Reproducir|Lecture|Abspielen|Reproduzir
+Pause|إيقاف مؤقت|Pausar|Pause|Pause|Pausar
+Written and read by AI from the sources named. It can contain mistakes, so open the source before relying on it.|كتبها وقرأها الذكاء الاصطناعي من المصادر المذكورة. قد تحتوي أخطاء، فافتح المصدر قبل الاعتماد عليها.|Escrito y leído por IA a partir de las fuentes citadas. Puede tener errores: abre la fuente antes de fiarte.|Écrit et lu par une IA à partir des sources citées. Des erreurs sont possibles : ouvrez la source avant de vous y fier.|Von KI aus den genannten Quellen geschrieben und gelesen. Fehler sind möglich, öffne vorher die Quelle.|Escrito e lido por IA a partir das fontes citadas. Pode conter erros: abra a fonte antes de confiar.
+Field|المجال|Área|Domaine|Bereich|Área
+Country|البلد|País|Pays|Land|País
+Remind me every day|ذكّرني كل يوم|Recordármelo cada día|Me le rappeler chaque jour|Täglich erinnern|Lembrar todos os dias
+Time|الوقت|Hora|Heure|Uhrzeit|Horário
+Notifications are off for JustSummarize. You can turn them on in the Settings app.|الإشعارات معطّلة لتطبيق JustSummarize. يمكنك تفعيلها من تطبيق الإعدادات.|Las notificaciones de JustSummarize están desactivadas. Puedes activarlas en Ajustes.|Les notifications de JustSummarize sont désactivées. Vous pouvez les activer dans Réglages.|Mitteilungen für JustSummarize sind aus. Du kannst sie in den Einstellungen einschalten.|As notificações do JustSummarize estão desativadas. Você pode ativá-las em Ajustes.
+Your news briefing|نشرتك الإخبارية|Tu boletín de noticias|Votre journal|Deine Nachrichten|Seu boletim de notícias
+The last 24 hours, in under five minutes.|آخر 24 ساعة في أقل من خمس دقائق.|Las últimas 24 horas en menos de cinco minutos.|Les dernières 24 heures en moins de cinq minutes.|Die letzten 24 Stunden in unter fünf Minuten.|As últimas 24 horas em menos de cinco minutos.
+For study, not for treatment decisions. Check doses against a current guideline.|للدراسة، لا لقرارات العلاج. راجع الجرعات في دليل إرشادي حديث.|Para estudiar, no para decidir tratamientos. Comprueba las dosis en una guía actual.|Pour étudier, pas pour décider d’un traitement. Vérifiez les doses dans une recommandation à jour.|Zum Lernen, nicht für Therapieentscheidungen. Prüfe Dosierungen in einer aktuellen Leitlinie.|Para estudo, não para decidir tratamentos. Confira as doses em uma diretriz atual.
+Sources: %lld|المصادر: %lld|Fuentes: %lld|Sources : %lld|Quellen: %lld|Fontes: %lld
+Sources|المصادر|Fuentes|Sources|Quellen|Fontes
+Quick|سريع|Rápido|Rapide|Kurz|Rápido
+Exam|امتحان|Examen|Examen|Prüfung|Prova
+Full story|القصة كاملة|Historia completa|Toute l’histoire|Ganze Geschichte|História completa
+Get it in 30 seconds|استوعبه في 30 ثانية|En 30 segundos|En 30 secondes|In 30 Sekunden|Em 30 segundos
+From the start to today|من البداية حتى اليوم|Del inicio a hoy|Du début à aujourd’hui|Vom Anfang bis heute|Do início até hoje
+Every side, in few words|كل الجوانب بأقل الكلمات|Todo, en pocas palabras|Tout, en peu de mots|Alles, in wenigen Worten|Tudo, em poucas palavras
+In short|باختصار|En breve|En bref|Kurz gesagt|Em resumo
+Latest|آخر المستجدات|Lo último|Dernières nouvelles|Neuestes|Últimas
+How it unfolded|كيف تطورت الأحداث|Cómo ocurrió|Le fil des événements|Wie es dazu kam|Como aconteceu
+Easy to get wrong|أخطاء شائعة|Fácil de confundir|Pièges fréquents|Leicht zu verwechseln|Fácil de errar
+Test yourself|اختبر نفسك|Ponte a prueba|Testez-vous|Teste dich|Teste-se
+Show the answer|أظهر الإجابة|Ver la respuesta|Voir la réponse|Antwort zeigen|Mostrar a resposta
+Written by AI from the sources named. It can contain mistakes: tap a number to open its source.|كتبه الذكاء الاصطناعي من المصادر المذكورة. قد يحتوي أخطاء: اضغط أي رقم لفتح مصدره.|Escrito por IA a partir de las fuentes citadas. Puede tener errores: toca un número para abrir su fuente.|Rédigé par une IA à partir des sources citées. Des erreurs sont possibles : touchez un numéro pour ouvrir sa source.|Von KI aus den genannten Quellen geschrieben. Fehler sind möglich: Tippe auf eine Zahl, um die Quelle zu öffnen.|Escrito por IA a partir das fontes citadas. Pode conter erros: toque em um número para abrir a fonte.
+Includes material from Wikipedia, CC BY-SA 4.0.|يتضمن مواد من ويكيبيديا برخصة CC BY-SA 4.0.|Incluye material de Wikipedia, CC BY-SA 4.0.|Contient des éléments de Wikipédia, CC BY-SA 4.0.|Enthält Material aus Wikipedia, CC BY-SA 4.0.|Inclui material da Wikipédia, CC BY-SA 4.0.
+Listen|استمع|Escuchar|Écouter|Anhören|Ouvir
+Share|مشاركة|Compartir|Partager|Teilen|Compartilhar
+Paste a link or text, or name a subject|الصق رابطًا أو نصًا، أو اكتب اسم موضوع|Pega un enlace o texto, o nombra un tema|Collez un lien ou un texte, ou nommez un sujet|Link oder Text einfügen oder Thema nennen|Cole um link ou texto, ou diga um tema
+Type the name of a topic or an event.|اكتب اسم موضوع أو حدث.|Escribe el nombre de un tema o de un suceso.|Saisissez le nom d’un sujet ou d’un événement.|Gib den Namen eines Themas oder Ereignisses ein.|Digite o nome de um tema ou acontecimento.
+We couldn’t find open sources about this. Try another name for it.|لم نجد مصادر مفتوحة عن هذا الموضوع. جرّب اسمًا آخر له.|No encontramos fuentes abiertas sobre esto. Prueba con otro nombre.|Nous n’avons pas trouvé de sources ouvertes à ce sujet. Essayez un autre nom.|Dazu haben wir keine offenen Quellen gefunden. Versuche einen anderen Namen.|Não encontramos fontes abertas sobre isso. Tente outro nome.
+There’s no news for this subject today.|لا توجد أخبار في هذا المجال اليوم.|Hoy no hay noticias sobre este tema.|Pas d’actualité dans ce domaine aujourd’hui.|Heute gibt es hier keine Nachrichten.|Hoje não há notícias desta área.
+Briefs are temporarily unavailable.|الموجزات غير متاحة مؤقتًا.|Los temas no están disponibles por ahora.|Les synthèses sont momentanément indisponibles.|Überblicke sind vorübergehend nicht verfügbar.|Os temas estão temporariamente indisponíveis.
+Briefs: name anything|الموجزات: اكتب أي موضوع|Temas: pregunta lo que quieras|Synthèses : nommez un sujet|Überblicke: Nenne ein Thema|Temas: pergunte o que quiser
+Type a subject and get it from open sources, with a number on every line that leads to its source. Quick for the grasp, Exam for every side of it.|اكتب موضوعًا واحصل عليه من مصادر مفتوحة، مع رقم في كل سطر يقود إلى مصدره. «سريع» للاستيعاب، و«امتحان» لكل الجوانب.|Escribe un tema y recíbelo a partir de fuentes abiertas, con un número en cada línea que lleva a su fuente. Rápido para captarlo, Examen para verlo entero.|Saisissez un sujet : la synthèse vient de sources ouvertes, et le numéro de chaque ligne mène à la sienne. Rapide pour saisir, Examen pour tout couvrir.|Gib ein Thema ein und erhalte es aus offenen Quellen, mit einer Zahl in jeder Zeile, die zur Quelle führt. Kurz zum Verstehen, Prüfung für alle Seiten.|Digite um tema e receba-o de fontes abertas, com um número em cada linha que leva à fonte. Rápido para entender, Prova para ver todos os lados.
+Whole stories|القصة من أولها|Historias completas|Des histoires entières|Ganze Geschichten|Histórias completas
+Name something in the news and read how it began, its turning points and the latest events.|اكتب حدثًا في الأخبار واقرأ كيف بدأ، ونقاط تحوّله، وآخر مستجداته.|Nombra algo de la actualidad y lee cómo empezó, sus momentos clave y lo último.|Nommez un sujet d’actualité : ses débuts, ses tournants et les derniers événements.|Nenne ein Thema aus den Nachrichten und lies, wie es begann, seine Wendepunkte und das Neueste.|Diga um assunto do noticiário e leia como começou, os pontos de virada e as últimas.
+Today’s news, read to you|أخبار اليوم مقروءة لك|Las noticias de hoy, leídas para ti|L’actualité du jour, lue pour vous|Nachrichten von heute, vorgelesen|As notícias de hoje, lidas para você
+Pick a field or your country and hear its last 24 hours in under five minutes, free. It keeps playing with the screen locked.|اختر مجالًا أو بلدك واستمع إلى آخر 24 ساعة في أقل من خمس دقائق، مجانًا. ويستمر الصوت والشاشة مقفلة.|Elige un área o tu país y escucha sus últimas 24 horas en menos de cinco minutos, gratis. Sigue sonando con la pantalla bloqueada.|Choisissez un domaine ou votre pays et écoutez ses dernières 24 heures en moins de cinq minutes, gratuitement. La lecture continue écran verrouillé.|Wähle einen Bereich oder dein Land und höre die letzten 24 Stunden in unter fünf Minuten, gratis. Läuft auch bei gesperrtem Bildschirm weiter.|Escolha uma área ou seu país e ouça as últimas 24 horas em menos de cinco minutos, grátis. Continua tocando com a tela bloqueada.

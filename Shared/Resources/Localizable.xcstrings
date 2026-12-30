@@ -375,6 +375,40 @@
         }
       }
     },
+    "AI voice": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صوت اصطناعي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Stimme"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voz de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voix IA"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voz de IA"
+          }
+        }
+      }
+    },
     "About": {
       "localizations": {
         "ar": {
@@ -507,6 +541,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conta"
+          }
+        }
+      }
+    },
+    "Acute gastroenteritis in children": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التهاب المعدة والأمعاء الحاد عند الأطفال"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akute Gastroenteritis bei Kindern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gastroenteritis aguda en niños"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gastro-entérite aiguë de l’enfant"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gastroenterite aguda em crianças"
           }
         }
       }
@@ -779,6 +847,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Permitir"
+          }
+        }
+      }
+    },
+    "Allow Briefs and news": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح بالموجزات والأخبار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblicke und Nachrichten erlauben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir temas y noticias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser synthèses et infos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir temas e notícias"
           }
         }
       }
@@ -1259,6 +1361,210 @@
         }
       }
     },
+    "Brief": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موجز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblick"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen temático"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synthèse"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumo temático"
+          }
+        }
+      }
+    },
+    "Brief me": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوجِز لي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblick"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explícame"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fais le point"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explique"
+          }
+        }
+      }
+    },
+    "Brief options": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خيارات الموجز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optionen für den Überblick"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opciones del resumen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options de la synthèse"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opções do resumo"
+          }
+        }
+      }
+    },
+    "Briefs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموجزات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblicke"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resúmenes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synthèses"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumos"
+          }
+        }
+      }
+    },
+    "Briefs are temporarily unavailable.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموجزات غير متاحة مؤقتًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblicke sind vorübergehend nicht verfügbar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los temas no están disponibles por ahora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les synthèses sont momentanément indisponibles."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os temas estão temporariamente indisponíveis."
+          }
+        }
+      }
+    },
+    "Briefs: name anything": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموجزات: اكتب أي موضوع"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblicke: Nenne ein Thema"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temas: pregunta lo que quieras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synthèses : nommez un sujet"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temas: pergunte o que quiser"
+          }
+        }
+      }
+    },
     "Buy %lld credits": {
       "localizations": {
         "ar": {
@@ -1327,6 +1633,40 @@
         }
       }
     },
+    "Cancel": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
     "Change photo": {
       "localizations": {
         "ar": {
@@ -1357,6 +1697,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alterar foto"
+          }
+        }
+      }
+    },
+    "Choose for me": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر لي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch wählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir por mí"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir pour moi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher por mim"
           }
         }
       }
@@ -1765,6 +2139,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não foi possível sincronizar"
+          }
+        }
+      }
+    },
+    "Country": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البلد"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Land"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "País"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pays"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "País"
           }
         }
       }
@@ -2347,6 +2755,40 @@
         }
       }
     },
+    "Easy to get wrong": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخطاء شائعة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leicht zu verwechseln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fácil de confundir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pièges fréquents"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fácil de errar"
+          }
+        }
+      }
+    },
     "Error code: %@": {
       "localizations": {
         "ar": {
@@ -2415,6 +2857,40 @@
         }
       }
     },
+    "Every side, in few words": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الجوانب بأقل الكلمات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, in wenigen Worten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo, en pocas palabras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout, en peu de mots"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo, em poucas palavras"
+          }
+        }
+      }
+    },
     "Everything is open: PDFs, links, YouTube, recordings, questions and flashcards. One credit is one summary, and a summary that fails costs nothing.": {
       "localizations": {
         "ar": {
@@ -2479,6 +2955,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tudo o que é longo, reduzido ao que importa."
+          }
+        }
+      }
+    },
+    "Exam": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امتحان"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova"
           }
         }
       }
@@ -2619,6 +3129,40 @@
         }
       }
     },
+    "Field": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجال"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereich"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Área"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domaine"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Área"
+          }
+        }
+      }
+    },
     "Finding what matters": {
       "localizations": {
         "ar": {
@@ -2721,6 +3265,40 @@
         }
       }
     },
+    "For study, not for treatment decisions. Check doses against a current guideline.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للدراسة، لا لقرارات العلاج. راجع الجرعات في دليل إرشادي حديث."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Lernen, nicht für Therapieentscheidungen. Prüfe Dosierungen in einer aktuellen Leitlinie."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para estudiar, no para decidir tratamientos. Comprueba las dosis en una guía actual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour étudier, pas pour décider d’un traitement. Vérifiez les doses dans une recommandation à jour."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para estudo, não para decidir tratamentos. Confira as doses em uma diretriz atual."
+          }
+        }
+      }
+    },
     "Free changes left: %lld": {
       "localizations": {
         "ar": {
@@ -2755,6 +3333,108 @@
         }
       }
     },
+    "From the start to today": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من البداية حتى اليوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vom Anfang bis heute"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del inicio a hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du début à aujourd’hui"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do início até hoje"
+          }
+        }
+      }
+    },
+    "Full story": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القصة كاملة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganze Geschichte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia completa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toute l’histoire"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "História completa"
+          }
+        }
+      }
+    },
+    "Gathering the last 24 hours…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نجمع أخبار آخر 24 ساعة…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die letzten 24 Stunden werden gesammelt…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reuniendo las últimas 24 horas…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collecte des dernières 24 heures…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reunindo as últimas 24 horas…"
+          }
+        }
+      }
+    },
     "Get credits": {
       "localizations": {
         "ar": {
@@ -2785,6 +3465,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obter créditos"
+          }
+        }
+      }
+    },
+    "Get it in 30 seconds": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استوعبه في 30 ثانية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 30 Sekunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En 30 segundos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En 30 secondes"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em 30 segundos"
           }
         }
       }
@@ -2887,6 +3601,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diretrizes"
+          }
+        }
+      }
+    },
+    "Health & Science": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصحة والعلوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesundheit & Wissenschaft"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salud y ciencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santé et sciences"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saúde e ciência"
+          }
+        }
+      }
+    },
+    "Hear today’s bulletin": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استمع إلى نشرة اليوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heutige Ausgabe anhören"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchar el boletín de hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écouter le journal du jour"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvir o boletim de hoje"
           }
         }
       }
@@ -3027,6 +3809,74 @@
         }
       }
     },
+    "How Briefs work": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيف تعمل الموجزات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So funktionieren Überblicke"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo funcionan los resúmenes temáticos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment fonctionnent les synthèses"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como funcionam os resumos temáticos"
+          }
+        }
+      }
+    },
+    "How it unfolded": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيف تطورت الأحداث"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie es dazu kam"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo ocurrió"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fil des événements"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como aconteceu"
+          }
+        }
+      }
+    },
     "How much lands on you each week?": {
       "localizations": {
         "ar": {
@@ -3095,6 +3945,40 @@
         }
       }
     },
+    "In short": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باختصار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurz gesagt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En breve"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En bref"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em resumo"
+          }
+        }
+      }
+    },
     "In the queue": {
       "localizations": {
         "ar": {
@@ -3125,6 +4009,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Na fila"
+          }
+        }
+      }
+    },
+    "Includes material from Wikipedia, CC BY-SA 4.0.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتضمن مواد من ويكيبيديا برخصة CC BY-SA 4.0."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enthält Material aus Wikipedia, CC BY-SA 4.0."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluye material de Wikipedia, CC BY-SA 4.0."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contient des éléments de Wikipédia, CC BY-SA 4.0."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclui material da Wikipédia, CC BY-SA 4.0."
+          }
+        }
+      }
+    },
+    "Inflation": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التضخم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inflation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La inflación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’inflation"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inflação"
           }
         }
       }
@@ -3299,6 +4251,108 @@
         }
       }
     },
+    "Kind of brief": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع الموجز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art des Überblicks"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de resumen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type de synthèse"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de resumo"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اللغة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
+          }
+        }
+      }
+    },
+    "Latest": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر المستجدات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuestes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo último"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernières nouvelles"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últimas"
+          }
+        }
+      }
+    },
     "Lectures & voice": {
       "localizations": {
         "ar": {
@@ -3431,6 +4485,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Links encontrados: %lld"
+          }
+        }
+      }
+    },
+    "Listen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استمع"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anhören"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écouter"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvir"
           }
         }
       }
@@ -3775,6 +4863,108 @@
         }
       }
     },
+    "My country": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلدي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein Land"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi país"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon pays"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meu país"
+          }
+        }
+      }
+    },
+    "Name anything. Get every side of it, with sources.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب أي موضوع، واحصل على كل جوانبه مع المصادر."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenne ein Thema und sieh es von allen Seiten, mit Quellen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombra cualquier tema y míralo por todos sus lados, con fuentes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nommez un sujet, voyez-en tous les aspects, sources à l’appui."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diga um tema e veja todos os lados dele, com fontes."
+          }
+        }
+      }
+    },
+    "Name something in the news and read how it began, its turning points and the latest events.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب حدثًا في الأخبار واقرأ كيف بدأ، ونقاط تحوّله، وآخر مستجداته."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenne ein Thema aus den Nachrichten und lies, wie es begann, seine Wendepunkte und das Neueste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombra algo de la actualidad y lee cómo empezó, sus momentos clave y lo último."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nommez un sujet d’actualité : ses débuts, ses tournants et les derniers événements."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diga um assunto do noticiário e leia como começou, os pontos de virada e as últimas."
+          }
+        }
+      }
+    },
     "New pile": {
       "localizations": {
         "ar": {
@@ -3805,6 +4995,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nova pilha"
+          }
+        }
+      }
+    },
+    "News settings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعدادات الأخبار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachrichten-Einstellungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes de noticias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages des infos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes de notícias"
+          }
+        }
+      }
+    },
+    "Next story": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القصة التالية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächste Meldung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noticia siguiente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sujet suivant"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próxima notícia"
           }
         }
       }
@@ -4047,6 +5305,40 @@
         }
       }
     },
+    "Notifications are off for JustSummarize. You can turn them on in the Settings app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإشعارات معطّلة لتطبيق JustSummarize. يمكنك تفعيلها من تطبيق الإعدادات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen für JustSummarize sind aus. Du kannst sie in den Einstellungen einschalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las notificaciones de JustSummarize están desactivadas. Puedes activarlas en Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notifications de JustSummarize sont désactivées. Vous pouvez les activer dans Réglages."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As notificações do JustSummarize estão desativadas. Você pode ativá-las em Ajustes."
+          }
+        }
+      }
+    },
     "Off": {
       "localizations": {
         "ar": {
@@ -4145,6 +5437,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Somente no aparelho"
+          }
+        }
+      }
+    },
+    "One credit a brief. The news is free.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رصيد واحد لكل موجز، والأخبار مجانية."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Credit pro Überblick. Die Nachrichten sind gratis."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un crédito por tema. Las noticias son gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un crédit par synthèse. Les infos sont gratuites."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um crédito por tema. As notícias são grátis."
           }
         }
       }
@@ -4523,6 +5849,74 @@
         }
       }
     },
+    "Our server looks the subject up in open sources, and an AI model writes the brief from them. News bulletins come from the same server.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبحث خادمنا عن الموضوع في مصادر مفتوحة، ثم يكتب نموذج ذكاء اصطناعي الموجز منها. وتأتي نشرات الأخبار من الخادم نفسه."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unser Server sucht das Thema in offenen Quellen, und ein KI-Modell schreibt daraus den Überblick. Die Nachrichten kommen vom selben Server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuestro servidor busca el tema en fuentes abiertas y un modelo de IA escribe el resumen a partir de ellas. Los boletines vienen del mismo servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notre serveur cherche le sujet dans des sources ouvertes, puis un modèle d’IA en rédige la synthèse. Les journaux viennent du même serveur."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nosso servidor procura o tema em fontes abertas e um modelo de IA escreve o resumo a partir delas. Os boletins vêm do mesmo servidor."
+          }
+        }
+      }
+    },
+    "Outside the EEA, the UK and Switzerland, this uses Google’s free AI service. Google may use what it receives to improve its products, and its reviewers may read it. So type only the name of a subject, never anything personal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خارج المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، تُستخدم خدمة Google المجانية للذكاء الاصطناعي. قد تستخدم Google ما يصلها لتحسين منتجاتها، وقد يقرؤه مراجعون لديها. لذا اكتب اسم الموضوع فقط، ولا تكتب أي شيء شخصي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Außerhalb des EWR, des Vereinigten Königreichs und der Schweiz wird Googles kostenloser KI-Dienst genutzt. Google kann Empfangenes zur Verbesserung seiner Produkte verwenden, und Prüfer können es lesen. Gib daher nur den Namen eines Themas ein, nie etwas Persönliches."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera del EEE, el Reino Unido y Suiza se usa el servicio gratuito de IA de Google. Google puede usar lo que recibe para mejorar sus productos y sus revisores pueden leerlo. Escribe solo el nombre de un tema, nunca nada personal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors de l’EEE, du Royaume-Uni et de la Suisse, le service d’IA gratuit de Google est utilisé. Google peut se servir de ce qu’il reçoit pour améliorer ses produits, et ses réviseurs peuvent le lire. N’écrivez donc que le nom d’un sujet, jamais rien de personnel."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fora do EEE, do Reino Unido e da Suíça, é usado o serviço gratuito de IA do Google. O Google pode usar o que recebe para melhorar seus produtos, e revisores podem ler. Digite só o nome de um tema, nunca algo pessoal."
+          }
+        }
+      }
+    },
     "PDF": {
       "localizations": {
         "ar": {
@@ -4659,36 +6053,36 @@
         }
       }
     },
-    "Paste a link or text": {
+    "Paste a link or text, or name a subject": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الصق رابطًا أو نصًا"
+            "value": "الصق رابطًا أو نصًا، أو اكتب اسم موضوع"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Link oder Text einfügen"
+            "value": "Link oder Text einfügen oder Thema nennen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pega un enlace o texto"
+            "value": "Pega un enlace o texto, o nombra un tema"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collez un lien ou du texte"
+            "value": "Collez un lien ou un texte, ou nommez un sujet"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cole um link ou texto"
+            "value": "Cole um link ou texto, ou diga um tema"
           }
         }
       }
@@ -4829,6 +6223,40 @@
         }
       }
     },
+    "Pause": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف مؤقت"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar"
+          }
+        }
+      }
+    },
     "Pay only for what we read": {
       "localizations": {
         "ar": {
@@ -4863,6 +6291,108 @@
         }
       }
     },
+    "Pick a field or your country and hear its last 24 hours in under five minutes, free. It keeps playing with the screen locked.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر مجالًا أو بلدك واستمع إلى آخر 24 ساعة في أقل من خمس دقائق، مجانًا. ويستمر الصوت والشاشة مقفلة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Bereich oder dein Land und höre die letzten 24 Stunden in unter fünf Minuten, gratis. Läuft auch bei gesperrtem Bildschirm weiter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un área o tu país y escucha sus últimas 24 horas en menos de cinco minutos, gratis. Sigue sonando con la pantalla bloqueada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un domaine ou votre pays et écoutez ses dernières 24 heures en moins de cinq minutes, gratuitement. La lecture continue écran verrouillé."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma área ou seu país e ouça as últimas 24 horas em menos de cinco minutos, grátis. Continua tocando com a tela bloqueada."
+          }
+        }
+      }
+    },
+    "Planet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكوكب"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planeta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planète"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planeta"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abspielen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduzir"
+          }
+        }
+      }
+    },
     "Polishing up the app to the perfect experience": {
       "localizations": {
         "ar": {
@@ -4893,6 +6423,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Refinando o app para a experiência perfeita"
+          }
+        }
+      }
+    },
+    "Politics & Law": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السياسة والقانون"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politik & Recht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política y justicia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique et droit"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política e justiça"
           }
         }
       }
@@ -4961,6 +6525,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ferramentas de prévia"
+          }
+        }
+      }
+    },
+    "Previous story": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القصة السابقة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorherige Meldung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noticia anterior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sujet précédent"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notícia anterior"
           }
         }
       }
@@ -5169,6 +6767,40 @@
         }
       }
     },
+    "Quick": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سريع"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rápido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapide"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rápido"
+          }
+        }
+      }
+    },
     "Quick TL;DR": {
       "localizations": {
         "ar": {
@@ -5271,6 +6903,40 @@
         }
       }
     },
+    "Read it, with sources": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقرأها مع المصادر"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen, mit Quellen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leerlo, con fuentes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire, avec les sources"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler, com fontes"
+          }
+        }
+      }
+    },
     "Read less. Know more.": {
       "localizations": {
         "ar": {
@@ -5335,6 +7001,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lendo %lld palavras"
+          }
+        }
+      }
+    },
+    "Reading open sources and writing. This takes about a minute, and you can use the app meanwhile.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقرأ المصادر المفتوحة ونكتب. يستغرق ذلك نحو دقيقة، ويمكنك استخدام التطبيق في هذه الأثناء."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offene Quellen werden gelesen, dann wird geschrieben. Das dauert etwa eine Minute; du kannst die App weiter nutzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo fuentes abiertas y escribiendo. Tarda cerca de un minuto; mientras, puedes usar la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture de sources ouvertes et rédaction. Cela prend environ une minute ; l’app reste utilisable entre-temps."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lendo fontes abertas e escrevendo. Leva cerca de um minuto; enquanto isso, use o app à vontade."
           }
         }
       }
@@ -5539,6 +7239,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gravar"
+          }
+        }
+      }
+    },
+    "Remind me every day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني كل يوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Täglich erinnern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordármelo cada día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me le rappeler chaque jour"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lembrar todos os dias"
           }
         }
       }
@@ -6155,6 +7889,40 @@
         }
       }
     },
+    "Share": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhar"
+          }
+        }
+      }
+    },
     "Share Card": {
       "localizations": {
         "ar": {
@@ -6423,6 +8191,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ver meu tempo de volta"
+          }
+        }
+      }
+    },
+    "Show the answer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أظهر الإجابة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwort zeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver la respuesta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir la réponse"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar a resposta"
           }
         }
       }
@@ -6937,6 +8739,74 @@
         }
       }
     },
+    "Sources": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المصادر"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuentes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fontes"
+          }
+        }
+      }
+    },
+    "Sources: %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المصادر: %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellen: %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuentes: %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources : %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fontes: %lld"
+          }
+        }
+      }
+    },
     "Speech recognition is off. Allow it in Settings to transcribe.": {
       "localizations": {
         "ar": {
@@ -6971,6 +8841,40 @@
         }
       }
     },
+    "Speed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السرعة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade"
+          }
+        }
+      }
+    },
     "Spoken language": {
       "localizations": {
         "ar": {
@@ -7001,6 +8905,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Idioma falado"
+          }
+        }
+      }
+    },
+    "Start now with my iPhone’s voice": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ الآن بصوت هاتفي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt mit der Stimme meines iPhones starten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar ya con la voz de mi iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer avec la voix de mon iPhone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começar já com a voz do meu iPhone"
           }
         }
       }
@@ -7141,6 +9079,74 @@
         }
       }
     },
+    "Stories: %lld. About %lld min.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القصص: %lld. نحو %lld د."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen: %lld. Etwa %lld Min."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noticias: %lld. Unos %lld min."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sujets : %lld. Environ %lld min."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notícias: %lld. Cerca de %lld min."
+          }
+        }
+      }
+    },
+    "Story in the news": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قصة في الأخبار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thema in den Nachrichten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia de actualidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sujet d’actualité"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assunto do noticiário"
+          }
+        }
+      }
+    },
     "Study Notes": {
       "localizations": {
         "ar": {
@@ -7171,6 +9177,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notas de estudo"
+          }
+        }
+      }
+    },
+    "Subject to study": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موضوع للدراسة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thema zum Lernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema de estudio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sujet à étudier"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema de estudo"
           }
         }
       }
@@ -7787,6 +9827,40 @@
         }
       }
     },
+    "Tech & AI": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقنية والذكاء الاصطناعي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Technik & KI"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tecnología e IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tech et IA"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tecnologia e IA"
+          }
+        }
+      }
+    },
     "Ten summaries, on us": {
       "localizations": {
         "ar": {
@@ -7851,6 +9925,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Termos de Uso"
+          }
+        }
+      }
+    },
+    "Test yourself": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبر نفسك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teste dich"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponte a prueba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testez-vous"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teste-se"
           }
         }
       }
@@ -7957,6 +10065,40 @@
         }
       }
     },
+    "The French Revolution": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الثورة الفرنسية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Französische Revolution"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Revolución francesa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Révolution française"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Revolução Francesa"
+          }
+        }
+      }
+    },
     "The connection failed. Please try again.": {
       "localizations": {
         "ar": {
@@ -8021,6 +10163,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "Os créditos aparecem sozinhos quando a compra for aprovada."
+          }
+        }
+      }
+    },
+    "The first listener of the day waits a little. After that it’s instant.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول مستمع في اليوم ينتظر قليلًا، ثم تصل النشرة فورًا للجميع."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer am Tag zuerst hört, wartet kurz. Danach geht es sofort."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quien escucha primero espera un poco. Después es inmediato."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le premier auditeur du jour patiente un peu. Ensuite, c’est immédiat."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quem ouve primeiro espera um pouco. Depois é na hora."
+          }
+        }
+      }
+    },
+    "The last 24 hours of a field, read to you in under five minutes.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر 24 ساعة في مجال تختاره، مقروءة لك في أقل من خمس دقائق."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die letzten 24 Stunden eines Bereichs, in unter fünf Minuten vorgelesen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las últimas 24 horas de un tema, leídas en menos de cinco minutos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dernières 24 heures d’un domaine, lues en moins de cinq minutes."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As últimas 24 horas de uma área, lidas em menos de cinco minutos."
+          }
+        }
+      }
+    },
+    "The last 24 hours, in under five minutes.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر 24 ساعة في أقل من خمس دقائق."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die letzten 24 Stunden in unter fünf Minuten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las últimas 24 horas en menos de cinco minutos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dernières 24 heures en moins de cinq minutes."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As últimas 24 horas em menos de cinco minutos."
           }
         }
       }
@@ -8263,6 +10507,40 @@
         }
       }
     },
+    "The war in Ukraine": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحرب في أوكرانيا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Krieg in der Ukraine"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La guerra en Ucrania"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La guerre en Ukraine"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A guerra na Ucrânia"
+          }
+        }
+      }
+    },
     "There isn’t enough text here to summarize.": {
       "localizations": {
         "ar": {
@@ -8293,6 +10571,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Não há texto suficiente para resumir."
+          }
+        }
+      }
+    },
+    "There’s no news for this subject today.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد أخبار في هذا المجال اليوم."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute gibt es hier keine Nachrichten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy no hay noticias sobre este tema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d’actualité dans ce domaine aujourd’hui."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoje não há notícias desta área."
           }
         }
       }
@@ -8637,6 +10949,40 @@
         }
       }
     },
+    "Time": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uhrzeit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horário"
+          }
+        }
+      }
+    },
     "Time saved": {
       "localizations": {
         "ar": {
@@ -8769,6 +11115,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hoje"
+          }
+        }
+      }
+    },
+    "Today’s news": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخبار اليوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachrichten von heute"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noticias de hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’actualité du jour"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notícias de hoje"
+          }
+        }
+      }
+    },
+    "Today’s news, read to you": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخبار اليوم مقروءة لك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachrichten von heute, vorgelesen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las noticias de hoy, leídas para ti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’actualité du jour, lue pour vous"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As notícias de hoje, lidas para você"
           }
         }
       }
@@ -9211,6 +11625,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dois ou mais links no campo do Início e o botão vira Triagem."
+          }
+        }
+      }
+    },
+    "Type a subject and get it from open sources, with a number on every line that leads to its source. Quick for the grasp, Exam for every side of it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب موضوعًا واحصل عليه من مصادر مفتوحة، مع رقم في كل سطر يقود إلى مصدره. «سريع» للاستيعاب، و«امتحان» لكل الجوانب."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib ein Thema ein und erhalte es aus offenen Quellen, mit einer Zahl in jeder Zeile, die zur Quelle führt. Kurz zum Verstehen, Prüfung für alle Seiten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un tema y recíbelo a partir de fuentes abiertas, con un número en cada línea que lleva a su fuente. Rápido para captarlo, Examen para verlo entero."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez un sujet : la synthèse vient de sources ouvertes, et le numéro de chaque ligne mène à la sienne. Rapide pour saisir, Examen pour tout couvrir."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite um tema e receba-o de fontes abertas, com um número em cada linha que leva à fonte. Rápido para entender, Prova para ver todos os lados."
+          }
+        }
+      }
+    },
+    "Type the name of a topic or an event.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب اسم موضوع أو حدث."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib den Namen eines Themas oder Ereignisses ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe el nombre de un tema o de un suceso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez le nom d’un sujet ou d’un événement."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite o nome de um tema ou acontecimento."
           }
         }
       }
@@ -9691,6 +12173,40 @@
         }
       }
     },
+    "We couldn’t find open sources about this. Try another name for it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم نجد مصادر مفتوحة عن هذا الموضوع. جرّب اسمًا آخر له."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dazu haben wir keine offenen Quellen gefunden. Versuche einen anderen Namen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No encontramos fuentes abiertas sobre esto. Prueba con otro nombre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nous n’avons pas trouvé de sources ouvertes à ce sujet. Essayez un autre nom."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não encontramos fontes abertas sobre isso. Tente outro nome."
+          }
+        }
+      }
+    },
     "We couldn’t read the article on this page. Try pasting its text.": {
       "localizations": {
         "ar": {
@@ -9857,6 +12373,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quais são os pontos fracos?"
+          }
+        }
+      }
+    },
+    "What do you want to know?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا تريد أن تعرف؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was möchtest du wissen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué quieres saber?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que voulez-vous savoir ?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que você quer saber?"
           }
         }
       }
@@ -10065,6 +12615,40 @@
         }
       }
     },
+    "Whole stories": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القصة من أولها"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganze Geschichten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historias completas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des histoires entières"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histórias completas"
+          }
+        }
+      }
+    },
     "Win my time back": {
       "localizations": {
         "ar": {
@@ -10201,6 +12785,40 @@
         }
       }
     },
+    "World": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العالم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mundo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monde"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mundo"
+          }
+        }
+      }
+    },
     "Worth reading in full": {
       "localizations": {
         "ar": {
@@ -10333,6 +12951,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nota de relevância: %@"
+          }
+        }
+      }
+    },
+    "Write the brief": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب الموجز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überblick schreiben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribir el resumen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rédiger la synthèse"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escrever o resumo"
+          }
+        }
+      }
+    },
+    "Written and read by AI from the sources named. It can contain mistakes, so open the source before relying on it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتبها وقرأها الذكاء الاصطناعي من المصادر المذكورة. قد تحتوي أخطاء، فافتح المصدر قبل الاعتماد عليها."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von KI aus den genannten Quellen geschrieben und gelesen. Fehler sind möglich, öffne vorher die Quelle."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escrito y leído por IA a partir de las fuentes citadas. Puede tener errores: abre la fuente antes de fiarte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrit et lu par une IA à partir des sources citées. Des erreurs sont possibles : ouvrez la source avant de vous y fier."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escrito e lido por IA a partir das fontes citadas. Pode conter erros: abra a fonte antes de confiar."
+          }
+        }
+      }
+    },
+    "Written by AI from the sources named. It can contain mistakes: tap a number to open its source.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتبه الذكاء الاصطناعي من المصادر المذكورة. قد يحتوي أخطاء: اضغط أي رقم لفتح مصدره."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von KI aus den genannten Quellen geschrieben. Fehler sind möglich: Tippe auf eine Zahl, um die Quelle zu öffnen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escrito por IA a partir de las fuentes citadas. Puede tener errores: toca un número para abrir su fuente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rédigé par une IA à partir des sources citées. Des erreurs sont possibles : touchez un numéro pour ouvrir sa source."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escrito por IA a partir das fontes citadas. Pode conter erros: toque em um número para abrir a fonte."
           }
         }
       }
@@ -10643,6 +13363,40 @@
         }
       }
     },
+    "Your briefs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موجزاتك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Überblicke"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus temas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos synthèses"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus temas"
+          }
+        }
+      }
+    },
     "Your credits were kept safe on this iPhone. Pick up where you left off.": {
       "localizations": {
         "ar": {
@@ -10673,6 +13427,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seus créditos ficaram guardados neste iPhone. Continue de onde parou."
+          }
+        }
+      }
+    },
+    "Your documents, summaries and questions are never part of this.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستنداتك وملخصاتك وأسئلتك ليست جزءًا من ذلك أبدًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Dokumente, Zusammenfassungen und Fragen gehören nie dazu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus documentos, resúmenes y preguntas nunca forman parte de esto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos documents, résumés et questions n’en font jamais partie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus documentos, resumos e perguntas nunca fazem parte disso."
+          }
+        }
+      }
+    },
+    "Your news briefing": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نشرتك الإخبارية"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Nachrichten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu boletín de noticias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre journal"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu boletim de notícias"
           }
         }
       }

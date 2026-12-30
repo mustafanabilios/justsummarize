@@ -83,6 +83,7 @@ struct YouView: View {
                         Text("Cloud").tag(EnginePreference.cloudOnly)
                     }
                     Toggle("Allow cloud processing", isOn: $settings.hasCloudConsent)
+                    Toggle("Allow Briefs and news", isOn: $settings.hasBriefConsent)
                 } header: {
                     Text("Privacy")
                 } footer: {
