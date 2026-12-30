@@ -1,5 +1,6 @@
 export interface Env {
   LIMITS: KVNamespace;
+  DESK: DurableObjectNamespace;
   /** Workers AI: everything people send us is processed here (free daily allowance, not used for training). */
   AI?: { run(model: string, input: unknown): Promise<any> };
   WORKERS_AI_MODEL?: string;

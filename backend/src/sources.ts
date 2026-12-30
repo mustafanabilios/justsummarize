@@ -139,7 +139,8 @@ export async function research(query: string): Promise<Item[]> {
     const data = await fetchJSON(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?${new URLSearchParams({
       query: `${q} sort_cited:y`, format: "json", resultType: "core", pageSize: String(size),
     })}`);
-    return (data?.resultList?.result ?? []).map((r: any): Item => ({
+    return (data?.resultList?.result ?? []).map((r: any): Item & { open?: string } => ({
+      ...(r.isOpenAccess === "Y" && r.pmcid ? { open: String(r.pmcid) } : {}),
       title: decode(String(r.title ?? "")),
       text: decode(String(r.abstractText ?? "")).slice(0, 2200),
       url: r.doi ? `https://doi.org/${r.doi}` : `https://europepmc.org/article/${r.source}/${r.id}`,
@@ -151,7 +152,33 @@ export async function research(query: string): Promise<Item[]> {
     search('PUB_TYPE:"Practice Guideline" OR PUB_TYPE:"Guideline"', year - 14, 3).catch(() => []),
     search('PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review"', year - 8, 3).catch(() => []),
   ]);
-  return [...guidelines, ...reviews].filter((i) => i.text.length > 200).slice(0, 5);
+  const found = [...guidelines, ...reviews].filter((i: Item) => i.text.length > 200).slice(0, 5) as (Item & { open?: string })[];
+  // The figures students need (doses, thresholds) are in the body, not the abstract: read one paper whole.
+  const whole = found.find((i) => i.open);
+  if (whole) {
+    const body = await fetchText(`https://www.ebi.ac.uk/europepmc/webservices/rest/${whole.open}/fullTextXML`).then(paperText).catch(() => "");
+    if (body.length > 2000) whole.text = body;
+  }
+  return found.map(({ open: _, ...item }) => item);
+}
+
+/** The parts of a paper that hold recommendations and figures, tables included, within a budget. */
+export function paperText(xml: string, budget = 16_000): string {
+  const body = xml.match(/<body[\s>][\s\S]*<\/body>/)?.[0] ?? "";
+  const sections = body.split(/(?=<sec[\s>])/).map((part) => {
+    const title = decode(part.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1] ?? "");
+    const text = decode(part.replace(/<title[^>]*>[\s\S]*?<\/title>/, " ").replace(/<xref[\s\S]*?<\/xref>/g, "").replace(/<\/(td|th)>/g, "; "));
+    return { title, text };
+  }).filter((x) => x.text.length > 80);
+  const wanted = /treat|manag|therap|recommend|assess|sever|diagnos|criteria|dose|dosing|definition|prevent|complicat|table|clinical/i;
+  const skip = /method|search strategy|funding|conflict|acknowledg|author|limitations|supplement/i;
+  const ordered = [...sections.filter((x) => wanted.test(x.title) && !skip.test(x.title)), ...sections.filter((x) => !wanted.test(x.title) && !skip.test(x.title))];
+  let out = "";
+  for (const x of ordered) {
+    if (out.length >= budget) break;
+    out += `${x.title}: ${x.text.slice(0, 3500)}\n`;
+  }
+  return out.slice(0, budget);
 }
 
 // MARK: Feeds

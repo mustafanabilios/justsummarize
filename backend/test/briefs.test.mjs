@@ -1,0 +1,168 @@
+import assert from "node:assert/strict";
+import { beforeEach, test } from "node:test";
+import worker, { Desk } from "../.test-build/index.js";
+import { assemble, figures, isInLanguage, matching, verifier } from "../.test-build/briefs.js";
+import { aboutCountry, editionDay } from "../.test-build/news.js";
+import { allowsGeminiFree } from "../.test-build/provider.js";
+import { cleanArticle, paperText, parseEvents, parseFeed } from "../.test-build/sources.js";
+import { encode, samples } from "../.test-build/voice.js";
+
+const DAY = `{{Current events|year=2026|month=12|day=29|top=yes}}
+<!-- All news items below this line -->
+'''Armed conflicts and attacks'''
+*[[Russo-Ukrainian war (2022–present)|Russo-Ukrainian war]]
+**[[Attacks on energy|Energy strikes]]
+***[[Russia]] launches 120 [[drone]]s at [[Kyiv]], [[Ukraine]]'s air force says. [https://example.com/a (Reuters)] [https://example.com/b (AP)]
+*[[Haitian crisis]]
+**The [[Ivory Coast]] deploys 750 personnel to [[Haiti]]. [https://example.com/c (AP)]
+'''Politics and elections'''
+*[[Spain]] calls an election. [https://example.com/d (El País)]
+`;
+
+test("current events keep their story, outlet and plain text", () => {
+  const items = parseEvents(DAY, "2026-12-29");
+  assert.equal(items.length, 3);
+  assert.equal(items[0].text, "Russia launches 120 drones at Kyiv, Ukraine's air force says.");
+  assert.equal(items[0].story, "Russo-Ukrainian war, Energy strikes");
+  assert.equal(items[0].publisher, "Reuters, AP");
+  assert.equal(items[1].story, "Haitian crisis");
+  assert.equal(items[2].category, "Politics and elections");
+  assert.deepEqual(matching(items, "Russia Ukraine war").map((i) => i.url), ["https://example.com/a"]);
+  assert.equal(aboutCountry(items, "ES").length, 1);
+});
+
+test("figures match however they are written, and unsupported ones are caught", () => {
+  assert.deepEqual(figures("1,200 people, ٣٧ قتيلًا, 0.50 and 12,5"), ["1200", "37", "0.5", "12.5"]);
+  const check = verifier([{ title: "t", text: "50 to 100 mL/kg over 4 hours in 1,200 children", url: "u", publisher: "p" }]);
+  assert.ok(check.supports("50–100 mL/kg, 1200 children"));
+  assert.ok(!check.supports("60 mL/kg"));
+  assert.deepEqual(check.sources([1, 2, 0, "1"]), [1]);
+});
+
+const ITEMS = [
+  { title: "Wiki", text: "The dose is 75 mL/kg. It was 2014.", url: "https://w", publisher: "Wikipedia" },
+  { title: "Unused", text: "Nothing", url: "https://u", publisher: "U" },
+  { title: "Review", text: "Avoid it in 40 percent.", url: "https://r", publisher: "J 2020" },
+];
+
+test("a brief drops lines without a source or with a wrong figure, and renumbers", () => {
+  const brief = assemble({
+    title: "T", takeaway: "Give 75 mL/kg.",
+    quick: [{ text: "Avoid it [3].", sources: [3] }, { text: "No source", sources: [] }],
+    sections: [{ title: "Treatment", points: [{ text: "75 mL/kg", sources: [1] }, { text: "90 mL/kg", sources: [1] }] }, { title: "Empty", points: [{ text: "x", sources: [9] }] }],
+    traps: [], questions: [{ question: "Q", answer: "A", sources: [3] }],
+  }, "topic", true, ITEMS);
+  assert.equal(brief.sections.length, 1);
+  assert.equal(brief.sections[0].points.length, 1);
+  assert.equal(brief.quick[0].text, "Avoid it.");
+  assert.deepEqual(brief.sources.map((s) => s.url), ["https://w", "https://r"]);
+  assert.deepEqual(brief.quick[0].sources, [2]);
+});
+
+test("a brief with nothing supported is an error, not an empty page", () => {
+  assert.throws(() => assemble({ title: "T", takeaway: "x", sections: [] }, "topic", false, ITEMS), /bad_response/);
+});
+
+test("language check", () => {
+  assert.ok(isInLanguage("يبدأ العلاج بمحلول ORS", "ar"));
+  assert.ok(!isInLanguage("Treatment starts with ORS", "ar"));
+  assert.ok(isInLanguage("anything", "fr"));
+});
+
+test("Gemini's free service is never used for Europe, the UK, Switzerland or unknown places", () => {
+  const env = { PUBLIC_PROVIDER: "gemini", GEMINI_API_KEY: "k" };
+  for (const c of ["DE", "FR", "GB", "CH", "NO", "XX", "T1", undefined, ""]) assert.ok(!allowsGeminiFree(env, c), String(c));
+  for (const c of ["PS", "EG", "US", "SA", "BR"]) assert.ok(allowsGeminiFree(env, c));
+  assert.ok(!allowsGeminiFree({ ...env, PUBLIC_PROVIDER: "" }, "US"));
+});
+
+test("papers, articles and feeds are reduced to readable text", () => {
+  const xml = `<article><body><sec><title>Methods</title><p>${"m ".repeat(60)}</p></sec><sec><title>Treatment</title><p>Give 75 mL/kg <xref>12</xref>${" word".repeat(30)}</p></sec></body></article>`;
+  const text = paperText(xml);
+  assert.match(text, /^Treatment: Give 75 mL\/kg/);
+  assert.ok(!text.includes("Methods"));
+  assert.equal(cleanArticle("Intro\n\n== Care ==\nText\n== References ==\nx"), "Intro\n== Care ==\nText");
+  const now = Date.now();
+  const items = parseFeed(`<rss><item><title>A &amp; B</title><link>https://n.gov/a</link><description>&lt;p&gt;Hi&lt;/p&gt;</description><pubDate>${new Date(now).toUTCString()}</pubDate></item><item><title>Old</title><link>https://n.gov/o</link><pubDate>Mon, 01 Jan 2001 00:00:00 GMT</pubDate></item></rss>`, "NIH", now - 3_600_000);
+  assert.deepEqual(items.map((i) => [i.title, i.text]), [["A & B", "Hi"]]);
+});
+
+test("an edition starts at three in the morning UTC", () => {
+  assert.equal(editionDay(new Date("2026-12-30T02:59:00Z")), "2026-12-29");
+  assert.equal(editionDay(new Date("2026-12-30T03:00:00Z")), "2026-12-30");
+});
+
+function wav(seconds) {
+  const n = 24000 * seconds, out = Buffer.alloc(44 + n * 2);
+  out.write("RIFF", 0); out.writeUInt32LE(36 + n * 2, 4); out.write("WAVEfmt ", 8); out.writeUInt32LE(16, 16); out.writeUInt16LE(1, 20); out.writeUInt16LE(1, 22);
+  out.writeUInt32LE(24000, 24); out.writeUInt32LE(48000, 28); out.writeUInt16LE(2, 32); out.writeUInt16LE(16, 34); out.write("data", 36); out.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) out.writeInt16LE(Math.round(Math.sin(i / 10) * 9000), 44 + i * 2);
+  return out;
+}
+
+test("the recording becomes a small MP3", () => {
+  const source = new Uint8Array(wav(2));
+  assert.equal(samples(source).pcm.length, 48000);
+  const mp3 = encode([source]);
+  assert.equal(mp3[0], 0xff);
+  assert.ok(mp3.length > 9000 && mp3.length < 16000, String(mp3.length));
+});
+
+// MARK: routes
+
+class Storage {
+  m = new Map();
+  async get(k) { return this.m.get(k); }
+  async put(k, v) { this.m.set(k, v); }
+  async setAlarm() {}
+  async deleteAll() { this.m.clear(); }
+}
+let env, asked;
+beforeEach(() => {
+  asked = { ai: 0, voice: 0 };
+  const desks = new Map();
+  env = {
+    LIMITS: { m: new Map(), async get(k) { const v = this.m.get(k); return v ? JSON.parse(v) : null; }, async put(k, v) { this.m.set(k, v); } },
+    PUBLIC_PROVIDER: "gemini", GEMINI_API_KEY: "k",
+    AI: { run: async () => { asked.workers = (asked.workers ?? 0) + 1; return { response: { title: "N", intro: "I.", close: "C.", stories: [{ title: "S", text: "Russia launches 120 drones.", sources: [1] }] } }; } },
+  };
+  env.DESK = { idFromName: (n) => n, get: (n) => { if (!desks.has(n)) desks.set(n, new Desk({ storage: new Storage() }, env)); return { fetch: (u, i) => desks.get(n).fetch(new Request(u, i)) }; } };
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes("wikipedia.org")) return Response.json({ parse: { wikitext: DAY } });
+    if (u.includes("tts")) { asked.voice++; return Response.json({ candidates: [{ content: { parts: [{ inlineData: { data: wav(1).toString("base64") } }] } }] }); }
+    if (u.includes("generativelanguage")) { asked.ai++; return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ title: "N", intro: "I.", close: "C.", stories: [{ title: "S", text: "Russia launches 120 drones.", sources: [1] }, { title: "Bad", text: "999 people", sources: [1] }] }) }] } }] }); }
+    return new Response("", { status: 404 });
+  };
+});
+const get = (path, from) => worker.fetch(new Request(`https://x.test${path}`, { headers: from ? { "cf-ipcountry": from } : {} }), env);
+
+test("listeners share one edition and one recording", async () => {
+  const [a, b] = await Promise.all([get("/v1/news?field=world&lang=en", "PS"), get("/v1/news?field=world&lang=en", "EG")]);
+  const { edition } = await a.json();
+  assert.equal(b.status, 200);
+  assert.equal(asked.ai, 1);
+  assert.equal(edition.stories.length, 1, "the story with an invented figure is gone");
+  assert.equal(edition.studio, true);
+  const audio = await Promise.all([get("/v1/news/audio?field=world&lang=en", "PS"), get("/v1/news/audio?field=world&lang=en", "US")]);
+  assert.equal(audio[0].headers.get("content-type"), "audio/mpeg");
+  assert.ok((await audio[1].arrayBuffer()).byteLength > 3000);
+  assert.equal(asked.voice, 1);
+});
+
+test("Europe gets its own edition from Workers AI and the device voice", async () => {
+  const response = await get("/v1/news?field=world&lang=de", "DE");
+  assert.equal((await response.json()).edition.studio, false);
+  assert.equal(asked.ai, 0);
+  assert.equal(asked.workers, 1);
+  const audio = await get("/v1/news/audio?field=world&lang=de", "DE");
+  assert.equal(audio.status, 404);
+  assert.equal((await audio.json()).error, "no_studio_voice");
+});
+
+test("bad news requests are refused", async () => {
+  assert.equal((await get("/v1/news?field=weather&lang=en")).status, 400);
+  assert.equal((await get("/v1/news?field=country&lang=en&country=1")).status, 400);
+  env.BRIEFS_ENABLED = "false";
+  assert.equal((await get("/v1/news?field=world&lang=en")).status, 503);
+});

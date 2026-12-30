@@ -4,9 +4,11 @@
 import { ApiError, type Env } from "./env.ts";
 import { isPro, number, reserve, type Bucket } from "./limits.ts";
 import { askPrompt, flashcardPrompt, LENGTHS, MODES, partPrompt, SCHEMAS, summaryPrompt, type Length, type Mode } from "./prompts.ts";
-import { provider, publicProvider } from "./provider.ts";
-import { makeBrief } from "./briefs.ts";
-import { edition, FIELDS, NEWS_LANGUAGES, type Field } from "./news.ts";
+import { provider } from "./provider.ts";
+import { type DeskRequest } from "./desk.ts";
+import { editionKey, FIELDS, NEWS_LANGUAGES, type Field } from "./news.ts";
+
+export { Desk } from "./desk.ts";
 import { PRIVACY_HTML, SUPPORT_HTML } from "./pages.ts";
 import { captions } from "./youtube.ts";
 
@@ -152,6 +154,13 @@ const briefsEnabled = (env: Env) => env.BRIEFS_ENABLED !== "false";
 const country = (request: Request): string | undefined =>
   (request as { cf?: { country?: string } }).cf?.country ?? request.headers.get("cf-ipcountry") ?? undefined;
 
+async function desk(env: Env, name: string, work: DeskRequest): Promise<Response> {
+  const response = await env.DESK.get(env.DESK.idFromName(name)).fetch("https://desk/", { method: "POST", body: JSON.stringify(work) });
+  if (response.ok) return response;
+  const { error } = (await response.json().catch(() => ({}))) as { error?: string };
+  throw new ApiError(response.status, error ?? "server_error");
+}
+
 /** A brief on a named subject, written only from open sources. */
 async function brief(request: Request, env: Env): Promise<Response> {
   if (!briefsEnabled(env)) throw new ApiError(503, "briefs_disabled");
@@ -161,7 +170,7 @@ async function brief(request: Request, env: Env): Promise<Response> {
   const output = language(body.language);
   const who = await caller(request, env, body.installId, body.appUserId);
   return metered(env, who, "brief", number(env.BRIEF_DAILY, 20), undefined, async () =>
-    json({ brief: await makeBrief(publicProvider(env, country(request)), topic, kind, output) }),
+    json(await (await desk(env, `brief:${crypto.randomUUID()}`, { job: "brief", topic, kind, language: output, from: country(request) })).json()),
   );
 }
 
@@ -175,11 +184,16 @@ function newsRequest(env: Env, url: URL) {
   return { field, output, place };
 }
 
-/** Today's bulletin. One edition serves everyone, so listening costs nothing after the first person. */
-async function news(request: Request, env: Env, url: URL): Promise<Response> {
+/** Today's bulletin, or its studio recording. One edition serves everyone, so only the first request costs anything. */
+async function news(request: Request, env: Env, url: URL, job: "edition" | "audio"): Promise<Response> {
   const { field, output, place } = newsRequest(env, url);
+  const from = country(request);
+  const work = () => desk(env, editionKey(env, field, output, place, from), { job, field, language: output, country: place, from });
+  if (job === "audio") return work();
+  // Countries are many, so asking for them is counted; the shared subjects are at most one edition a day each.
+  if (field !== "country") return json(await (await work()).json());
   const who = await caller(request, env, url.searchParams.get("installId"), undefined);
-  return metered(env, who, "news", 60, undefined, async () => json({ edition: await edition(env, field, output, place, country(request)) }));
+  return metered(env, who, "news", 12, undefined, async () => json(await (await work()).json()));
 }
 
 const youtubeEnabled = (env: Env) => env.YOUTUBE_ENABLED !== "false";
@@ -227,7 +241,9 @@ export default {
         case "POST /v1/brief":
           return await brief(request, env);
         case "GET /v1/news":
-          return await news(request, env, url);
+          return await news(request, env, url, "edition");
+        case "GET /v1/news/audio":
+          return await news(request, env, url, "audio");
         case "GET /v1/youtube-captions":
           return await youtubeCaptions(request, env, url);
         default:

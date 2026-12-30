@@ -23,7 +23,7 @@ let reply;
 beforeEach(() => {
   calls = [];
   reply = () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(SUMMARY) }] } }] });
-  env = { LIMITS: new FakeKV(), GEMINI_API_KEY: "test", REVENUECAT_API_KEY: "test" };
+  env = { LIMITS: new FakeKV(), PROVIDER: "gemini", GEMINI_API_KEY: "test", REVENUECAT_API_KEY: "test" };
   globalThis.fetch = async (url, init) => {
     calls.push({ url: String(url), init });
     if (String(url).includes("revenuecat")) {
@@ -114,7 +114,7 @@ test("nothing from the request body is stored", async () => {
 
 test("the YouTube kill switch works", async () => {
   env.YOUTUBE_ENABLED = "false";
-  assert.deepEqual(await (await get("v1/config")).json(), { youtubeEnabled: false });
+  assert.deepEqual(await (await get("v1/config")).json(), { youtubeEnabled: false, briefsEnabled: true });
   const response = await get("v1/youtube-captions?id=abcdefghijk&installId=install-0001");
   assert.deepEqual(await response.json(), { error: "youtube_disabled" });
   assert.equal(calls.length, 0);

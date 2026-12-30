@@ -19,7 +19,7 @@ function parseJSON(text: unknown): unknown {
   }
 }
 
-async function call(url: string, headers: Record<string, string>, body: unknown): Promise<any> {
+async function call(url: string, headers: Record<string, string>, body: unknown, isRetry = false): Promise<any> {
   let response: Response;
   try {
     response = await fetch(url, {
@@ -32,6 +32,11 @@ async function call(url: string, headers: Record<string, string>, body: unknown)
     throw new ApiError(502, "provider_unreachable");
   }
   if (!response.ok) {
+    // Providers answer 5xx for a moment now and then; one more try clears most of them.
+    if (response.status >= 500 && !isRetry) {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      return call(url, headers, body, true);
+    }
     // Status only: provider error bodies can echo the input, so they are never logged.
     console.log(`provider status ${response.status}`);
     throw new ApiError(response.status === 429 ? 429 : 502, response.status === 429 ? "rate_limited" : "provider_error");

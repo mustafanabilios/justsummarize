@@ -21,8 +21,6 @@ export interface Edition {
   studio: boolean;
 }
 
-const DAY = 60 * 60 * 48;
-
 /** A new edition starts at 03:00 UTC, before the morning in Europe, Africa and the Middle East. */
 export const editionDay = (now = new Date()) => new Date(now.getTime() - 3 * 3_600_000).toISOString().slice(0, 10);
 
@@ -49,7 +47,7 @@ async function gather(field: Field, country: string): Promise<Item[]> {
   const pick = (items: EventItem[], pattern: RegExp) => items.filter((i) => pattern.test(i.category));
   switch (field) {
     case "world":
-      return pick(await events(2), /conflict|attack|international/i).slice(0, 22);
+      return pick(await events(3), /conflict|attack|international/i).slice(0, 22);
     case "politics":
       return pick(await events(3), /politic|election|law|crime|business|econom/i).slice(0, 20);
     case "tech":
@@ -97,7 +95,7 @@ export async function makeEdition(env: Env, field: Field, language: string, coun
       `You write and edit the morning audio bulletin on ${place ? `news about ${place} from the last week` : SUBJECT[field]} for an international news network. It is read aloud by one newsreader. Today is ${new Date().toISOString().slice(0, 10)}.`,
       `Write in ${languageName(language)}${language === "ar" ? ": Modern Standard Arabic as heard on a leading Arabic news network, verbal sentences, precise terms, names in Arabic letters as Arab broadcasters say them, no Latin letters except well-known product names" : ", in clear broadcast style"}.`,
       '"intro": one sentence that names the bulletin\'s subject and its two main stories. No greeting by time of day, no station name.',
-      '"stories": 5 to 9 stories, the most consequential first. Merge items about the same story. Each: what happened, then the detail that matters, then, only if the items give it, the context. "title": at most 7 words.',
+      '"stories": 7 to 10 stories when the items allow it, the most consequential first. Merge items about the same story. Each: what happened, then the detail that matters, then, only if the items give it, the context. "title": at most 7 words.',
       '"close": one short closing sentence.',
       "Facts only from the numbered items, each story with the numbers it uses. Never add background, causes, reactions, forecasts or figures of your own.",
       headlinesOnly
@@ -135,12 +133,5 @@ export async function makeEdition(env: Env, field: Field, language: string, coun
 export const editionKey = (env: Env, field: Field, language: string, country: string, from: string | undefined) =>
   ["news", editionDay(), allowsGeminiFree(env, from) ? "g" : "c", field, language, ...(field === "country" ? [country] : [])].join(":");
 
-/** One edition a day for each subject and language, shared by everyone who listens. */
-export async function edition(env: Env, field: Field, language: string, country: string, from: string | undefined): Promise<Edition> {
-  const key = editionKey(env, field, language, country, from);
-  const saved = await env.LIMITS.get<Edition>(key, "json").catch(() => null);
-  if (saved) return saved;
-  const made = await makeEdition(env, field, language, country, from);
-  await env.LIMITS.put(key, JSON.stringify(made), { expirationTtl: DAY }).catch(() => undefined);
-  return made;
-}
+/** What the newsreader says, in order. */
+export const script = (e: Edition) => [e.intro, ...e.stories.map((s) => s.text), e.close].filter(Boolean).join("\n\n");

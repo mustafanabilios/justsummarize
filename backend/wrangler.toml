@@ -30,6 +30,15 @@ GLOBAL_DAILY = "2000"                    # hard cost ceiling
 [ai]
 binding = "AI"
 
+# Reads sources, makes the daily editions and records them (free plan: SQLite-backed objects).
+[[durable_objects.bindings]]
+name = "DESK"
+class_name = "Desk"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Desk"]
+
 # Create with: npx wrangler kv namespace create LIMITS   then paste the id here.
 [[kv_namespaces]]
 binding = "LIMITS"
