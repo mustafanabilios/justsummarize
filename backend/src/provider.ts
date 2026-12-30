@@ -195,7 +195,7 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
           let timer: ReturnType<typeof setTimeout> | undefined;
           let done = false;
           const start = () => {
-            clearTimeout(timer);
+            if (timer) clearTimeout(timer);
             const current = chain[next++];
             if (!current) return;
             running++;
@@ -203,7 +203,7 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
             current.provider.generate(prompt, schema, maxTokens).then((value) => {
               if (done) return;
               done = true;
-              clearTimeout(timer);
+              if (timer) clearTimeout(timer);
               result.used = current.name;
               resolve(value);
             }, (error) => {
