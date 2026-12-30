@@ -6,7 +6,7 @@ export interface Env {
   WORKERS_AI_MODEL?: string;
   /** "gemini" lets public material (news, topic briefs) use Gemini's free service outside the EEA, UK and Switzerland. */
   PUBLIC_PROVIDER?: string;
-  GEMINI_NEWS_MODEL?: string;
+  GEMINI_BEST_MODELS?: string;
   GEMINI_TTS_MODEL?: string;
   BRIEF_DAILY?: string;
   BRIEFS_ENABLED?: string;

@@ -31,7 +31,7 @@ export class Desk {
     const work = (await request.json()) as DeskRequest;
     try {
       if (work.job === "brief") {
-        return Response.json({ brief: await makeBrief(publicProvider(this.env, work.from, true), work.topic, work.kind, work.language) });
+        return Response.json({ brief: await makeBrief(publicProvider(this.env, work.from), publicProvider(this.env, work.from, true), work.topic, work.kind, work.language) });
       }
       const edition = await this.edition(work);
       if (work.job === "edition") return Response.json({ edition });

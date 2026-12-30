@@ -10,7 +10,7 @@ enabled = false
 PROVIDER = "workers-ai"                  # what people send us: "workers-ai", "gemini" (paid key only) or "openai"
 WORKERS_AI_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
 PUBLIC_PROVIDER = "gemini"               # news and topic briefs, outside the EEA, UK and Switzerland; "" = Workers AI everywhere
-GEMINI_NEWS_MODEL = "gemini-3.8-flash"
+GEMINI_BEST_MODELS = "gemini-4-hydrogen,gemini-3.8-flash"   # 20 free requests a day each, then the small model
 BRIEFS_ENABLED = "true"                  # remote kill switch for Briefs
 BRIEF_DAILY = "20"
 GEMINI_MODEL = "gemini-3.5-flash-lite"   # cheaper but older: "gemini-3.1-flash-lite"

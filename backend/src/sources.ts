@@ -128,38 +128,54 @@ export async function events(days: number, now = new Date()): Promise<EventItem[
 
 // MARK: Research and health
 
-/** Guidelines and reviews whose title is about the topic, newest evidence first. */
-export async function research(query: string): Promise<Item[]> {
-  const words = query.split(/\s+/).filter((w) => w.length > 2 && !/^(the|and|for|with|from|into)$/i.test(w)).slice(0, 6);
+const PEOPLE: [RegExp, string][] = [
+  [/child|pediatr|paediatr|infan|kid/i, "(child* OR infant* OR pediatric* OR paediatric*)"],
+  [/neonat|newborn/i, "(neonat* OR newborn*)"],
+  [/pregnan|obstet/i, "(pregnan* OR obstet* OR maternal)"],
+  [/elder|older|geriatr/i, "(elderly OR older OR geriatric*)"],
+  [/adult/i, "adult*"],
+];
+
+type Paper = Item & { open?: string };
+
+/** Guidelines and reviews on a subject ("acute gastroenteritis") for some people ("children"). One open paper is read whole. */
+export async function research(core: string, scope: string): Promise<Item[]> {
+  const words = core.split(/[^\p{L}\p{N}-]+/u).filter((w) => w.length > 2 && !/^(the|and|for|with|from|into)$/i.test(w)).slice(0, 5);
   if (!words.length) return [];
   const year = new Date().getUTCFullYear();
-  const title = words.map((w) => `TITLE:${w.replace(/[^\p{L}\p{N}-]/gu, "")}`).join(" AND ");
-  const search = async (kinds: string, from: number, size: number) => {
-    const q = `${title} AND (${kinds}) AND HAS_ABSTRACT:y AND LANG:eng AND PUB_YEAR:[${from} TO ${year}]`;
+  const people = PEOPLE.find(([test]) => test.test(scope))?.[1];
+  const about = [...words.map((w) => `TITLE:${w}`), ...(people ? [`TITLE:${people}`] : [])].join(" AND ");
+  const search = async (kinds: string, from: number, size: number, extra = ""): Promise<Paper[]> => {
     const data = await fetchJSON(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?${new URLSearchParams({
-      query: `${q} sort_cited:y`, format: "json", resultType: "core", pageSize: String(size),
+      query: `${about} AND (${kinds}) AND HAS_ABSTRACT:y AND LANG:eng AND PUB_YEAR:[${from} TO ${year}]${extra} sort_cited:y`,
+      format: "json", resultType: "core", pageSize: String(size),
     })}`);
-    return (data?.resultList?.result ?? []).map((r: any): Item & { open?: string } => ({
+    return (data?.resultList?.result ?? []).map((r: any): Paper => ({
       ...(r.isOpenAccess === "Y" && r.pmcid ? { open: String(r.pmcid) } : {}),
       title: decode(String(r.title ?? "")),
-      text: decode(String(r.abstractText ?? "")).slice(0, 2200),
+      text: decode(String(r.abstractText ?? "")).slice(0, 2400),
       url: r.doi ? `https://doi.org/${r.doi}` : `https://europepmc.org/article/${r.source}/${r.id}`,
       publisher: [r.journalInfo?.journal?.isoabbreviation ?? r.journalInfo?.journal?.title ?? "Europe PMC", r.pubYear].filter(Boolean).join(" "),
       date: r.firstPublicationDate,
     }));
   };
-  const [guidelines, reviews] = await Promise.all([
-    search('PUB_TYPE:"Practice Guideline" OR PUB_TYPE:"Guideline"', year - 14, 3).catch(() => []),
-    search('PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review"', year - 8, 3).catch(() => []),
+  const GUIDE = 'PUB_TYPE:"Practice Guideline" OR PUB_TYPE:"Guideline" OR TITLE:guideline* OR TITLE:recommendations';
+  const REVIEW = 'PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review"';
+  const [guidelines, open, reviews] = await Promise.all([
+    search(GUIDE, year - 14, 3).catch(() => []),
+    search(`${GUIDE} OR ((${REVIEW}) AND TITLE:(management OR treatment OR update OR overview))`, year - 14, 3, " AND OPEN_ACCESS:y").catch(() => []),
+    search(REVIEW, year - 8, 2).catch(() => []),
   ]);
-  const found = [...guidelines, ...reviews].filter((i: Item) => i.text.length > 200).slice(0, 5) as (Item & { open?: string })[];
-  // The figures students need (doses, thresholds) are in the body, not the abstract: read one paper whole.
-  const whole = found.find((i) => i.open);
-  if (whole) {
-    const body = await fetchText(`https://www.ebi.ac.uk/europepmc/webservices/rest/${whole.open}/fullTextXML`).then(paperText).catch(() => "");
-    if (body.length > 2000) whole.text = body;
+  const found = [...guidelines, ...open, ...reviews].filter((x) => x.text.length > 200);
+  const unique = found.filter((x, i) => found.findIndex((y) => y.url === x.url) === i).slice(0, 7);
+  // The figures an exam asks for (doses, thresholds) are in the body, not the abstract.
+  let read = 0;
+  for (const paper of unique) {
+    if (!paper.open || read >= 2) continue;
+    const body = await fetchText(`https://www.ebi.ac.uk/europepmc/webservices/rest/${paper.open}/fullTextXML`).then((x) => paperText(x)).catch(() => "");
+    if (body.length > 2000) { paper.text = body; read++; }
   }
-  return found.map(({ open: _, ...item }) => item);
+  return unique.map(({ open: _, ...item }) => item);
 }
 
 /** The parts of a paper that hold recommendations and figures, tables included, within a budget. */

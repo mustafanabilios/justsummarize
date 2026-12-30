@@ -7,6 +7,8 @@ export interface Prompt {
 
 /** Swap the model vendor by changing the PROVIDER variable. */
 export interface Provider {
+  /** The service that answered last, for the label people see. */
+  used?: string;
   generate(prompt: Prompt, schema: object, maxTokens: number): Promise<unknown>;
 }
 
@@ -26,7 +28,7 @@ async function call(url: string, headers: Record<string, string>, body: unknown,
       method: "POST",
       headers: { "content-type": "application/json", ...headers },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(55_000),
+      signal: AbortSignal.timeout(90_000),
     });
   } catch {
     throw new ApiError(502, "provider_unreachable");
@@ -59,8 +61,8 @@ function gemini(env: Env, modelName?: string): Provider {
           generationConfig: {
             responseMimeType: "application/json",
             responseJsonSchema: schema,
-            maxOutputTokens: maxTokens,
-            thinkingConfig: { thinkingLevel: "minimal" },
+            // The small model answers at once; the better ones may think first, which counts as output.
+            ...(/lite/.test(model) ? { maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: "minimal" } } : { maxOutputTokens: maxTokens * 3 }),
           },
         },
       );
@@ -145,22 +147,33 @@ export function allowsGeminiFree(env: Env, country: string | undefined): boolean
 
 /** For public material only: news editions and briefs on a named topic. Falls back to Workers AI. */
 export function publicProvider(env: Env, country: string | undefined, best = false): Provider {
-  if (!allowsGeminiFree(env, country)) return provider(env);
-  const chain: Provider[] = [];
-  if (best) chain.push(gemini(env, env.GEMINI_NEWS_MODEL || "gemini-3.8-flash"));
-  chain.push(gemini(env));
-  if (env.AI) chain.push(workersAI(env));
-  return {
+  if (!allowsGeminiFree(env, country)) {
+    const own = provider(env);
+    own.used = "Cloudflare";
+    return own;
+  }
+  // Each free model has its own daily allowance: the good writers first, then the one that is always there.
+  const names = best ? (env.GEMINI_BEST_MODELS || "gemini-4-hydrogen,gemini-3.8-flash").split(",").map((n) => n.trim()).filter(Boolean) : [];
+  const chain: { name: string; provider: Provider }[] = [
+    ...names.map((name) => ({ name, provider: gemini(env, name) })),
+    { name: "gemini-lite", provider: gemini(env) },
+    ...(env.AI ? [{ name: "Cloudflare", provider: workersAI(env) }] : []),
+  ];
+  const result: Provider = {
     async generate(prompt, schema, maxTokens) {
       let last: unknown;
       for (const next of chain) {
         try {
-          return await next.generate(prompt, schema, maxTokens);
+          const value = await next.provider.generate(prompt, schema, maxTokens);
+          result.used = next.name;
+          return value;
         } catch (error) {
           last = error;
+          console.log(`next after ${next.name}`);
         }
       }
       throw last;
     },
   };
+  return result;
 }
