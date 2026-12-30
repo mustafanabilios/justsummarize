@@ -5,10 +5,10 @@ public struct CloudClient: Sendable {
     public let baseURL: URL
     private let session: URLSession
 
-    public init(baseURL: URL) {
+    public init(baseURL: URL, timeout: TimeInterval = 60) {
         self.baseURL = baseURL
         let configuration = URLSessionConfiguration.ephemeral
-        configuration.timeoutIntervalForRequest = 60
+        configuration.timeoutIntervalForRequest = timeout
         configuration.waitsForConnectivity = false
         session = URLSession(configuration: configuration)
     }
@@ -27,7 +27,21 @@ public struct CloudClient: Sendable {
         return try await send(URLRequest(url: url))
     }
 
+    /// The body as it comes, for audio.
+    public func data(_ path: String, query: [URLQueryItem]) async throws -> Data {
+        try await load(URLRequest(url: baseURL.appending(path: path).appending(queryItems: query)))
+    }
+
     private func send<Response: Decodable>(_ request: URLRequest) async throws -> Response {
+        let data = try await load(request)
+        do {
+            return try JSONDecoder().decode(Response.self, from: data)
+        } catch {
+            throw AppError.serverUnavailable
+        }
+    }
+
+    private func load(_ request: URLRequest) async throws -> Data {
         let data: Data
         let response: URLResponse
         do {
@@ -44,11 +58,7 @@ public struct CloudClient: Sendable {
             let code = (try? JSONDecoder().decode(CloudErrorBody.self, from: data))?.error
             throw CloudErrorMapper.map(status: status, code: code)
         }
-        do {
-            return try JSONDecoder().decode(Response.self, from: data)
-        } catch {
-            throw AppError.serverUnavailable
-        }
+        return data
     }
 }
 

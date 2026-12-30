@@ -13,6 +13,7 @@ PUBLIC_PROVIDER = "gemini"               # news and topic briefs, outside the EE
 GEMINI_BEST_MODELS = "gemini-4-hydrogen,gemini-3.8-flash"   # 20 free requests a day each, then the small model
 BRIEFS_ENABLED = "true"                  # remote kill switch for Briefs
 BRIEF_DAILY = "20"
+PUBLIC_NEURONS_DAILY = "5000"            # of the 10,000 free a day; the rest is kept for people's own summaries
 GEMINI_MODEL = "gemini-3.5-flash-lite"   # cheaper but older: "gemini-3.1-flash-lite"
 OPENAI_BASE_URL = ""                     # e.g. https://api.groq.com/openai/v1
 OPENAI_MODEL = ""

@@ -160,6 +160,38 @@ test("Europe gets its own edition from Workers AI and the device voice", async (
   assert.equal((await audio.json()).error, "no_studio_voice");
 });
 
+test("news and briefs leave part of the free allowance for people's own summaries", async () => {
+  env.PUBLIC_NEURONS_DAILY = "10";
+  env.LIMITS.m.set(`neurons:${new Date().toISOString().slice(0, 10)}`, "11");
+  const response = await get("/v1/news?field=world&lang=de", "DE");
+  assert.equal(response.status, 429);
+  assert.equal(asked.workers, undefined);
+});
+
+test("people who ask about the same subject share one brief, and the topic itself is not kept", async () => {
+  const replies = [];
+  globalThis.fetch = async (url, init) => {
+    const u = String(url);
+    if (u.includes("list=search")) return Response.json({ query: { search: [{ title: "Tides" }] } });
+    if (u.includes("extracts")) return Response.json({ query: { pages: [{ title: "Tides", extract: "The Moon causes 2 tides a day.", fullurl: "https://w/Tides" }] } });
+    if (u.includes("generativelanguage")) {
+      const isPlan = JSON.parse(init.body).systemInstruction.parts[0].text.includes("Prepare the search");
+      replies.push(isPlan ? "plan" : "write");
+      const value = isPlan
+        ? { english: "Tides", core: "tides", scope: "", kind: "topic", field: "other", searchable: true }
+        : { title: "Tides", takeaway: "The Moon causes them.", quick: [], sections: [{ title: "Cause", points: [{ text: "The Moon", sources: [1] }] }], traps: [], questions: [] };
+      return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(value) }] } }] });
+    }
+    return new Response("", { status: 404 });
+  };
+  const ask = (topic) => worker.fetch(new Request("https://x.test/v1/brief", { method: "POST", headers: { "cf-ipcountry": "PS" }, body: JSON.stringify({ topic, kind: "auto", language: "en", installId: "install-0001" }) }), env);
+  const first = await (await ask("why are there tides, secretword")).json();
+  assert.equal(first.brief.sources[0].url, "https://w/Tides");
+  assert.equal((await ask("Tides")).status, 200);
+  assert.deepEqual(replies, ["plan", "write", "plan"]);
+  assert.ok(![...env.LIMITS.m.keys(), ...env.LIMITS.m.values()].join().includes("secretword"));
+});
+
 test("bad news requests are refused", async () => {
   assert.equal((await get("/v1/news?field=weather&lang=en")).status, 400);
   assert.equal((await get("/v1/news?field=country&lang=en&country=1")).status, 400);

@@ -18,4 +18,4 @@ How to try each input:
 
 YouTube is text in, text out: only the public caption text of a video is read and summarized. No video or audio is downloaded, stored, converted or played, and there is no download option.
 
-AI: where Apple Intelligence supports the device and language, summaries are made on the device. Otherwise the app asks for consent once, then sends the text to our server, which uses Google Gemini to summarize it. The server does not store the content or log it. Every result is labelled "On-device" or "Cloud". Summaries can contain errors; the app says so and links back to the source.
+AI: where Apple Intelligence supports the device and language, summaries are made on the device. Otherwise the app asks for consent once, then sends the text to our server, which summarizes it with an AI model on Cloudflare Workers AI. The server does not store the content or log it. Every result is labelled "On-device" or "Cloud". Summaries can contain errors; the app says so and links back to the source.

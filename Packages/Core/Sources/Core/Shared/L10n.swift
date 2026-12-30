@@ -52,6 +52,7 @@ extension SourceKind {
         case .scan: "Scan"
         case .youtube: "YouTube"
         case .audio: "Audio"
+        case .topic: "Brief"
         }
     }
 
@@ -63,6 +64,7 @@ extension SourceKind {
         case .scan: "doc.viewfinder.fill"
         case .youtube: "play.rectangle.fill"
         case .audio: "waveform"
+        case .topic: "text.magnifyingglass"
         }
     }
 }

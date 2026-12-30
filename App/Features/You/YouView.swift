@@ -86,7 +86,7 @@ struct YouView: View {
                 } header: {
                     Text("Privacy")
                 } footer: {
-                    Text("To summarize this, the text will be sent to our secure server and processed by Google Gemini. We don’t store it, and it isn’t used to train models. Google may keep it for a limited time to detect abuse.")
+                    Text("To summarize this, the text will be sent to our secure server and processed by an AI model on Cloudflare. We don’t store it, and it isn’t used to train AI models.")
                 }
                 .listRowBackground(Theme.surface)
 

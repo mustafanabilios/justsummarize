@@ -9,7 +9,9 @@ Read `SETUP.md` first, then `README.md`. Bundle ID `com.vibecode.gistaudio.ancrm
 - Read the clipboard only through `PasteButton`.
 - A one-time consent sheet comes before the first cloud request.
 - Never set a build number; CI assigns it. Never claim a certification (e.g. "UK GDPR compliant").
-- No Timer, `repeatForever`, continuous `TimelineView`, polling or background tasks. All motion is finite and state-driven; respect Reduce Motion.
+- Text that people send (documents, questions) goes to Workers AI only. Gemini's free key may be used only for public material (news, named topics), never for the EEA, UK or Switzerland.
+- Everything must run at zero cost: free allowances that stop instead of billing.
+- No Timer, `repeatForever`, continuous `TimelineView`, polling or background tasks. The one background mode is `audio`, for the news bulletin. All motion is finite and state-driven; respect Reduce Motion.
 - English is the primary language. Every user-visible string needs en, ar, es, fr, de, pt-BR.
 
 ## Pricing model

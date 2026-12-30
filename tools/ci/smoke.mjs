@@ -16,7 +16,7 @@ const installId = `smoke-${Date.now()}`;
 const call = async (path, init) => {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await fetch(`${base}/${path}`, { ...init, signal: AbortSignal.timeout(60_000) });
+      const response = await fetch(`${base}/${path}`, { ...init, signal: AbortSignal.timeout(180_000) });
       return { status: response.status, body: await response.text(), type: response.headers.get("content-type") ?? "" };
     } catch (error) {
       if (attempt === 2) return { status: 0, body: String(error), type: "" };
@@ -60,6 +60,20 @@ report(ask.status === 200 && JSON.parse(ask.body || "{}").answer, "ask", `${ask.
 
 const cards = await post("v1/flashcards", { text: article, count: 5, language: "en", installId });
 report(cards.status === 200 && (JSON.parse(cards.body || "{}").cards ?? []).length > 0, "flashcards", `${cards.status} ${cards.body.slice(0, 80)}`);
+
+const news = await call("v1/news?field=world&lang=en");
+let edition;
+try { edition = JSON.parse(news.body).edition; } catch {}
+report(news.status === 200 && edition?.stories?.length > 1, "news", `${news.status} ${edition?.title ?? news.body.slice(0, 120)} (${edition?.stories?.length ?? 0} stories)`);
+if (edition?.studio) {
+  const audio = await call("v1/news/audio?field=world&lang=en");
+  // The app falls back to the device voice, so a refused recording is not fatal.
+  report(audio.status === 200 && audio.type.includes("audio/mpeg"), "news recording", `${audio.status} ${audio.type}, ${audio.body.length} characters`, false);
+}
+const brief = await post("v1/brief", { topic: "How tides work", kind: "auto", language: "en", installId });
+let made;
+try { made = JSON.parse(brief.body).brief; } catch {}
+report(brief.status === 200 && made?.sections?.length > 1 && made.sources?.length > 0, "brief", `${brief.status} ${made ? `${made.title}: ${made.sections.length} sections, ${made.sources.length} sources, ${made.engine}` : brief.body.slice(0, 120)}`);
 
 for (const id of ["jNQXAC9IVRw", "dQw4w9WgXcQ"]) {
   const r = await call(`v1/youtube-captions?id=${id}&installId=${installId}&lang=en`);

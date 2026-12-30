@@ -2,6 +2,8 @@ import Foundation
 
 public enum SourceKind: String, Codable, Sendable, CaseIterable {
     case article, pdf, text, scan, youtube, audio
+    /// A brief written from open sources about a named subject.
+    case topic
 }
 
 public enum SummaryMode: String, Codable, Sendable, CaseIterable, Identifiable {

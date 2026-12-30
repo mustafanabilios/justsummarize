@@ -103,7 +103,7 @@ export async function makeEdition(env: Env, field: Field, language: string, coun
       headlinesOnly
         ? "The items are headlines only. Say what the outlet reports in one or two sentences and stop there; do not guess what the article says."
         : "Name the outlet or body behind each claim inside the sentence. Attribute claims by one side of a conflict to that side.",
-      ...(field === "health" ? ["Choose what matters to the public's health and to science. Skip contracts, appointments, events, local product recalls and administrative notices."] : []),
+      ...(field === "health" ? ["Choose what matters to the public's health and to science. Skip contracts, appointments, events, local product recalls, routine weekly statistics and administrative notices."] : []),
       ...(field === "planet" ? ["Skip road, rail and other transport accidents and building collapses."] : []),
       "Neutral: no opinion, no adjectives that take sides. Short sentences, one idea each. Write numbers in full as digits: 75,000, never 75 thousand.",
       `At most ${limit} words in all.`,

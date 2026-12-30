@@ -118,6 +118,10 @@ public enum CloudErrorMapper {
         case "rate_limited": .rateLimited
         case "too_large": .sourceTooLarge
         case "no_captions": .noCaptions
+        case "no_subject": .noSubject
+        case "no_sources": .noSources
+        case "no_news": .noNews
+        case "briefs_disabled": .briefsUnavailable
         case "youtube_disabled", "youtube_blocked": .youtubeUnavailable
         default:
             switch status {

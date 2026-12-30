@@ -49,6 +49,10 @@
 			</array>
 		</dict>
 	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Scan printed pages so you can summarize them.</string>
 	<key>NSMicrophoneUsageDescription</key>

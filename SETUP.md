@@ -187,7 +187,7 @@ summarized. No video or audio is downloaded, stored, converted or played. A serv
 feature off.
 
 AI: where Apple Intelligence supports the language, summaries are made on the device. Otherwise the app asks
-for consent first, then sends the text to our server, which uses Google Gemini. We do not store the content.
+for consent first, then sends the text to our server, which uses an AI model on Cloudflare Workers AI. We do not store the content.
 Every result is labelled "On-device" or "Cloud".
 
 Purchases are handled by StoreKit through RevenueCat. "Restore an earlier subscription" is on the You page for
@@ -198,7 +198,7 @@ subscribers of earlier versions.
 - **Tracking:** No.
 - **Purchases > Purchase History:** collected (RevenueCat), linked to an anonymous ID, not used for tracking, purpose App Functionality.
 - **Identifiers > Device ID:** the random install ID sent with cloud requests for rate limits. App Functionality, not linked, no tracking.
-- **User Content > Other User Content:** Apple treats data as "collected" when it is kept longer than needed to serve the request. We keep nothing, but Google may retain prompts for a limited period for abuse monitoring, so **declare it**: App Functionality, not linked, no tracking.
+- **User Content > Other User Content:** Apple treats data as "collected" when it is kept longer than needed to serve the request. Documents and questions are not kept, but the subject typed into Briefs can be kept by Google's free service, so **declare it**: App Functionality, not linked, no tracking.
 - **Diagnostics / Usage Data / Contact Info:** not collected.
 
 Re-check these against the current terms of Google and RevenueCat before you submit.
@@ -230,8 +230,8 @@ The file is git-ignored. No secret belongs in the app.
 The Worker does cloud summaries, questions and flashcards, the YouTube fallback, and serves the privacy policy and
 support page (`/privacy`, `/support`) that the app and App Store Connect link to.
 
-1. **Gemini key**: Google AI Studio > Get API key, on a project **with billing enabled** (on the free tier Google may use
-   prompts to improve its products, which would make the app's consent text untrue). Set a budget alert and a quota cap.
+1. **Gemini key**: Google AI Studio > Get API key, the free tier. It is used only for public material (news and named topics, never people's
+   documents) and only outside the EEA, UK and Switzerland, as Google's free terms require. Never set PROVIDER to "gemini" with it.
    Repository secret `GEMINI_API_KEY`.
 2. **Cloudflare** (free account, dash.cloudflare.com):
    - Open **Workers & Pages** once and accept the `workers.dev` subdomain it offers.
@@ -246,10 +246,10 @@ support page (`/privacy`, `/support`) that the app and App Store Connect link to
 5. Actions > **release-check** (read-only) reports the in-app purchases, versions and builds in App Store Connect, and
    tests the Worker again.
 
-**Cost estimate** (check current prices): `gemini-3.5-flash-lite` is about $0.30 per million input tokens and $2.50 per million output tokens, so a typical cloud summary (about 4k tokens in, 700 out) is about $0.003. 1,000 cloud summaries a month is about $3. On-device summaries cost nothing.
+**Cost: zero.** Workers AI gives 10,000 neurons a day (roughly 50 to 100 cloud summaries) and then refuses until midnight UTC instead of billing. Gemini's free models allow about 40 good briefs or bulletins a day, then the small model takes over. Bulletins and briefs are shared, so one generation serves everyone who asks. On-device summaries have no limit.
 
 Cloudflare: the free plan allows 1,000 KV writes a day (about 300 cloud requests). Past that the daily limits stop
-being counted but the service keeps working; the Gemini quota cap is the backstop. Workers Paid ($5 a month) lifts it.
+being counted but the service keeps working; the free allowances are the backstop. Workers Paid ($5 a month) lifts it.
 
 ## 8. Icon, logo and colours
 

@@ -41,6 +41,12 @@ public enum AppError: Error, Sendable, Equatable {
     case limitReached
     case storeUnavailable
     case generationFailed
+    /// The text names nothing to look up.
+    case noSubject
+    /// No open source covers the subject.
+    case noSources
+    case noNews
+    case briefsUnavailable
 
     /// English source string; also the String Catalog key.
     public var messageKey: String {
@@ -69,6 +75,10 @@ public enum AppError: Error, Sendable, Equatable {
         case .limitReached: "You’re out of credits. Open JustSummarize to add more."
         case .storeUnavailable: "The App Store couldn’t be reached. Check your connection and try again."
         case .generationFailed: "Something went wrong while summarizing."
+        case .noSubject: "Type the name of a topic or an event."
+        case .noSources: "We couldn’t find open sources about this. Try another name for it."
+        case .noNews: "There’s no news for this subject today."
+        case .briefsUnavailable: "Briefs are temporarily unavailable."
         }
     }
 

@@ -8705,36 +8705,36 @@
         }
       }
     },
-    "To summarize this, the text will be sent to our secure server and processed by Google Gemini. We don’t store it, and it isn’t used to train models. Google may keep it for a limited time to detect abuse.": {
+    "To summarize this, the text will be sent to our secure server and processed by an AI model on Cloudflare. We don’t store it, and it isn’t used to train AI models.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لتلخيص هذا المحتوى سيُرسل النص إلى خادمنا الآمن ويعالجه Google Gemini. نحن لا نخزّنه ولا يُستخدم في تدريب النماذج. وقد تحتفظ Google به مدة محدودة لرصد إساءة الاستخدام."
+            "value": "لتلخيص هذا المحتوى سيُرسل النص إلى خادمنا الآمن ويعالجه نموذج ذكاء اصطناعي على Cloudflare. نحن لا نخزّنه، ولا يُستخدم لتدريب نماذج الذكاء الاصطناعي."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zum Zusammenfassen wird der Text an unseren sicheren Server gesendet und von Google Gemini verarbeitet. Wir speichern ihn nicht und er wird nicht zum Training verwendet. Google kann ihn befristet zur Missbrauchserkennung aufbewahren."
+            "value": "Zum Zusammenfassen wird der Text an unseren sicheren Server gesendet und von einem KI-Modell bei Cloudflare verarbeitet. Wir speichern ihn nicht, und er wird nicht zum Trainieren von KI-Modellen verwendet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para resumirlo, el texto se enviará a nuestro servidor seguro y lo procesará Google Gemini. No lo almacenamos ni se usa para entrenar modelos. Google puede conservarlo un tiempo limitado para detectar abusos."
+            "value": "Para resumirlo, el texto se enviará a nuestro servidor seguro y lo procesará un modelo de IA en Cloudflare. No lo guardamos ni se usa para entrenar modelos de IA."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour le résumer, le texte sera envoyé à notre serveur sécurisé et traité par Google Gemini. Nous ne le conservons pas et il ne sert pas à entraîner des modèles. Google peut le garder un temps limité pour détecter les abus."
+            "value": "Pour le résumer, le texte sera envoyé à notre serveur sécurisé et traité par un modèle d’IA sur Cloudflare. Nous ne le conservons pas et il ne sert pas à entraîner des modèles d’IA."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para resumir, o texto será enviado ao nosso servidor seguro e processado pelo Google Gemini. Não o armazenamos e ele não é usado para treinar modelos. O Google pode guardá-lo por tempo limitado para detectar abusos."
+            "value": "Para resumir, o texto será enviado ao nosso servidor seguro e processado por um modelo de IA na Cloudflare. Não o guardamos e ele não é usado para treinar modelos de IA."
           }
         }
       }

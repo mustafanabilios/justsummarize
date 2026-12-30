@@ -28,6 +28,11 @@ public final class AppSettings {
         static let installID = "identity.installID"
         static let appUserID = "identity.appUserID"
         static let whatsNewSeen = "settings.whatsNewSeen"
+        static let briefConsent = "settings.briefConsent"
+        static let briefLanguage = "settings.briefLanguage"
+        static let newsField = "settings.newsField"
+        static let newsCountry = "settings.newsCountry"
+        static let newsReminder = "settings.newsReminder"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -59,6 +64,15 @@ public final class AppSettings {
     public var appUserID: String? { didSet { defaults.set(appUserID, forKey: Key.appUserID) } }
     /// The last version whose What's New sheet was shown (or skipped on a new install).
     public var whatsNewSeenVersion: String? { didSet { defaults.set(whatsNewSeenVersion, forKey: Key.whatsNewSeen) } }
+    /// Briefs have their own consent: a subject's name may be read by Google's free service.
+    public var hasBriefConsent: Bool { didSet { defaults.set(hasBriefConsent, forKey: Key.briefConsent) } }
+    /// The language of briefs and bulletins.
+    public var briefLanguage: String { didSet { defaults.set(briefLanguage, forKey: Key.briefLanguage) } }
+    public var newsField: NewsField { didSet { defaults.set(newsField.rawValue, forKey: Key.newsField) } }
+    /// ISO country code for "My country".
+    public var newsCountry: String { didSet { defaults.set(newsCountry, forKey: Key.newsCountry) } }
+    /// Minutes after midnight for the daily reminder, or `nil` when it is off.
+    public var newsReminderMinutes: Int? { didSet { defaults.set(newsReminderMinutes, forKey: Key.newsReminder) } }
     @ObservationIgnored public let installID: String
 
     public init(defaults: UserDefaults = SharedContainer.defaults) {
@@ -79,6 +93,13 @@ public final class AppSettings {
         legacyMigrationDone = defaults.bool(forKey: Key.migrated)
         appUserID = defaults.string(forKey: Key.appUserID)
         whatsNewSeenVersion = defaults.string(forKey: Key.whatsNewSeen)
+        hasBriefConsent = defaults.bool(forKey: Key.briefConsent)
+        let device = Bundle.main.preferredLocalizations.first ?? "en"
+        briefLanguage = defaults.string(forKey: Key.briefLanguage)
+            ?? OutputLanguages.supported.first { $0 == device || $0.split(separator: "-").first == device.split(separator: "-").first } ?? "en"
+        newsField = defaults.string(forKey: Key.newsField).flatMap(NewsField.init) ?? .world
+        newsCountry = defaults.string(forKey: Key.newsCountry) ?? Locale.current.region?.identifier ?? "US"
+        newsReminderMinutes = defaults.object(forKey: Key.newsReminder) as? Int
         estimatedSavedMinutesPerWeek = defaults.double(forKey: Key.estimate)
         savedSeconds = defaults.double(forKey: Key.savedSeconds)
         if let existing = defaults.string(forKey: Key.installID) {

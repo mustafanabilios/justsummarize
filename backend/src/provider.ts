@@ -1,4 +1,5 @@
 import { ApiError, type Env } from "./env.ts";
+import { number } from "./limits.ts";
 
 export interface Prompt {
   system: string;
@@ -104,6 +105,29 @@ function workersAI(env: Env): Provider {
   };
 }
 
+const NEURONS_IN = 0.0245; // per token, Llama 4 Scout
+const NEURONS_OUT = 0.0773;
+const tokens = (text: string) => text.length / 3;
+
+/**
+ * Workers AI for public material, held to part of the free daily allowance, so that briefs and
+ * news can never use up what people's own summaries depend on.
+ */
+function sharedWorkersAI(env: Env): Provider {
+  const inner = workersAI(env);
+  const key = () => `neurons:${new Date().toISOString().slice(0, 10)}`;
+  const read = async () => Number(await env.LIMITS.get(key()).catch(() => 0)) || 0;
+  return {
+    async generate(prompt, schema, maxTokens) {
+      if ((await read()) >= number(env.PUBLIC_NEURONS_DAILY, 5000)) throw new ApiError(429, "rate_limited");
+      const out = await inner.generate(prompt, schema, maxTokens);
+      const cost = tokens(prompt.system + prompt.user) * NEURONS_IN + tokens(JSON.stringify(out)) * NEURONS_OUT;
+      await env.LIMITS.put(key(), String(Math.round((await read()) + cost)), { expirationTtl: 172_800 }).catch(() => undefined);
+      return out;
+    },
+  };
+}
+
 function openAICompatible(env: Env): Provider {
   const { OPENAI_BASE_URL: base, OPENAI_API_KEY: key, OPENAI_MODEL: model } = env;
   if (!base || !key || !model) throw new ApiError(500, "not_configured");
@@ -148,7 +172,7 @@ export function allowsGeminiFree(env: Env, country: string | undefined): boolean
 /** For public material only: news editions and briefs on a named topic. Falls back to Workers AI. */
 export function publicProvider(env: Env, country: string | undefined, best = false): Provider {
   if (!allowsGeminiFree(env, country)) {
-    const own = provider(env);
+    const own = env.PROVIDER === "openai" || env.PROVIDER === "gemini" ? provider(env) : sharedWorkersAI(env);
     own.used = "Cloudflare";
     return own;
   }
@@ -157,7 +181,7 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
   const chain: { name: string; provider: Provider }[] = [
     ...names.map((name) => ({ name, provider: gemini(env, name) })),
     { name: "gemini-lite", provider: gemini(env) },
-    ...(env.AI ? [{ name: "Cloudflare", provider: workersAI(env) }] : []),
+    ...(env.AI ? [{ name: "Cloudflare", provider: sharedWorkersAI(env) }] : []),
   ];
   const result: Provider = {
     async generate(prompt, schema, maxTokens) {
