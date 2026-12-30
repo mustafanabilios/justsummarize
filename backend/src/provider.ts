@@ -39,10 +39,10 @@ async function call(url: string, headers: Record<string, string>, body: unknown)
   return response.json();
 }
 
-function gemini(env: Env): Provider {
+function gemini(env: Env, modelName?: string): Provider {
   const key = env.GEMINI_API_KEY;
   if (!key) throw new ApiError(500, "not_configured");
-  const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const model = modelName || env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   return {
     async generate(prompt, schema, maxTokens) {
       const data = await call(
@@ -61,6 +61,38 @@ function gemini(env: Env): Provider {
       );
       const parts: { text?: string; thought?: boolean }[] = data?.candidates?.[0]?.content?.parts ?? [];
       return parseJSON(parts.filter((p) => !p.thought).map((p) => p.text ?? "").join(""));
+    },
+  };
+}
+
+/** Cloudflare Workers AI. Its content is not used to train models, and the free plan stops instead of billing. */
+function workersAI(env: Env): Provider {
+  const ai = env.AI;
+  if (!ai) throw new ApiError(500, "not_configured");
+  const model = env.WORKERS_AI_MODEL || "@cf/meta/llama-4-scout-17b-16e-instruct";
+  return {
+    async generate(prompt, schema, maxTokens) {
+      let out: any;
+      try {
+        out = await ai.run(model, {
+          messages: [
+            { role: "system", content: `${prompt.system}\nReply with JSON only, matching this schema: ${JSON.stringify(schema)}` },
+            { role: "user", content: prompt.user },
+          ],
+          max_tokens: maxTokens,
+          temperature: 0.2,
+          response_format: { type: "json_schema", json_schema: schema },
+        });
+      } catch (error) {
+        // The message names the limit or the model, never the input.
+        const message = String((error as Error)?.message ?? "");
+        const exhausted = /neurons|allocation|4006|3036|429|rate/i.test(message);
+        console.log(`workers ai ${exhausted ? "limit" : "error"}`);
+        throw new ApiError(exhausted ? 429 : 502, exhausted ? "rate_limited" : "provider_error");
+      }
+      const structured = out?.response;
+      if (structured && typeof structured === "object") return structured;
+      return parseJSON(typeof structured === "string" ? structured : out?.choices?.[0]?.message?.content);
     },
   };
 }
@@ -88,6 +120,42 @@ function openAICompatible(env: Env): Provider {
   };
 }
 
+/** For anything a person sends us: their documents, questions and flashcards. */
 export function provider(env: Env): Provider {
-  return env.PROVIDER === "openai" ? openAICompatible(env) : gemini(env);
+  if (env.PROVIDER === "openai") return openAICompatible(env);
+  if (env.PROVIDER === "gemini") return gemini(env);
+  return workersAI(env);
+}
+
+// Google's free service may only serve people outside these places, and may use what it is sent.
+const PAID_ONLY = new Set(
+  "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB GG JE IM GI".split(" "),
+);
+
+/** Whether a request may use Gemini's free service. Unknown places may not. */
+export function allowsGeminiFree(env: Env, country: string | undefined): boolean {
+  return env.PUBLIC_PROVIDER === "gemini" && Boolean(env.GEMINI_API_KEY) && Boolean(country) && /^[A-Z]{2}$/.test(country!)
+    && country !== "XX" && country !== "T1" && !PAID_ONLY.has(country!);
+}
+
+/** For public material only: news editions and briefs on a named topic. Falls back to Workers AI. */
+export function publicProvider(env: Env, country: string | undefined, best = false): Provider {
+  if (!allowsGeminiFree(env, country)) return provider(env);
+  const chain: Provider[] = [];
+  if (best) chain.push(gemini(env, env.GEMINI_NEWS_MODEL || "gemini-3.8-flash"));
+  chain.push(gemini(env));
+  if (env.AI) chain.push(workersAI(env));
+  return {
+    async generate(prompt, schema, maxTokens) {
+      let last: unknown;
+      for (const next of chain) {
+        try {
+          return await next.generate(prompt, schema, maxTokens);
+        } catch (error) {
+          last = error;
+        }
+      }
+      throw last;
+    },
+  };
 }

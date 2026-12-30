@@ -1,5 +1,14 @@
 export interface Env {
   LIMITS: KVNamespace;
+  /** Workers AI: everything people send us is processed here (free daily allowance, not used for training). */
+  AI?: { run(model: string, input: unknown): Promise<any> };
+  WORKERS_AI_MODEL?: string;
+  /** "gemini" lets public material (news, topic briefs) use Gemini's free service outside the EEA, UK and Switzerland. */
+  PUBLIC_PROVIDER?: string;
+  GEMINI_NEWS_MODEL?: string;
+  GEMINI_TTS_MODEL?: string;
+  BRIEF_DAILY?: string;
+  BRIEFS_ENABLED?: string;
   PROVIDER?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;

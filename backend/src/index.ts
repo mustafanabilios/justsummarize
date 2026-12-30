@@ -4,7 +4,9 @@
 import { ApiError, type Env } from "./env.ts";
 import { isPro, number, reserve, type Bucket } from "./limits.ts";
 import { askPrompt, flashcardPrompt, LENGTHS, MODES, partPrompt, SCHEMAS, summaryPrompt, type Length, type Mode } from "./prompts.ts";
-import { provider } from "./provider.ts";
+import { provider, publicProvider } from "./provider.ts";
+import { makeBrief } from "./briefs.ts";
+import { edition, FIELDS, NEWS_LANGUAGES, type Field } from "./news.ts";
 import { PRIVACY_HTML, SUPPORT_HTML } from "./pages.ts";
 import { captions } from "./youtube.ts";
 
@@ -144,6 +146,42 @@ async function flashcards(request: Request, env: Env): Promise<Response> {
   });
 }
 
+const briefsEnabled = (env: Env) => env.BRIEFS_ENABLED !== "false";
+
+/** Where the request comes from, which decides the services that may handle public material. */
+const country = (request: Request): string | undefined =>
+  (request as { cf?: { country?: string } }).cf?.country ?? request.headers.get("cf-ipcountry") ?? undefined;
+
+/** A brief on a named subject, written only from open sources. */
+async function brief(request: Request, env: Env): Promise<Response> {
+  if (!briefsEnabled(env)) throw new ApiError(503, "briefs_disabled");
+  const body = await readBody(request);
+  const topic = string(body.topic, 200);
+  const kind = oneOf(body.kind, ["auto", "topic", "story"] as const);
+  const output = language(body.language);
+  const who = await caller(request, env, body.installId, body.appUserId);
+  return metered(env, who, "brief", number(env.BRIEF_DAILY, 20), undefined, async () =>
+    json({ brief: await makeBrief(publicProvider(env, country(request)), topic, kind, output) }),
+  );
+}
+
+function newsRequest(env: Env, url: URL) {
+  if (!briefsEnabled(env)) throw new ApiError(503, "briefs_disabled");
+  const field = oneOf<Field>(url.searchParams.get("field"), FIELDS);
+  const wanted = language(url.searchParams.get("lang") ?? "en");
+  const output = NEWS_LANGUAGES.find((l) => l.split("-")[0] === wanted.split("-")[0]) ?? "en";
+  const place = (url.searchParams.get("country") ?? "").toUpperCase();
+  if (field === "country" && !/^[A-Z]{2}$/.test(place)) throw new ApiError(400, "invalid_request");
+  return { field, output, place };
+}
+
+/** Today's bulletin. One edition serves everyone, so listening costs nothing after the first person. */
+async function news(request: Request, env: Env, url: URL): Promise<Response> {
+  const { field, output, place } = newsRequest(env, url);
+  const who = await caller(request, env, url.searchParams.get("installId"), undefined);
+  return metered(env, who, "news", 60, undefined, async () => json({ edition: await edition(env, field, output, place, country(request)) }));
+}
+
 const youtubeEnabled = (env: Env) => env.YOUTUBE_ENABLED !== "false";
 
 /** The privacy policy and support page the app and the App Store link to. */
@@ -179,13 +217,17 @@ export default {
         case "GET /privacy":
           return document(PRIVACY_HTML, env);
         case "GET /v1/config":
-          return json({ youtubeEnabled: youtubeEnabled(env) });
+          return json({ youtubeEnabled: youtubeEnabled(env), briefsEnabled: briefsEnabled(env) });
         case "POST /v1/summarize":
           return await summarize(request, env);
         case "POST /v1/ask":
           return await ask(request, env);
         case "POST /v1/flashcards":
           return await flashcards(request, env);
+        case "POST /v1/brief":
+          return await brief(request, env);
+        case "GET /v1/news":
+          return await news(request, env, url);
         case "GET /v1/youtube-captions":
           return await youtubeCaptions(request, env, url);
         default:

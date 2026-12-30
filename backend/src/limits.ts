@@ -6,7 +6,7 @@ import { ApiError, type Env } from "./env.ts";
 const DAY_TTL = 60 * 60 * 48;
 const MAX_CALLS_PER_JOB = 10; // up to 8 parts, 1 reduce, 1 retry
 
-export type Bucket = "sum" | "ask" | "yt";
+export type Bucket = "sum" | "ask" | "yt" | "brief" | "news";
 
 interface Counter {
   n: number;
