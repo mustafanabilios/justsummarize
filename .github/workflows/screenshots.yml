@@ -14,6 +14,9 @@ on:
         description: "Capture the App Store screenshots"
         type: boolean
         default: true
+      only:
+        description: "Comma-separated tests, e.g. testEnglishScreenshots; empty = all languages"
+        default: ""
       record:
         description: "Record the preview walkthrough (en and ar)"
         type: boolean
@@ -28,6 +31,7 @@ jobs:
     timeout-minutes: 90
     env:
       DEVICE: ${{ inputs.device }}
+      ONLY: ${{ inputs.only }}
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
@@ -56,9 +60,13 @@ jobs:
         if: ${{ inputs.screenshots }}
         run: |
           set -o pipefail
+          tests=()
+          IFS=, read -ra names <<< "$ONLY"
+          for name in "${names[@]}"; do tests+=("-only-testing:JustSummarizeUITests/ScreenshotTests/$name"); done
+          [ ${#tests[@]} -gt 0 ] || tests=(-only-testing:JustSummarizeUITests/ScreenshotTests)
           xcodebuild test-without-building -project JustSummarize.xcodeproj -scheme JustSummarize \
             -destination "id=$UDID" -derivedDataPath build/dd \
-            -only-testing:JustSummarizeUITests/ScreenshotTests -resultBundlePath build/screenshots.xcresult 2>&1 | tail -30 || true
+            "${tests[@]}" -resultBundlePath build/screenshots.xcresult 2>&1 | tail -30 || true
           xcrun xcresulttool export attachments --path build/screenshots.xcresult --output-path screenshots
           python3 - <<'PY'
           import json, pathlib
