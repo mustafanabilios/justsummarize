@@ -200,6 +200,13 @@ final class AppModel {
             if url.pathExtension.lowercased() == "pdf" { startJob(.pdfFile(url), context: context) }
             return
         }
+        // The App Store event about Briefs and the news leads here.
+        if url.scheme == AppConfig.urlScheme, url.host == "briefs" {
+            activeJob = nil
+            briefsPath = []
+            tab = .briefs
+            return
+        }
         guard url.scheme == AppConfig.urlScheme, url.host == "summary",
               let id = UUID(uuidString: url.lastPathComponent) else { return }
         openSummary(id)
