@@ -90,15 +90,15 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.element("brief.title").waitForExistence(timeout: 20))
         XCTAssertTrue(app.element("brief.listen").waitForExistence(timeout: 20))
         snap(app, "\(language)-10-brief-quick")
+        app.element("brief.sources").waitAndTap()
+        snap(app, "\(language)-16-sources")
+        app.swipeDown(velocity: .fast)
         app.buttons["brief.depth.full"].waitAndTap()
         // Just far enough for the sections to start under the bar.
         let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
         middle.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)),
                      withVelocity: .slow, thenHoldForDuration: 0.3)
         snap(app, "\(language)-11-brief-exam")
-
-        app.element("brief.sources").tapIfThere()
-        snap(app, "\(language)-16-sources")
 
         // A story, from its beginning to its newest event, and the bulletin to read.
         app.terminate()
@@ -147,13 +147,5 @@ final class ScreenshotTests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
-    }
-}
-
-private extension XCUIElement {
-    /// For a detail that isn't worth failing a whole capture for.
-    @MainActor
-    func tapIfThere() {
-        if waitForExistence(timeout: 5), isHittable { tap() }
     }
 }
