@@ -66,9 +66,10 @@ jobs:
           [ ${#tests[@]} -gt 0 ] || tests=(-only-testing:JustSummarizeUITests/ScreenshotTests)
           if [ -n "$ONLY" ]; then
             # Where the main thread is, every few seconds: shows a hang that a screenshot can't explain.
-            (n=0; while sleep 6; do
-              for pid in $(ps -axo pid=,command= | awk '/JustSummarize.app\/JustSummarize/ && !/awk/ {print $1}'); do
-                n=$((n+1)); sudo sample "$pid" 1 -mayDie -file "$PWD/build/sample-$(printf %03d $n).txt" >> build/sampler.log 2>&1 || true
+            # Not during launch, which sampling slows down enough to fail the test.
+            (n=0; while sleep 15; do
+              for pid in $(ps -axo pid=,etime=,command= | awk '/JustSummarize.app\/JustSummarize/ && !/awk/ {split($2,t,":"); if (t[1]*60+t[2] >= 30) print $1}'); do
+                n=$((n+1)); sudo sample "$pid" 1 10 -mayDie -file "$PWD/build/sample-$(printf %03d $n).txt" >> build/sampler.log 2>&1 || true
               done
             done) & SAMPLER=$!
           fi
