@@ -88,13 +88,13 @@ const SUBJECT: Record<Field, string> = {
 export const wordLimit = (language: string) => (language === "ar" ? 520 : 660);
 const count = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
-export async function makeEdition(env: Env, field: Field, language: string, country: string, from: string | undefined): Promise<Edition> {
+export async function makeEdition(env: Env, field: Field, language: string, country: string, from: string | undefined, isPatient = false): Promise<Edition> {
   const items = await gather(field, country);
   if (items.length < (field === "country" ? 1 : 2)) throw new ApiError(404, "no_news");
   const headlinesOnly = field === "tech";
   const place = field === "country" ? new Intl.DisplayNames(["en"], { type: "region" }).of(country) ?? country : "";
   const limit = wordLimit(language);
-  const writer = publicProvider(env, from, true);
+  const writer = publicProvider(env, from, true, isPatient);
   const prompt = {
     system: [
       `You write and edit the morning audio bulletin on ${place ? `news about ${place} from the last week` : SUBJECT[field]} for an international news network. It is read aloud by one newsreader. Today is ${new Date().toISOString().slice(0, 10)}.`,

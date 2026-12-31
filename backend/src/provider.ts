@@ -218,8 +218,11 @@ export function allowsGeminiFree(env: Env, country: string | undefined): boolean
     && country !== "XX" && country !== "T1" && !PAID_ONLY.has(country!);
 }
 
-/** For public material only: news editions and briefs on a named topic. Falls back to Workers AI. */
-export function publicProvider(env: Env, country: string | undefined, best = false): Provider {
+/**
+ * For public material only: news editions and briefs on a named topic. Falls back to Workers AI.
+ * @param isPatient nobody is waiting, so the good writers get all the time they need.
+ */
+export function publicProvider(env: Env, country: string | undefined, best = false, isPatient = false): Provider {
   if (!allowsGeminiFree(env, country)) {
     const own = env.PROVIDER === "openai" || env.PROVIDER === "gemini" ? provider(env) : sharedWorkersAI(env);
     own.used = "Cloudflare";
@@ -231,8 +234,8 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
     ...(best ? list.split(",").map((n) => n.trim()).filter(Boolean) : []).map((name) => ({ name, provider: gemini(env, name) })),
     { name: "gemini-lite", provider: gemini(env) },
   ];
-  // A good writer needs up to 50 seconds; the small one takes five, so it steps in last.
-  const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : [45_000, 15_000];
+  // A good writer can need a minute for a bulletin; the small one takes five seconds, so it steps in last.
+  const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : isPatient ? [60_000, 60_000] : [15_000, 5_000];
   const chain: { name: string; provider: Provider }[] = writers(env.GEMINI_BEST_MODELS || "gemini-4-hydrogen,gemini-3.8-flash");
   const reserveWriter = env.AI ? sharedWorkersAI(env) : undefined;
   const result: Provider = {

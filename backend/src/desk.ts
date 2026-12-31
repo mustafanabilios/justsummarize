@@ -123,11 +123,11 @@ export class Desk {
     return new Response(body, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" } });
   }
 
-  private async edition(work: { field: Field; language: string; country: string; from?: string }): Promise<Edition> {
+  private async edition(work: { field: Field; language: string; country: string; from?: string; isWarmUp?: boolean }): Promise<Edition> {
     const saved = await this.state.storage.get<Edition>("edition");
     if (saved) return saved;
     this.making ??= (async () => {
-      const made = await makeEdition(this.env, work.field, work.language, work.country, work.from);
+      const made = await makeEdition(this.env, work.field, work.language, work.country, work.from, work.isWarmUp);
       await this.state.storage.put("edition", made);
       await this.state.storage.setAlarm(Date.now() + LIFETIME);
       return made;

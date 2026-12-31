@@ -63,16 +63,19 @@ report(ask.status === 200 && JSON.parse(ask.body || "{}").answer, "ask", `${ask.
 const cards = await post("v1/flashcards", { text: article, count: 5, language: "en", installId });
 report(cards.status === 200 && (JSON.parse(cards.body || "{}").cards ?? []).length > 0, "flashcards", `${cards.status} ${cards.body.slice(0, 80)}`);
 
-const news = await call("v1/news?field=world&lang=en");
+// A bulletin few people ask for, so that it is usually made now and not found ready.
+const field = "planet";
+const newsBegan = Date.now();
+const news = await call(`v1/news?field=${field}&lang=pt`);
 let edition;
 try { edition = JSON.parse(news.body).edition; } catch {}
-report(news.status === 200 && edition?.stories?.length > 1, "news", `${news.status} ${edition?.title ?? news.body.slice(0, 120)} (${edition?.stories?.length ?? 0} stories)`);
+report(news.status === 200 && edition?.stories?.length > 1, "news", `${((Date.now() - newsBegan) / 1000).toFixed(1)}s ${news.status} ${edition?.title ?? news.body.slice(0, 120)} (${edition?.stories?.length ?? 0} stories, ${edition?.engine})`);
 if (edition?.studio) {
   const started = Date.now();
-  const audio = await call("v1/news/audio?field=world&lang=en&part=1");
+  const audio = await call(`v1/news/audio?field=${field}&lang=pt&part=1`);
   const seconds = ((Date.now() - started) / 1000).toFixed(1);
   // The app falls back to the device voice, so a refused recording is not fatal.
-  report(audio.status === 200 && audio.type.includes("audio/mpeg"), "news recording", `${seconds}s ${audio.status} ${audio.type}, ${audio.body.length} characters ${audio.status === 200 ? "" : audio.body.slice(0, 120)}`, false);
+  report(audio.status === 200 && audio.type.includes("audio/mpeg"), "news recording", `opening of ${edition.opening} of ${edition.stories.length} stories in ${seconds}s ${audio.status} ${audio.type} ${audio.status === 200 ? "" : audio.body.slice(0, 120)}`, false);
 }
 // A subject of the day, so that it is written now and not found ready.
 const subjects = ["Volcanic ash", "Photosynthesis", "Plate tectonics", "Vitamin D", "Black holes", "Inflation", "Coral reefs", "The Silk Road", "Antibiotic resistance", "Jet streams", "Migraine", "The Renaissance", "Solar cells", "Tidal power"];
