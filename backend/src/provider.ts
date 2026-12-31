@@ -49,7 +49,7 @@ async function call(url: string, headers: Record<string, string>, body: unknown,
   return response.json();
 }
 
-function gemini(env: Env, modelName?: string): Provider {
+export function gemini(env: Env, modelName?: string): Provider {
   const key = env.GEMINI_API_KEY;
   if (!key) throw new ApiError(500, "not_configured");
   const model = modelName || env.GEMINI_MODEL || "gemini-3.5-flash-lite";
@@ -61,7 +61,7 @@ function gemini(env: Env, modelName?: string): Provider {
       responseMimeType: "application/json",
       responseJsonSchema: schema,
       // The small model answers at once; the better ones may think first, which counts as output.
-      ...(/lite/.test(model) ? { maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: "minimal" } } : { maxOutputTokens: maxTokens * 3 }),
+      ...(/lite/.test(model) ? { maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: "minimal" } } : { maxOutputTokens: maxTokens * 3, ...(env.GEMINI_THINKING ? { thinkingConfig: { thinkingLevel: env.GEMINI_THINKING } } : {}) }),
     },
   });
   const written = (data: any): string => {

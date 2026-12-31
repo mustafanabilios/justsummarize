@@ -9,13 +9,30 @@ on:
       deploy:
         description: "false = only test the Worker that is already live"
         default: "true"
+      bench:
+        description: "true = only compare the writing models (time and content); nothing is deployed"
+        default: "false"
 
 concurrency:
   group: backend
   cancel-in-progress: false
 
 jobs:
+  bench:
+    if: ${{ inputs.bench == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Compare
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node tools/ci/bench.mjs
   deploy:
+    if: ${{ inputs.bench != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:

@@ -35,6 +35,8 @@ export interface Env {
   SUPPORT_EMAIL?: string;
   /** The developer's site, with this app's privacy and support pages. Empty = they are served from here. */
   SITE_URL?: string;
+  /** How long the better free models may think before they write: "low", "medium", "high"; empty = their own choice. */
+  GEMINI_THINKING?: string;
 }
 
 /** An error whose `code` the app understands (see CloudErrorMapper in CloudContract.swift). */
