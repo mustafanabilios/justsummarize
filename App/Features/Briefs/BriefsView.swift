@@ -13,6 +13,7 @@ struct BriefsView: View {
     @State private var paywall: PaywallReason?
     @State private var consent: ConsentStep?
     @State private var sendCount = 0
+    @State private var tapped: UUID?
     @FocusState private var isEditing: Bool
     @Namespace private var zoom
 
@@ -57,8 +58,13 @@ struct BriefsView: View {
             .pageBackground()
             .navigationTitle("Briefs")
             .navigationDestination(for: UUID.self) { id in
-                SummaryLoader(id: id)
-                    .navigationTransition(.zoom(sourceID: id, in: zoom))
+                // Only a tapped row grows into its page. A brief that opens by itself is pushed plainly.
+                if tapped == id {
+                    SummaryLoader(id: id)
+                        .navigationTransition(.zoom(sourceID: id, in: zoom))
+                } else {
+                    SummaryLoader(id: id)
+                }
             }
             .paywallSheet($paywall)
             .sheet(item: $consent) { step in
@@ -204,6 +210,7 @@ struct BriefsView: View {
                 .accessibilityAddTraits(.isHeader)
             ForEach(saved) { summary in
                 Button {
+                    tapped = summary.id
                     model.briefsPath.append(summary.id)
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
