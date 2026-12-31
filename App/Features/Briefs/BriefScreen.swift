@@ -383,7 +383,7 @@ struct BriefScreen: View {
         guard let value = try? Date(date, strategy: .iso8601.year().month().day()) else { return date }
         // The same calendar and digits as the years beside it, whatever the iPhone's region uses.
         var locale = Locale.Components(locale: .current)
-        locale.numberingSystem = .latn
+        locale.numberingSystem = Locale.NumberingSystem("latn")
         return value.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: Locale(components: locale),
                                                 calendar: Calendar(identifier: .gregorian), timeZone: .gmt))
     }

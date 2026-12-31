@@ -8,10 +8,24 @@ App Store version.
   update carries everything before it and can be found again on its own.
 - `main` gets the branch once the version is live.
 
+## Focus from 3.3 on
+MustafaNabil, 31 December 2026: every update after 3.2 is about **perfecting the Briefs tab** (briefs and news
+bulletins) until he says otherwise. The big feature of a round comes from here too. He named four sides:
+- **Time**: measure first (the live check prints seconds to sources, first line, whole brief and first sound), then
+  cut the slowest step. Never by taking quality away.
+- **Notifications**: a daily "your bulletin is ready" at an hour the person picks, a brief that finished while they
+  were elsewhere, news in a story they follow. Asked for at the moment it helps, off by default, zero cost, and
+  nothing that breaks the rules in CLAUDE.md (no tracking, no background polling).
+- **User experience**: fewer taps from opening the app to reading or listening; the bulletin on the Lock Screen, in
+  a widget and through Siri; what to do next after a brief ends.
+- **Quality**: sources, accuracy and wording of briefs and bulletins in every language, Arabic first, checked on real
+  subjects each round and scored against the last one; more natural voices when a free one is allowed.
+He rated the quick brief 8/10 and the exam brief perfect (25 December); waiting was his first complaint (31 December).
+
 ## Steps
 1. **Audit**: read the code for bugs and crashes, with the latest App Review and TestFlight feedback. Fix them.
 2. **Quality and UX**: improve what people touch most, within the design system (Theme, Motion, Liquid Glass).
-3. **One big feature**: brainstorm widely, pick the one that solves a real problem for people who read and
+3. **One big feature** (within the focus above): brainstorm widely, pick the one that solves a real problem for people who read and
    summarize a lot. It must run on the iPhone or within current usage (no new monthly cost) and keep every
    rule in CLAUDE.md.
 4. **What's New in the app**: add the version to `WhatsNew.releases`
