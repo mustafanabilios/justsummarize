@@ -126,21 +126,6 @@ private struct TourButtonStyle: ButtonStyle {
 
 // MARK: The drawing
 
-/// An offset from the leading side: plain offsets don't follow a right-to-left layout.
-private struct Shift: ViewModifier {
-    let x: CGFloat
-    let y: CGFloat
-    @Environment(\.layoutDirection) private var direction
-
-    func body(content: Content) -> some View {
-        content.offset(x: direction == .rightToLeft ? -x : x, y: y)
-    }
-}
-
-private extension View {
-    func shifted(x: CGFloat, y: CGFloat = 0) -> some View { modifier(Shift(x: x, y: y)) }
-}
-
 /// Plays one short scene for each page, once. A tap plays it again.
 private struct TourStage: View {
     let page: FeatureTour.Page
@@ -159,11 +144,6 @@ private struct TourStage: View {
             // The line sits a third of the way down for the subject, lower for a story, in the middle for the voice.
             let height: CGFloat = page == .ask ? 0.3 : page == .story ? 0.62 : 0.52
             ZStack {
-                switch page {
-                case .ask: AskScene(beat: beat, word: String(subject.prefix(typed)), code: code, size: size).transition(scene)
-                case .story: StoryScene(beat: beat, code: code, size: size, lineY: size.height * height).transition(scene)
-                case .news: NewsScene(beat: beat, code: code, size: size).transition(scene)
-                }
                 GoldenThread(shape: Double(page.rawValue), drawn: page == .ask && beat == 0 ? 0.02 : 1)
                     .stroke(Theme.goldFill, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
                     .frame(height: 150)
@@ -172,6 +152,11 @@ private struct TourStage: View {
                     // The line reads in the direction of the language, like the words on it.
                     .environment(\.layoutDirection, .leftToRight)
                     .flipsForRightToLeftLayoutDirection(true)
+                switch page {
+                case .ask: AskScene(beat: beat, word: String(subject.prefix(typed)), code: code, size: size).transition(scene)
+                case .story: StoryScene(beat: beat, code: code, size: size, lineY: size.height * height).transition(scene)
+                case .news: NewsScene(beat: beat, code: code, size: size).transition(scene)
+                }
             }
         }
         .task(id: "\(page.rawValue)-\(replays)") { await play() }
@@ -253,9 +238,9 @@ private struct AskScene: View {
                 .minimumScaleFactor(0.6)
                 .contentTransition(.interpolate)
                 .frame(width: size.width - 48, height: 50, alignment: .bottomLeading)
-                .shifted(x: 24, y: size.height * 0.3 - 60)
+                .offset(x: 24, y: size.height * 0.3 - 60)
             sources
-            page.shifted(x: 24, y: size.height * 0.3 + 26)
+            page.offset(x: 24, y: size.height * 0.3 + 26)
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
     }
@@ -274,7 +259,7 @@ private struct AskScene: View {
                     .rotationEffect(.degrees(beat < 3 ? [-7, 5, -3][index] : 0))
                     .scaleEffect(beat < 2 ? 0.4 : beat == 2 ? 1 : 0.5)
                     .opacity(beat == 2 ? 1 : 0)
-                    .shifted(x: beat < 3 ? size.width * names[index].1 : 0, y: beat < 3 ? size.height * names[index].2 : size.height * 0.1)
+                    .offset(x: beat < 3 ? size.width * names[index].1 : 0, y: beat < 3 ? size.height * names[index].2 : size.height * 0.1)
                     .animation(Motion.stagger(index * 2), value: beat)
             }
         }
@@ -298,7 +283,7 @@ private struct AskScene: View {
                     Capsule()
                         .fill(.white.opacity(index == 0 ? 0.95 : 0.6))
                         .frame(width: (size.width - 100) * widths[index], height: 9)
-                    Text((index % 3) + 1, format: .number)
+                    Text(verbatim: "\((index % 3) + 1)")
                         .font(.caption.weight(.heavy))
                         .foregroundStyle(Theme.goldFill)
                 }
@@ -332,7 +317,7 @@ private struct StoryScene: View {
                 .font(.title.weight(.heavy))
                 .lineLimit(2)
                 .frame(width: size.width - 48, alignment: .topLeading)
-                .shifted(x: 24, y: size.height * 0.08)
+                .offset(x: 24, y: size.height * 0.08)
                 .opacity(beat >= 1 ? 1 : 0)
             ForEach(Self.stops.indices, id: \.self) { index in
                 stop(index)
@@ -349,7 +334,7 @@ private struct StoryScene: View {
                 .frame(width: size.width * 0.58, alignment: .leading)
                 .background(Theme.surface, in: .rect(cornerRadius: 18, style: .continuous))
                 .frame(width: size.width - 48, alignment: .trailing)
-                .shifted(x: 24, y: lineY + 22)
+                .offset(x: 24, y: lineY + 48)
                 .transition(.scale(scale: 0.7, anchor: .topTrailing).combined(with: .opacity))
             }
         }
@@ -376,11 +361,11 @@ private struct StoryScene: View {
             .foregroundStyle(isLast ? Theme.goldFill : .white)
             .fixedSize()
             // The last word stays inside the screen.
-            .shifted(x: isLast ? -14 : index == 0 ? 10 : 0, y: -28)
+            .offset(x: isLast ? -14 : index == 0 ? 10 : 0, y: -28)
             .opacity(isLit ? 1 : 0)
         }
         .frame(width: 80, height: 80)
-        .shifted(x: x - 40, y: y - 40)
+        .offset(x: x - 40, y: y - 40)
         .animation(Motion.playful, value: isLit)
     }
 }
@@ -429,7 +414,7 @@ private struct NewsScene: View {
             Capsule()
                 .fill(.white)
                 .frame(width: 4, height: 128)
-                .shifted(x: 24 + (size.width - 52) * progress, y: size.height * 0.52 - 64)
+                .offset(x: 24 + (size.width - 52) * progress, y: size.height * 0.52 - 64)
                 .opacity(beat >= 2 ? 1 : 0)
                 .animation(.linear(duration: 0.85), value: progress)
         }

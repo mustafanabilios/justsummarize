@@ -381,7 +381,11 @@ struct BriefScreen: View {
     /// "2026-12-29" in the reader's own style; anything looser ("May 2014") as it is.
     static func readable(_ date: String) -> String {
         guard let value = try? Date(date, strategy: .iso8601.year().month().day()) else { return date }
-        return value.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: .gmt))
+        // The same calendar and digits as the years beside it, whatever the iPhone's region uses.
+        var locale = Locale.Components(locale: .current)
+        locale.numberingSystem = .latn
+        return value.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: Locale(components: locale),
+                                                calendar: Calendar(identifier: .gregorian), timeZone: .gmt))
     }
 
     // MARK: Actions
@@ -548,7 +552,7 @@ private struct BriefSources: View {
         if let url = URL(string: source.url) {
             Link(destination: url) {
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Text(number, format: .number)
+                    Text(verbatim: "\(number)")
                         .font(.footnote.weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(Theme.accent)
