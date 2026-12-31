@@ -96,7 +96,7 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["brief.depth.full"].waitAndTap()
         // Just far enough for the sections to start under the bar.
         let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
-        middle.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)),
+        middle.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)),
                      withVelocity: .slow, thenHoldForDuration: 0.3)
         snap(app, "\(language)-11-brief-exam")
 
