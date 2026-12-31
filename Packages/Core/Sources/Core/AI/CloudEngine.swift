@@ -27,6 +27,39 @@ public struct CloudClient: Sendable {
         return try await send(URLRequest(url: url))
     }
 
+    /// An answer that comes line by line, one JSON value each, as the server writes it.
+    public func lines<Body: Encodable & Sendable, Line: Decodable & Sendable>(_ path: String, body: Body, as type: Line.Type,
+                                                                             each: @Sendable (Line) async throws -> Void) async throws {
+        var request = URLRequest(url: baseURL.appending(path: path))
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONEncoder().encode(body)
+        do {
+            let (bytes, response) = try await session.bytes(for: request)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            let decoder = JSONDecoder()
+            guard (200..<300).contains(status) else {
+                var text = ""
+                for try await line in bytes.lines { text += line }
+                throw CloudErrorMapper.map(status: status, code: (try? decoder.decode(CloudErrorBody.self, from: Data(text.utf8)))?.error)
+            }
+            for try await line in bytes.lines where !line.isEmpty {
+                guard let value = try? decoder.decode(Line.self, from: Data(line.utf8)) else { throw AppError.serverUnavailable }
+                try await each(value)
+            }
+        } catch let error as URLError {
+            throw try Self.translated(error)
+        }
+    }
+
+    private static func translated(_ error: URLError) throws -> AppError {
+        switch error.code {
+        case .cancelled: throw CancellationError()
+        case .notConnectedToInternet, .dataNotAllowed: .offline
+        default: .network
+        }
+    }
+
     /// The body as it comes, for audio.
     public func data(_ path: String, query: [URLQueryItem]) async throws -> Data {
         try await load(URLRequest(url: baseURL.appending(path: path).appending(queryItems: query)))
@@ -47,11 +80,7 @@ public struct CloudClient: Sendable {
         do {
             (data, response) = try await session.data(for: request)
         } catch let error as URLError {
-            switch error.code {
-            case .cancelled: throw CancellationError()
-            case .notConnectedToInternet, .dataNotAllowed: throw AppError.offline
-            default: throw AppError.network
-            }
+            throw try Self.translated(error)
         }
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else {

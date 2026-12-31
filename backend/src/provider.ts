@@ -11,6 +11,8 @@ export interface Provider {
   /** The service that answered last, for the label people see. */
   used?: string;
   generate(prompt: Prompt, schema: object, maxTokens: number): Promise<unknown>;
+  /** The same answer, with its text so far as it is written. Not every service can. */
+  stream?(prompt: Prompt, schema: object, maxTokens: number, onText: (soFar: string) => void, signal?: AbortSignal): Promise<unknown>;
 }
 
 function parseJSON(text: unknown): unknown {
@@ -51,24 +53,71 @@ function gemini(env: Env, modelName?: string): Provider {
   const key = env.GEMINI_API_KEY;
   if (!key) throw new ApiError(500, "not_configured");
   const model = modelName || env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const base = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}`;
+  const body = (prompt: Prompt, schema: object, maxTokens: number) => ({
+    systemInstruction: { parts: [{ text: prompt.system }] },
+    contents: [{ role: "user", parts: [{ text: prompt.user }] }],
+    generationConfig: {
+      responseMimeType: "application/json",
+      responseJsonSchema: schema,
+      // The small model answers at once; the better ones may think first, which counts as output.
+      ...(/lite/.test(model) ? { maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: "minimal" } } : { maxOutputTokens: maxTokens * 3 }),
+    },
+  });
+  const written = (data: any): string => {
+    const parts: { text?: string; thought?: boolean }[] = data?.candidates?.[0]?.content?.parts ?? [];
+    return parts.filter((p) => !p.thought).map((p) => p.text ?? "").join("");
+  };
   return {
     async generate(prompt, schema, maxTokens) {
-      const data = await call(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-        { "x-goog-api-key": key },
-        {
-          systemInstruction: { parts: [{ text: prompt.system }] },
-          contents: [{ role: "user", parts: [{ text: prompt.user }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseJsonSchema: schema,
-            // The small model answers at once; the better ones may think first, which counts as output.
-            ...(/lite/.test(model) ? { maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: "minimal" } } : { maxOutputTokens: maxTokens * 3 }),
-          },
-        },
-      );
-      const parts: { text?: string; thought?: boolean }[] = data?.candidates?.[0]?.content?.parts ?? [];
-      return parseJSON(parts.filter((p) => !p.thought).map((p) => p.text ?? "").join(""));
+      return parseJSON(written(await call(`${base}:generateContent`, { "x-goog-api-key": key }, body(prompt, schema, maxTokens))));
+    },
+    async stream(prompt, schema, maxTokens, onText, signal) {
+      const limit = AbortSignal.timeout(110_000);
+      let response: Response;
+      try {
+        response = await fetch(`${base}:streamGenerateContent?alt=sse`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify(body(prompt, schema, maxTokens)),
+          signal: signal ? AbortSignal.any([signal, limit]) : limit,
+        });
+      } catch {
+        throw new ApiError(502, "provider_unreachable");
+      }
+      if (!response.ok || !response.body) {
+        console.log(`provider status ${response.status}`);
+        throw new ApiError(response.status === 429 ? 429 : 502, response.status === 429 ? "rate_limited" : "provider_error");
+      }
+      let answer = "";
+      let rest = "";
+      const read = (line: string) => {
+        if (!line.startsWith("data:")) return;
+        let piece = "";
+        try {
+          piece = written(JSON.parse(line.slice(5)));
+        } catch {
+          return;
+        }
+        if (!piece) return;
+        answer += piece;
+        onText(answer);
+      };
+      try {
+        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          rest += value;
+          const lines = rest.split(/\r?\n/);
+          rest = lines.pop() ?? "";
+          lines.forEach(read);
+        }
+        read(rest);
+      } catch {
+        throw new ApiError(502, "provider_unreachable");
+      }
+      return parseJSON(answer);
     },
   };
 }
@@ -224,5 +273,55 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
       }
     },
   };
+  if (best) {
+    // The first model to put words down keeps the page; the others stop. A model gets time to think
+    // before the next one joins it, and the small one joins last.
+    result.stream = (prompt, schema, maxTokens, onText) => new Promise((resolve, reject) => {
+      const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : [25_000, 25_000];
+      const stops = chain.map(() => new AbortController());
+      let next = 0;
+      let running = 0;
+      let leader = -1;
+      let done = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const start = () => {
+        if (timer) clearTimeout(timer);
+        const index = next++;
+        const current = chain[index];
+        if (!current) return;
+        running++;
+        if (next < chain.length) timer = setTimeout(start, waits[Math.min(index, waits.length - 1)]);
+        current.provider.stream!(prompt, schema, maxTokens, (soFar) => {
+          if (done || (leader >= 0 && leader !== index)) return;
+          if (leader < 0) {
+            leader = index;
+            if (timer) clearTimeout(timer);
+            stops.forEach((s, i) => { if (i !== index) s.abort(); });
+          }
+          onText(soFar);
+        }, stops[index]!.signal).then((value) => {
+          if (done || (leader >= 0 && leader !== index)) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          result.used = current.name;
+          resolve(value);
+        }, (error) => {
+          running--;
+          if (done || (leader >= 0 && leader !== index)) return;
+          console.log(`next after ${current.name}`);
+          leader = -1;
+          if (next < chain.length) start();
+          else if (running === 0) reserve(error);
+        });
+      };
+      const reserve = (error: unknown) => {
+        done = true;
+        if (!reserveWriter) return reject(error);
+        result.used = "Cloudflare";
+        reserveWriter.generate(prompt, schema, maxTokens).then(resolve, reject);
+      };
+      start();
+    });
+  }
   return result;
 }

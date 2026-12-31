@@ -6,16 +6,18 @@ import UIKit
 
 struct SummaryLoader: View {
     let id: UUID
+    @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
 
     var body: some View {
-        if let summary = SummaryStore.find(id, in: context) {
-            // A brief synced from another iPhone has no archive here and opens as a plain summary.
-            if summary.kind == .topic, let brief = BriefArchive.brief(for: id) {
-                BriefScreen(summary: summary, brief: brief)
-            } else {
-                SummaryScreen(summary: summary)
-            }
+        let summary = SummaryStore.find(id, in: context)
+        let job = model.briefJob?.id == id ? model.briefJob : nil
+        // One view for a brief being written and the same brief once saved, so the page stays as it is.
+        // A brief synced from another iPhone has no archive here and opens as a plain summary.
+        if let brief = summary == nil ? job?.draft : BriefArchive.brief(for: id) {
+            BriefScreen(id: id, summary: summary, brief: brief, job: job)
+        } else if let summary {
+            SummaryScreen(summary: summary)
         } else {
             ContentUnavailableView("This summary no longer exists.", systemImage: "trash")
         }

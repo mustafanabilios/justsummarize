@@ -10,6 +10,9 @@
 - **Today's news**: a bulletin of the last 24 hours for five fields or any country, at most five minutes, free. It is
   read by a studio voice where that is available and by the iPhone's best voice elsewhere, with a transcript, sources,
   lock-screen controls and an optional daily reminder.
+- A brief opens on its first lines while the rest is written, with every line already checked. The news starts after its
+  opening stories while the rest is recorded, and the bulletins people listen to are made each morning before they ask.
+- A three-page tour of Briefs and news, once after What's New (or with the first visit to Briefs), and again from You.
 - Home recognises a few words that aren't a link as a subject, and offers a brief instead of an error.
 
 ### Changed

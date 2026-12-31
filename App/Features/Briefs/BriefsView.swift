@@ -40,7 +40,7 @@ struct BriefsView: View {
                 VStack(alignment: .leading, spacing: 26) {
                     ask.entrance(0)
                     if let job = model.briefJob {
-                        BriefJobCard(job: job, retry: job.start) {
+                        BriefJobCard(job: job, open: { model.briefsPath = [job.id] }, retry: job.start) {
                             withAnimation(Motion.bouncy) { model.dismissBriefJob() }
                         }
                         .transition(reduceMotion ? .opacity : .scale(scale: 0.94, anchor: .top).combined(with: .opacity))
@@ -172,6 +172,7 @@ struct BriefsView: View {
                 Label("Story in the news", systemImage: "clock.arrow.trianglehead.counterclockwise.rotate.90").tag(BriefKind.story)
             }
             LanguagePicker()
+            Button("How it works", systemImage: "questionmark.circle") { model.showsTour = true }
         } label: {
             Image(systemName: "slider.horizontal.3")
                 .font(.footnote.weight(.bold))
@@ -256,6 +257,7 @@ struct LanguagePicker: View {
 /// A brief on its way. The rest of the page stays free: there is news to hear meanwhile.
 private struct BriefJobCard: View {
     let job: BriefJob
+    let open: () -> Void
     let retry: () -> Void
     let close: () -> Void
 
@@ -283,7 +285,26 @@ private struct BriefJobCard: View {
             }
             switch job.phase {
             case .writing:
-                SkeletonBlock(lines: 3, isFramed: false)
+                if job.draft != nil {
+                    Button("Read what’s ready", action: open)
+                        .buttonStyle(PrimaryButtonStyle(fillsWidth: false))
+                } else if job.reading.isEmpty {
+                    SkeletonBlock(lines: 3, isFramed: false)
+                } else {
+                    // What is really being read, by name.
+                    FlowLayout(spacing: 6) {
+                        ForEach(Array(job.reading.enumerated()), id: \.offset) { index, source in
+                            Text(verbatim: source.publisher)
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(1)
+                                .foregroundStyle(Theme.accent)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(Theme.accentSoft, in: .capsule)
+                                .entrance(index)
+                        }
+                    }
+                }
             case .failed:
                 Button("Try again", action: retry)
                     .buttonStyle(PrimaryButtonStyle(fillsWidth: false))
@@ -301,7 +322,8 @@ private struct BriefJobCard: View {
         case .writing:
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 ProgressView().controlSize(.small)
-                Text("Reading open sources and writing. This takes about a minute, and you can use the app meanwhile.")
+                Text(job.reading.isEmpty ? "Finding open sources. The brief opens as soon as its first lines are written."
+                                         : "Reading these sources. The brief opens as soon as its first lines are written.")
             }
         case .failed(let error):
             VStack(alignment: .leading, spacing: 2) {

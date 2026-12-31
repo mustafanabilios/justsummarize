@@ -25,6 +25,25 @@ public enum BriefSamples {
             language: language)
     }
 
+    /// A story from its beginning to its newest event.
+    public static func story(language: String) -> Brief {
+        let code = NewsEdition.language(for: language)
+        let t = { row($0, code) }
+        let line = { (key: String, sources: [Int]) in BriefLine(text: t(key), sources: sources) }
+        return Brief(
+            kind: .story, title: t("m0"), takeaway: t("mt"),
+            quick: [line("mq1", [1]), line("mq2", [2]), line("mq3", [1, 3])],
+            timeline: (1...6).map { BriefLine(text: t("m\($0)"), sources: [$0 < 5 ? 1 : 3], date: t("m\($0)d")) },
+            latest: [BriefLine(text: t("m7"), sources: [3], date: "2024-06-25")],
+            sources: [BriefSource(title: "Moon landing", url: "https://en.wikipedia.org/wiki/Moon_landing", publisher: "Wikipedia"),
+                      BriefSource(title: "Lunar water", url: "https://en.wikipedia.org/wiki/Lunar_water", publisher: "Wikipedia"),
+                      BriefSource(title: "Chang'e 6", url: "https://en.wikipedia.org/wiki/Chang%27e_6", publisher: "Wikipedia")],
+            language: language)
+    }
+
+    /// A word or title from the samples, for the tour's drawings.
+    public static func text(_ key: String, language: String) -> String { row(key, NewsEdition.language(for: language)) }
+
     public static func edition(language: String, field: NewsField) -> NewsEdition {
         let code = NewsEdition.language(for: language)
         let t = { row($0, code) }
@@ -234,6 +253,150 @@ public enum BriefSamples {
             "La Lune ralentit un peu la rotation de la Terre : chaque siècle, le jour gagne environ deux millièmes de seconde. Seuls les gardiens de l’heure le remarqueront.",
             "Der Mond bremst die Erde ein wenig, pro Jahrhundert wächst der Tag um etwa zwei Tausendstel Sekunden. Merken werden es nur die Hüter der Weltzeit.",
             "A Lua freia um pouco a rotação da Terra e, a cada século, o dia cresce cerca de dois milésimos de segundo. Só notará quem cuida dos relógios do mundo.",
+        ],
+        "m0": [
+            "Exploring the Moon",
+            "استكشاف القمر",
+            "La exploración de la Luna",
+            "L’exploration de la Lune",
+            "Die Erkundung des Mondes",
+            "A exploração da Lua",
+        ],
+        "mt": [
+            "Sixty years after the first landing, the race has moved to the Moon’s south pole and far side.",
+            "بعد ستين عامًا على أول هبوط، انتقل السباق إلى القطب الجنوبي للقمر وجانبه البعيد.",
+            "Sesenta años después del primer alunizaje, la carrera se ha movido al polo sur y a la cara oculta.",
+            "Soixante ans après le premier alunissage, la course se joue au pôle Sud et sur la face cachée.",
+            "Sechzig Jahre nach der ersten Landung zielt das Rennen auf den Südpol und die Rückseite des Mondes.",
+            "Sessenta anos após o primeiro pouso, a corrida mira o polo sul e o lado oculto da Lua.",
+        ],
+        "mq1": [
+            "Twelve people have walked on the Moon, all between 1969 and 1972.",
+            "سار على القمر 12 إنسانًا، كلهم بين 1969 و1972.",
+            "Doce personas han caminado en la Luna, todas entre 1969 y 1972.",
+            "Douze personnes ont marché sur la Lune, toutes entre 1969 et 1972.",
+            "Zwölf Menschen waren auf dem Mond, alle zwischen 1969 und 1972.",
+            "Doze pessoas caminharam na Lua, todas entre 1969 e 1972.",
+        ],
+        "mq2": [
+            "The south pole matters because its shadowed craters hold water ice.",
+            "تأتي أهمية القطب الجنوبي من جليد الماء في فوهاته المظللة.",
+            "El polo sur importa porque sus cráteres en sombra guardan hielo de agua.",
+            "Le pôle Sud compte car ses cratères à l’ombre renferment de la glace d’eau.",
+            "Der Südpol zählt, weil seine schattigen Krater Wassereis bergen.",
+            "O polo sul importa porque suas crateras sombreadas guardam gelo de água.",
+        ],
+        "mq3": [
+            "Five countries have made soft landings: the Soviet Union, the United States, China, India and Japan.",
+            "خمس دول هبطت بسلام: الاتحاد السوفييتي والولايات المتحدة والصين والهند واليابان.",
+            "Cinco países han alunizado con suavidad: la Unión Soviética, Estados Unidos, China, India y Japón.",
+            "Cinq pays s’y sont posés en douceur : l’Union soviétique, les États-Unis, la Chine, l’Inde et le Japon.",
+            "Fünf Länder landeten weich: die Sowjetunion, die USA, China, Indien und Japan.",
+            "Cinco países pousaram suavemente: União Soviética, Estados Unidos, China, Índia e Japão.",
+        ],
+        "m1d": [
+            "1959",
+            "1959",
+            "1959",
+            "1959",
+            "1959",
+            "1959",
+        ],
+        "m2d": [
+            "1966",
+            "1966",
+            "1966",
+            "1966",
+            "1966",
+            "1966",
+        ],
+        "m3d": [
+            "1969",
+            "1969",
+            "1969",
+            "1969",
+            "1969",
+            "1969",
+        ],
+        "m4d": [
+            "1972",
+            "1972",
+            "1972",
+            "1972",
+            "1972",
+            "1972",
+        ],
+        "m5d": [
+            "2019",
+            "2019",
+            "2019",
+            "2019",
+            "2019",
+            "2019",
+        ],
+        "m6d": [
+            "2023",
+            "2023",
+            "2023",
+            "2023",
+            "2023",
+            "2023",
+        ],
+        "m1": [
+            "Luna 2 becomes the first spacecraft to reach the Moon.",
+            "«لونا 2» أول مركبة تصل إلى القمر.",
+            "Luna 2 es la primera nave en llegar a la Luna.",
+            "Luna 2 est le premier engin à atteindre la Lune.",
+            "Luna 2 erreicht als erste Sonde den Mond.",
+            "A Luna 2 é a primeira nave a chegar à Lua.",
+        ],
+        "m2": [
+            "Luna 9 makes the first soft landing.",
+            "«لونا 9» تنفّذ أول هبوط سلس.",
+            "Luna 9 logra el primer alunizaje suave.",
+            "Luna 9 réussit le premier atterrissage en douceur.",
+            "Luna 9 gelingt die erste weiche Landung.",
+            "A Luna 9 faz o primeiro pouso suave.",
+        ],
+        "m3": [
+            "Apollo 11: Neil Armstrong and Buzz Aldrin walk on the surface.",
+            "«أبولو 11»: نيل أرمسترونغ وباز ألدرين يسيران على السطح.",
+            "Apolo 11: Neil Armstrong y Buzz Aldrin caminan por la superficie.",
+            "Apollo 11 : Neil Armstrong et Buzz Aldrin marchent sur le sol.",
+            "Apollo 11: Neil Armstrong und Buzz Aldrin betreten die Oberfläche.",
+            "Apollo 11: Neil Armstrong e Buzz Aldrin caminham na superfície.",
+        ],
+        "m4": [
+            "Apollo 17 brings the last crewed landing.",
+            "«أبولو 17» آخر هبوط مأهول.",
+            "Apolo 17, el último alunizaje tripulado.",
+            "Apollo 17, le dernier alunissage habité.",
+            "Apollo 17 ist die letzte bemannte Landung.",
+            "Apollo 17 é o último pouso tripulado.",
+        ],
+        "m5": [
+            "Chang’e 4 lands on the far side, a first.",
+            "«تشانغ آه 4» تهبط على الجانب البعيد لأول مرة.",
+            "Chang’e 4 aluniza en la cara oculta, por primera vez.",
+            "Chang’e 4 se pose sur la face cachée, une première.",
+            "Chang’e 4 landet als Erste auf der Rückseite.",
+            "A Chang’e 4 pousa no lado oculto, algo inédito.",
+        ],
+        "m6": [
+            "Chandrayaan-3 lands near the south pole.",
+            "«تشاندرايان 3» تهبط قرب القطب الجنوبي.",
+            "Chandrayaan-3 aluniza cerca del polo sur.",
+            "Chandrayaan-3 se pose près du pôle Sud.",
+            "Chandrayaan-3 landet nahe dem Südpol.",
+            "A Chandrayaan-3 pousa perto do polo sul.",
+        ],
+        "m7": [
+            "Chang’e 6 returns with the first samples from the far side.",
+            "«تشانغ آه 6» تعود بأول عينات من الجانب البعيد.",
+            "Chang’e 6 regresa con las primeras muestras de la cara oculta.",
+            "Chang’e 6 rapporte les premiers échantillons de la face cachée.",
+            "Chang’e 6 bringt die ersten Proben von der Rückseite zurück.",
+            "A Chang’e 6 volta com as primeiras amostras do lado oculto.",
         ],
         "nc": [
             "That is the briefing.",

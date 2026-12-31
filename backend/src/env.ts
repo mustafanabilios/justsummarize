@@ -12,6 +12,8 @@ export interface Env {
   GEMINI_TTS_MODEL?: string;
   /** The part of Workers AI's free allowance (10,000 neurons a day) that briefs and news may use. */
   PUBLIC_NEURONS_DAILY?: string;
+  /** How many bulletins are made each morning before anyone asks. */
+  WARM_UP?: string;
   BRIEF_DAILY?: string;
   BRIEFS_ENABLED?: string;
   PROVIDER?: string;

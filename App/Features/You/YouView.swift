@@ -104,6 +104,7 @@ struct YouView: View {
                     }
                     if let storeURL { ShareLink("Share the app", item: storeURL) }
                     if !WhatsNew.notes(for: AppConfig.appVersion).isEmpty {
+                        Button("How Briefs and news work") { model.showsTour = true }
                         Button("What’s New") {
                             whatsNew = WhatsNewPage(version: AppConfig.appVersion, notes: WhatsNew.notes(for: AppConfig.appVersion))
                         }

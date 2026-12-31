@@ -19,6 +19,20 @@ public struct Reading: Sendable, Equatable {
     }
 }
 
+/// A newsreader's recording in one or two parts. The first is here; the second may still be on its way.
+public struct Recording: Sendable {
+    /// Which `Reading` segments each part holds.
+    public var parts: [Range<Int>]
+    public var opening: URL
+    public var rest: Task<URL?, Never>?
+
+    public init(parts: [Range<Int>], opening: URL, rest: Task<URL?, Never>? = nil) {
+        self.parts = parts
+        self.opening = opening
+        self.rest = rest
+    }
+}
+
 /// Plays a recording, or reads the same words in the iPhone's best voice when there is none.
 ///
 /// Nothing polls: the player reports when a part begins, and the playhead is one linear animation
@@ -39,9 +53,21 @@ public final class ReadingPlayer: NSObject {
 
     public static let rates: [Double] = [1, 1.25, 1.5]
 
+    /// Between two parts of a recording, when the second isn't here yet.
+    public private(set) var isWaiting = false
+
     @ObservationIgnored private var player: AVPlayer?
+    @ObservationIgnored private var recording: Recording?
+    @ObservationIgnored private var files: [Int: URL] = [:]
+    /// The second part isn't coming.
+    @ObservationIgnored private var isRestMissing = false
+    @ObservationIgnored private var part = 0
+    /// Counts starts, so that a quick second tap wins over the first.
+    @ObservationIgnored private var starts = 0
+    /// Length of the part being played, in seconds.
     @ObservationIgnored private var duration = 0.0
     @ObservationIgnored private var boundaryObserver: Any?
+    @ObservationIgnored private var endToken: (any NSObjectProtocol)?
     @ObservationIgnored private var tokens: [any NSObjectProtocol] = []
     @ObservationIgnored private let synthesizer = AVSpeechSynthesizer()
     @ObservationIgnored private var utterances: [AVSpeechUtterance] = []
@@ -64,25 +90,39 @@ public final class ReadingPlayer: NSObject {
 
     // MARK: Transport
 
-    /// - Parameter recording: the MP3, or `nil` for the iPhone's voice.
-    public func play(_ reading: Reading, recording: URL?) async {
+    /// - Parameter recording: the newsreader, or `nil` for the iPhone's voice.
+    public func play(_ reading: Reading, recording: Recording?) async {
         stop()
         self.reading = reading
         segment = 0
         playhead = 0
         activate()
-        if let recording {
-            let asset = AVURLAsset(url: recording)
-            let seconds = (try? await asset.load(.duration))?.seconds ?? 0
-            guard self.reading == reading else { return }
-            if seconds.isFinite, seconds > 1 {
-                startRecording(asset, seconds: seconds)
-                return
+        state = .playing
+        guard let recording else {
+            speakInstead(from: 0)
+            return
+        }
+        self.recording = recording
+        files = [0: recording.opening]
+        isRestMissing = false
+        isStudio = true
+        observeSession()
+        if let rest = recording.rest {
+            Task { [weak self] in
+                let file = await rest.value
+                self?.arrived(file, for: reading)
             }
         }
+        await start(part: 0, at: 0)
+    }
+
+    private func speakInstead(from index: Int) {
+        removePlayer()
+        starts += 1
+        recording = nil
+        isWaiting = false
         isStudio = false
-        state = .playing
-        speak(from: 0)
+        speak(from: index)
     }
 
     public func toggle() {
@@ -110,6 +150,10 @@ public final class ReadingPlayer: NSObject {
         activate()
         state = .playing
         if isStudio {
+            if isWaiting, isRestMissing {
+                speakInstead(from: segment)
+                return
+            }
             player?.playImmediately(atRate: Float(rate))
         } else {
             synthesizer.continueSpeaking()
@@ -119,12 +163,14 @@ public final class ReadingPlayer: NSObject {
     }
 
     public func stop() {
-        if let boundaryObserver { player?.removeTimeObserver(boundaryObserver) }
-        boundaryObserver = nil
+        removePlayer()
+        starts += 1
         tokens.forEach(NotificationCenter.default.removeObserver)
         tokens = []
-        player?.pause()
-        player = nil
+        recording?.rest?.cancel()
+        recording = nil
+        files = [:]
+        isWaiting = false
         utterances = []
         synthesizer.stopSpeaking(at: .immediate)
         guard state != .idle else { return }
@@ -166,42 +212,122 @@ public final class ReadingPlayer: NSObject {
 
     private func go(toSegment index: Int) {
         guard let reading, reading.timeline.segments.indices.contains(index) else { return }
-        segment = index
-        let start = reading.timeline.segments[index].start
-        if isStudio {
-            player?.seek(to: CMTime(seconds: start * duration, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
-            settle(at: start)
-            if state == .playing { run(from: start) }
-        } else {
+        guard isStudio, let recording else {
+            segment = index
             state = .playing
             speak(from: index)
+            updateNowPlaying()
+            return
         }
+        let target = recording.parts.firstIndex { $0.contains(index) } ?? 0
+        guard target == part, let player, !isWaiting else {
+            Task { await start(part: target, at: index) }
+            return
+        }
+        segment = index
+        let from = reading.timeline.segments[index].start
+        player.seek(to: CMTime(seconds: seconds(at: from), preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
+        settle(at: from)
+        if state == .playing { run(from: from) }
         updateNowPlaying()
     }
 
     // MARK: The recording
 
-    private func startRecording(_ asset: AVURLAsset, seconds: Double) {
-        guard let reading else { return }
+    /// The stretch of the whole reading that a part covers, from 0 to 1.
+    private var span: (from: Double, to: Double) {
+        guard let reading, let recording, recording.parts.indices.contains(part) else { return (0, 1) }
+        let segments = reading.timeline.segments
+        let range = recording.parts[part]
+        return (segments[range.lowerBound].start, segments[range.upperBound - 1].end)
+    }
+
+    /// Where a point of the whole reading is within the part being played.
+    private func seconds(at fraction: Double) -> Double {
+        let span = span
+        return max(0, (fraction - span.from) / max(span.to - span.from, 0.0001)) * duration
+    }
+
+    private func start(part index: Int, at first: Int) async {
+        guard let reading, let recording, recording.parts.indices.contains(index) else { return }
+        removePlayer()
+        starts += 1
+        let mine = starts
+        part = index
+        segment = first
+        settle(at: reading.timeline.segments[first].start)
+        guard let file = files[index] else {
+            // It arrives in a moment, or the iPhone's voice takes over.
+            if isRestMissing, state == .playing {
+                speakInstead(from: first)
+                return
+            }
+            isWaiting = true
+            updateNowPlaying()
+            return
+        }
+        isWaiting = false
+        let asset = AVURLAsset(url: file)
+        let length = (try? await asset.load(.duration))?.seconds ?? 0
+        guard self.reading == reading, isStudio, starts == mine else { return }
+        guard length.isFinite, length > 1 else {
+            speakInstead(from: first)
+            return
+        }
+        duration = length
         let item = AVPlayerItem(asset: asset)
         item.audioTimePitchAlgorithm = .timeDomain
         let player = AVPlayer(playerItem: item)
         self.player = player
-        duration = seconds
-        isStudio = true
-        state = .playing
-        let starts = reading.timeline.segments.map { NSValue(time: CMTime(seconds: max($0.start * seconds, 0.05), preferredTimescale: 600)) }
-        boundaryObserver = player.addBoundaryTimeObserver(forTimes: starts, queue: .main) { [weak self] in
+        let times = recording.parts[index].map { NSValue(time: CMTime(seconds: max(seconds(at: reading.timeline.segments[$0].start), 0.05), preferredTimescale: 600)) }
+        boundaryObserver = player.addBoundaryTimeObserver(forTimes: times, queue: .main) { [weak self] in
             MainActor.assumeIsolated { self?.reachedBoundary() }
         }
-        let center = NotificationCenter.default
-        tokens.append(center.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.stop() }
-        })
-        observeSession()
-        player.playImmediately(atRate: Float(rate))
-        run()
+        endToken = NotificationCenter.default.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.finishedPart() }
+        }
+        if first > recording.parts[index].lowerBound {
+            await player.seek(to: CMTime(seconds: seconds(at: reading.timeline.segments[first].start), preferredTimescale: 600),
+                              toleranceBefore: .zero, toleranceAfter: .zero)
+            guard starts == mine else { return }
+        }
+        if state == .playing {
+            player.playImmediately(atRate: Float(rate))
+            run()
+        }
         updateNowPlaying()
+    }
+
+    private func finishedPart() {
+        guard let recording, part + 1 < recording.parts.count else {
+            stop()
+            return
+        }
+        let next = part + 1
+        Task { await start(part: next, at: recording.parts[next].lowerBound) }
+    }
+
+    /// The second part is here, or isn't coming.
+    private func arrived(_ file: URL?, for reading: Reading) {
+        guard self.reading == reading, isStudio, recording != nil else { return }
+        files[1] = file
+        isRestMissing = file == nil
+        guard isWaiting else { return }
+        if file != nil {
+            let first = segment
+            Task { await start(part: 1, at: first) }
+        } else if state == .playing {
+            speakInstead(from: segment)
+        }
+    }
+
+    private func removePlayer() {
+        if let boundaryObserver { player?.removeTimeObserver(boundaryObserver) }
+        boundaryObserver = nil
+        if let endToken { NotificationCenter.default.removeObserver(endToken) }
+        endToken = nil
+        player?.pause()
+        player = nil
     }
 
     private func reachedBoundary() {
@@ -260,8 +386,9 @@ public final class ReadingPlayer: NSObject {
     private var position: Double {
         guard let reading, reading.timeline.segments.indices.contains(segment) else { return 0 }
         if isStudio {
-            guard duration > 0, let player else { return 0 }
-            return min(max(player.currentTime().seconds / duration, 0), 1)
+            guard duration > 0, let player else { return reading.timeline.segments[segment].start }
+            let span = span
+            return min(max(span.from + (span.to - span.from) * player.currentTime().seconds / duration, 0), 1)
         }
         let part = reading.timeline.segments[segment]
         return part.start + (part.end - part.start) * spoken
@@ -280,8 +407,9 @@ public final class ReadingPlayer: NSObject {
         let end: Double
         let seconds: Double
         if isStudio {
-            end = 1
-            seconds = (1 - start) * duration / rate
+            guard player != nil else { return }
+            end = span.to
+            seconds = (duration - self.seconds(at: start)) / rate
         } else {
             guard reading.timeline.segments.indices.contains(segment) else { return }
             let part = reading.timeline.segments[segment]
@@ -346,7 +474,7 @@ public final class ReadingPlayer: NSObject {
         ]
         if isStudio {
             info[MPMediaItemPropertyPlaybackDuration] = duration
-            info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = position * duration
+            info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = seconds(at: position)
         }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
     }

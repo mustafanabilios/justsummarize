@@ -3,7 +3,8 @@ import SwiftData
 import SwiftUI
 import UIKit
 
-/// A finished brief in two depths: the grasp in half a minute, or everything an exam would ask.
+/// A brief in two depths: the grasp in half a minute, or everything an exam would ask. It opens on
+/// the first lines while the rest is being written, and becomes the saved brief in place.
 struct BriefScreen: View {
     enum Depth: String, CaseIterable, Identifiable {
         case quick, full
@@ -22,8 +23,12 @@ struct BriefScreen: View {
         }
     }
 
-    let summary: Summary
+    let id: UUID
+    /// The saved brief, or `nil` while it is still being written.
+    let summary: Summary?
     let brief: Brief
+    /// The writing, while it goes on or if it broke off.
+    var job: BriefJob?
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -37,14 +42,15 @@ struct BriefScreen: View {
     @Namespace private var highlight
 
     private var player: ReadingPlayer { model.news.player }
-    private var readingID: String { summary.id.uuidString }
+    private var readingID: String { id.uuidString }
+    private var language: String { summary?.languageCode ?? job?.language ?? brief.language ?? "en" }
 
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 26) {
                     header.entrance(0)
-                    GoldenLineCard(text: brief.takeaway, language: summary.languageCode).entrance(1)
+                    GoldenLineCard(text: brief.takeaway, language: language).entrance(1)
                     if brief.isHealth { healthNotice }
                     depthSwitch.entrance(2)
                     Group {
@@ -53,8 +59,9 @@ struct BriefScreen: View {
                         case .full: full(proxy)
                         }
                     }
-                    .contentLanguage(summary.languageCode)
+                    .contentLanguage(language)
                     .transition(.opacity)
+                    if let job, summary == nil { WritingStatus(job: job, isOpening: depth == .full && brief.sections.isEmpty && brief.timeline.isEmpty) }
                     footnote
                 }
                 .padding(Theme.spacing)
@@ -66,13 +73,18 @@ struct BriefScreen: View {
             sheet = .sources(Int(url.host() ?? ""))
             return .handled
         })
-        .safeAreaInset(edge: .bottom) { actionBar }
+        .safeAreaInset(edge: .bottom) {
+            // Ask, Flashcards and the rest work on the finished brief.
+            if summary != nil { actionBar.transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity)) }
+        }
+        .animation(reduceMotion ? nil : Motion.bouncy, value: summary != nil)
+        .sensoryFeedback(.success, trigger: summary != nil) { old, new in !old && new }
         .toolbar { toolbar }
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $sheet) { value in
             switch value {
-            case .ask: AskView(summary: summary)
-            case .flashcards: FlashcardsView(summary: summary)
+            case .ask: if let summary { AskView(summary: summary) }
+            case .flashcards: if let summary { FlashcardsView(summary: summary) }
             case .sources(let number):
                 BriefSources(brief: brief, highlighted: number)
                     .presentationDetents([.medium, .large])
@@ -82,7 +94,7 @@ struct BriefScreen: View {
             Button("Delete", role: .destructive) {
                 if player.isCurrent(readingID) { player.stop() }
                 dismiss()
-                SummaryStore.delete(summary, in: context)
+                if let summary { SummaryStore.delete(summary, in: context) }
             }
         }
     }
@@ -95,12 +107,14 @@ struct BriefScreen: View {
                 .font(.largeTitle.weight(.heavy))
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-                .contentLanguage(summary.languageCode)
+                .contentLanguage(language)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("brief.title")
             HStack(spacing: 16) {
-                Text(summary.createdAt, format: .dateTime.day().month().year())
-                    .foregroundStyle(Theme.inkSecondary)
+                if let summary {
+                    Text(summary.createdAt, format: .dateTime.day().month().year())
+                        .foregroundStyle(Theme.inkSecondary)
+                }
                 Button {
                     sheet = .sources(nil)
                 } label: {
@@ -340,7 +354,7 @@ struct BriefScreen: View {
 
     /// The line with its source numbers as small links, and what comes before a colon in bold.
     private func text(_ line: BriefLine) -> AttributedString {
-        let isRightToLeft = OutputLanguages.isRightToLeft(summary.languageCode)
+        let isRightToLeft = OutputLanguages.isRightToLeft(language)
         var out = AttributedString()
         if let colon = line.text.firstIndex(of: ":"), line.text[..<colon].split(separator: " ").count <= 5,
            line.text.index(after: colon) < line.text.endIndex, line.text[line.text.index(after: colon)] == " " {
@@ -415,22 +429,24 @@ struct BriefScreen: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
-            Button {
-                summary.isFavorite.toggle()
-                try? context.save()
-            } label: {
-                Image(systemName: summary.isFavorite ? "heart.fill" : "heart")
-                    .symbolEffect(.bounce.up, value: summary.isFavorite)
-                    .contentTransition(.symbolEffect(.replace))
-                    .foregroundStyle(summary.isFavorite ? Theme.favorite : Theme.inkSecondary)
+            if let summary {
+                Button {
+                    summary.isFavorite.toggle()
+                    try? context.save()
+                } label: {
+                    Image(systemName: summary.isFavorite ? "heart.fill" : "heart")
+                        .symbolEffect(.bounce.up, value: summary.isFavorite)
+                        .contentTransition(.symbolEffect(.replace))
+                        .foregroundStyle(summary.isFavorite ? Theme.favorite : Theme.inkSecondary)
+                }
+                .accessibilityLabel(summary.isFavorite ? "Remove from favorites" : "Add to favorites")
+                Menu {
+                    Button("Delete", systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
+                } label: {
+                    Image(systemName: "ellipsis.circle").foregroundStyle(Theme.inkSecondary)
+                }
+                .accessibilityLabel("More")
             }
-            .accessibilityLabel(summary.isFavorite ? "Remove from favorites" : "Add to favorites")
-            Menu {
-                Button("Delete", systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
-            } label: {
-                Image(systemName: "ellipsis.circle").foregroundStyle(Theme.inkSecondary)
-            }
-            .accessibilityLabel("More")
         }
     }
 
@@ -439,7 +455,7 @@ struct BriefScreen: View {
             player.toggle()
             return
         }
-        let reading = Reading(id: readingID, title: brief.title, language: summary.languageCode, timeline: NewsTimeline(texts: brief.spoken))
+        let reading = Reading(id: readingID, title: brief.title, language: language, timeline: NewsTimeline(texts: brief.spoken))
         Task { await player.play(reading, recording: nil) }
     }
 
@@ -451,6 +467,45 @@ struct BriefScreen: View {
         Task {
             try? await Task.sleep(for: .seconds(1.6))
             withAnimation(Motion.snappy) { didCopy = false }
+        }
+    }
+}
+
+/// The end of a page that is still being written, or that stopped before its end.
+private struct WritingStatus: View {
+    let job: BriefJob
+    /// Nothing of this depth has come yet.
+    let isOpening: Bool
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        switch job.phase {
+        case .writing, .done:
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 10) {
+                    ProgressView().controlSize(.small)
+                    Text(isOpening ? "The full version comes next." : "Still writing. New lines appear here.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.inkSecondary)
+                }
+                SkeletonBlock(lines: 3, isFramed: false)
+            }
+            .accessibilityIdentifier("brief.writing")
+        case .failed(let error):
+            VStack(alignment: .leading, spacing: 10) {
+                Text("The brief stopped before its end.").font(.headline)
+                Text(verbatim: error.message)
+                Text("Nothing was charged.")
+                Button("Try again") {
+                    // Back to the page, where it starts over.
+                    model.briefsPath = []
+                    job.start()
+                }
+                .buttonStyle(PrimaryButtonStyle(fillsWidth: false))
+            }
+            .font(.footnote)
+            .foregroundStyle(Theme.inkSecondary)
+            .card()
         }
     }
 }

@@ -169,6 +169,32 @@ public struct CloudBriefResponse: Codable, Sendable {
     public var brief: Brief
 }
 
+/// One line of a brief that arrives while it is written: first the sources being read, then drafts
+/// that only ever grow, then the finished brief, or what went wrong.
+public struct BriefEvent: Codable, Sendable, Equatable {
+    public struct Reading: Codable, Sendable, Equatable {
+        public var title: String
+        public var publisher: String
+
+        public init(title: String, publisher: String) {
+            self.title = title
+            self.publisher = publisher
+        }
+    }
+
+    public var reading: [Reading]?
+    public var brief: Brief?
+    public var done: Bool?
+    public var error: String?
+
+    public init(reading: [Reading]? = nil, brief: Brief? = nil, done: Bool? = nil, error: String? = nil) {
+        self.reading = reading
+        self.brief = brief
+        self.done = done
+        self.error = error
+    }
+}
+
 public enum BriefTopic {
     public static let maximumLength = 200
 
@@ -233,8 +259,11 @@ public struct NewsEdition: Codable, Sendable, Equatable {
     public var close: String
     /// Whether the server has a newsreader's recording for this edition here.
     public var studio: Bool
+    /// How many stories the first part of the recording holds; the rest is a second part.
+    public var opening: Int?
 
-    public init(id: String, field: NewsField, language: String, title: String, intro: String, stories: [NewsStory], close: String, studio: Bool) {
+    public init(id: String, field: NewsField, language: String, title: String, intro: String, stories: [NewsStory], close: String,
+                studio: Bool, opening: Int? = nil) {
         self.id = id
         self.field = field
         self.language = language
@@ -243,9 +272,18 @@ public struct NewsEdition: Codable, Sendable, Equatable {
         self.stories = stories
         self.close = close
         self.studio = studio
+        self.opening = opening
     }
 
     public static let languages = ["en", "ar", "es", "fr", "de", "pt-BR"]
+
+    /// The parts of its recording, as ranges of `NewsTimeline.segments`.
+    public var recordingParts: [Range<Int>] {
+        let count = NewsTimeline(self).segments.count
+        guard let opening, opening > 0, opening < stories.count else { return [0..<count] }
+        let split = opening + (intro.isEmpty ? 0 : 1)
+        return [0..<split, split..<count]
+    }
 
     /// The day an edition belongs to: a new one starts at three in the morning UTC, as on the server.
     public static func day(_ date: Date = Date()) -> String {

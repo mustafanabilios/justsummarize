@@ -42,10 +42,18 @@ struct MainTabView: View {
             ZStack(alignment: .bottom) {
                 if showsDock {
                     // The page fades out beneath the dock, so the glass stays legible.
-                    LinearGradient(colors: [Theme.background.opacity(0), Theme.background.opacity(0.94)],
-                                   startPoint: .top, endPoint: .bottom)
-                        .frame(height: 112)
-                        .ignoresSafeArea(edges: .bottom)
+                    // It runs to the very edge of the screen: a clear layer takes the whole width and the
+                    // safe area, and the fade hangs from its bottom.
+                    Color.clear
+                        .overlay(alignment: .bottom) {
+                            LinearGradient(stops: [.init(color: Theme.background.opacity(0), location: 0),
+                                                   .init(color: Theme.background.opacity(0.55), location: 0.3),
+                                                   .init(color: Theme.background.opacity(0.96), location: 0.62),
+                                                   .init(color: Theme.background, location: 1)],
+                                           startPoint: .top, endPoint: .bottom)
+                                .frame(height: 146)
+                        }
+                        .ignoresSafeArea(.container, edges: .bottom)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                         .transition(.opacity)
@@ -75,7 +83,12 @@ struct MainTabView: View {
         .onChange(of: model.briefJob?.phase) { _, phase in
             if case .done(let id) = phase { model.finishBrief(id) }
         }
+        // The first lines open the page; the rest is written while it is read.
+        .onChange(of: model.briefJob?.draft != nil) { _, hasDraft in
+            if hasDraft { model.openDraft() }
+        }
         .onChange(of: model.tab) { _, tab in
+            if tab == .briefs { model.offerTour() }
             showsEngineMenu = false
             visited.insert(tab)
             visits[tab, default: 0] += 1

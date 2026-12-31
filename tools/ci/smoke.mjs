@@ -68,14 +68,42 @@ let edition;
 try { edition = JSON.parse(news.body).edition; } catch {}
 report(news.status === 200 && edition?.stories?.length > 1, "news", `${news.status} ${edition?.title ?? news.body.slice(0, 120)} (${edition?.stories?.length ?? 0} stories)`);
 if (edition?.studio) {
-  const audio = await call("v1/news/audio?field=world&lang=en");
+  const started = Date.now();
+  const audio = await call("v1/news/audio?field=world&lang=en&part=1");
+  const seconds = ((Date.now() - started) / 1000).toFixed(1);
   // The app falls back to the device voice, so a refused recording is not fatal.
-  report(audio.status === 200 && audio.type.includes("audio/mpeg"), "news recording", `${audio.status} ${audio.type}, ${audio.body.length} characters ${audio.status === 200 ? "" : audio.body.slice(0, 120)}`, false);
+  report(audio.status === 200 && audio.type.includes("audio/mpeg"), "news recording", `${seconds}s ${audio.status} ${audio.type}, ${audio.body.length} characters ${audio.status === 200 ? "" : audio.body.slice(0, 120)}`, false);
 }
-const brief = await post("v1/brief", { topic: "How tides work", kind: "auto", language: "en", installId });
+// A subject of the day, so that it is written now and not found ready.
+const subjects = ["Volcanic ash", "Photosynthesis", "Plate tectonics", "Vitamin D", "Black holes", "Inflation", "Coral reefs", "The Silk Road", "Antibiotic resistance", "Jet streams", "Migraine", "The Renaissance", "Solar cells", "Tidal power"];
+const topic = subjects[Math.floor(Date.now() / 86_400_000) % subjects.length];
+const began = Date.now();
+const since = () => `${((Date.now() - began) / 1000).toFixed(1)}s`;
+const marks = [];
 let made;
-try { made = JSON.parse(brief.body).brief; } catch {}
-report(brief.status === 200 && made?.sections?.length > 1 && made.sources?.length > 0, "brief", `${brief.status} ${made ? `${made.title}: ${made.sections.length} sections, ${made.sources.length} sources, ${made.engine}` : brief.body.slice(0, 120)}`);
+let problem = "";
+try {
+  const response = await fetch(`${base}/v1/brief/live`, {
+    method: "POST", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(180_000),
+    body: JSON.stringify({ topic, kind: "auto", language: "en", installId }),
+  });
+  if (!response.ok) problem = `${response.status} ${(await response.text()).slice(0, 120)}`;
+  else {
+    let rest = "";
+    for await (const piece of response.body.pipeThrough(new TextDecoderStream())) {
+      rest += piece;
+      const parts = rest.split("\n");
+      rest = parts.pop();
+      for (const event of parts.filter(Boolean).map((l) => JSON.parse(l))) {
+        if (event.reading) marks.push(`sources ${since()}`);
+        else if (event.error) problem = event.error;
+        else if (event.done) { marks.push(`finished ${since()}`); made = event.brief; }
+        else if (!marks.some((m) => m.startsWith("first lines"))) marks.push(`first lines ${since()}`);
+      }
+    }
+  }
+} catch (error) { problem = String(error); }
+report(made?.sections?.length > 1 && made.sources?.length > 0, "brief", made ? `${made.title}: ${marks.join(", ")}; ${made.sections.length} sections, ${made.sources.length} sources, ${made.engine}` : problem);
 
 for (const id of ["jNQXAC9IVRw", "dQw4w9WgXcQ"]) {
   const r = await call(`v1/youtube-captions?id=${id}&installId=${installId}&lang=en`);

@@ -112,19 +112,38 @@ public final class NewsDesk {
             useDeviceVoice()
             return
         }
-        let key = key
-        if let file = NewsCache.recording(key) {
-            Task { await player.play(Self.reading(edition), recording: file) }
+        let key = key, parts = edition.recordingParts
+        let field = edition.field, language = edition.language, country = settings.newsCountry
+        guard let service = try? BriefService(settings: settings) else {
+            useDeviceVoice()
             return
         }
+        /// From the iPhone if it was heard before, otherwise from the server. A miss is tried once more.
+        @Sendable func fetch(_ part: Int) async -> URL? {
+            if let file = NewsCache.recording(key, part: part) { return file }
+            for attempt in 0..<2 {
+                if attempt > 0 { try? await Task.sleep(for: .seconds(2)) }
+                guard !Task.isCancelled else { return nil }
+                if let data = try? await service.recording(field: field, language: language, country: country, part: part) {
+                    return NewsCache.save(recording: data, key: key, part: part)
+                }
+            }
+            return nil
+        }
+        // Both parts are asked for at once: the short opening comes first, and the rest while it plays.
+        let rest = parts.count > 1 ? Task { await fetch(2) } : nil
         isPreparing = true
-        let field = edition.field, language = edition.language, country = settings.newsCountry
         preparing = Task {
-            let data = try? await BriefService(settings: settings).recording(field: field, language: language, country: country)
-            guard !Task.isCancelled else { return }
+            let opening = await fetch(1)
+            guard !Task.isCancelled else {
+                rest?.cancel()
+                return
+            }
             isPreparing = false
             // Without the recording the bulletin is still read, in the iPhone's voice.
-            await player.play(Self.reading(edition), recording: data.flatMap { NewsCache.save(recording: $0, key: key) })
+            let recording = opening.map { Recording(parts: parts, opening: $0, rest: rest) }
+            if recording == nil { rest?.cancel() }
+            await player.play(Self.reading(edition), recording: recording)
         }
     }
 }
@@ -146,14 +165,14 @@ enum NewsCache {
         try? JSONEncoder().encode(edition).write(to: folder.appending(path: "\(key).json"), options: .atomic)
     }
 
-    static func recording(_ key: String) -> URL? {
-        let file = folder.appending(path: "\(key).mp3")
+    static func recording(_ key: String, part: Int) -> URL? {
+        let file = folder.appending(path: "\(key)-\(part).mp3")
         return FileManager.default.fileExists(atPath: file.path) ? file : nil
     }
 
-    static func save(recording: Data, key: String) -> URL? {
+    static func save(recording: Data, key: String, part: Int) -> URL? {
         guard recording.count > 4000 else { return nil }
-        let file = folder.appending(path: "\(key).mp3")
+        let file = folder.appending(path: "\(key)-\(part).mp3")
         do {
             try recording.write(to: file, options: .atomic)
             return file

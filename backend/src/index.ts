@@ -6,7 +6,7 @@ import { inLanguage } from "./language.ts";
 import { isPro, number, reserve, type Bucket } from "./limits.ts";
 import { askPrompt, flashcardPrompt, LENGTHS, MODES, partPrompt, SCHEMAS, summaryPrompt, type Length, type Mode } from "./prompts.ts";
 import { provider } from "./provider.ts";
-import { type DeskRequest } from "./desk.ts";
+import type { Asked, DeskRequest } from "./desk.ts";
 import { editionKey, FIELDS, NEWS_LANGUAGES, type Field } from "./news.ts";
 
 export { Desk } from "./desk.ts";
@@ -162,17 +162,21 @@ async function desk(env: Env, name: string, work: DeskRequest): Promise<Response
   throw new ApiError(response.status, error ?? "server_error", upstream);
 }
 
-/** A brief on a named subject, written only from open sources. */
-async function brief(request: Request, env: Env): Promise<Response> {
+/**
+ * A brief on a named subject, written only from open sources.
+ * @param live answers line by line while the brief is written, instead of once at the end.
+ */
+async function brief(request: Request, env: Env, live: boolean): Promise<Response> {
   if (!briefsEnabled(env)) throw new ApiError(503, "briefs_disabled");
   const body = await readBody(request);
   const topic = string(body.topic, 200);
   const kind = oneOf(body.kind, ["auto", "topic", "story"] as const);
   const output = language(body.language);
   const who = await caller(request, env, body.installId, body.appUserId);
-  return metered(env, who, "brief", number(env.BRIEF_DAILY, 20), undefined, async () =>
-    json(await (await desk(env, `brief:${crypto.randomUUID()}`, { job: "brief", topic, kind, language: output, from: country(request) })).json()),
-  );
+  return metered(env, who, "brief", number(env.BRIEF_DAILY, 20), undefined, async () => {
+    const response = await desk(env, `brief:${crypto.randomUUID()}`, { job: "brief", topic, kind, language: output, from: country(request), live });
+    return live ? new Response(response.body, response) : json(await response.json());
+  });
 }
 
 function newsRequest(env: Env, url: URL) {
@@ -189,12 +193,37 @@ function newsRequest(env: Env, url: URL) {
 async function news(request: Request, env: Env, url: URL, job: "edition" | "audio"): Promise<Response> {
   const { field, output, place } = newsRequest(env, url);
   const from = country(request);
-  const work = () => desk(env, editionKey(env, field, output, place, from), { job, field, language: output, country: place, from });
+  const wanted = url.searchParams.get("part");
+  const part = wanted === "1" ? 1 : wanted === "2" ? 2 : undefined;
+  const work = () => desk(env, editionKey(env, field, output, place, from), { job, field, language: output, country: place, from, part });
   if (job === "audio") return work();
   // Countries are many, so asking for them is counted; the shared subjects are at most one edition a day each.
   if (field !== "country") return json(await (await work()).json());
   const who = await caller(request, env, url.searchParams.get("installId"), undefined);
   return metered(env, who, "news", 12, undefined, async () => json(await (await work()).json()));
+}
+
+/**
+ * Makes the day's bulletins that people listened to in the last days, before they ask. A few at
+ * most, so that the free allowances are left for the day.
+ */
+async function warmUp(env: Env): Promise<void> {
+  if (!briefsEnabled(env)) return;
+  const { keys } = await env.LIMITS.list({ prefix: "asked:", limit: 60 });
+  const asked = (await Promise.all(keys.map((k) => env.LIMITS.get<Asked>(k.name, "json").catch(() => null)))).filter((a): a is Asked => a !== null);
+  // What was heard comes before what was only looked at.
+  asked.sort((a, b) => Number(b.heard) - Number(a.heard));
+  for (const { field, language, country, free, heard } of asked.slice(0, number(env.WARM_UP, 10))) {
+    // Any place the service may serve stands for all of them, since they share the edition.
+    const from = free ? "US" : undefined;
+    const name = editionKey(env, field, language, country, from);
+    try {
+      await (await desk(env, name, { job: "edition", field, language, country, from, isWarmUp: true })).body?.cancel();
+      if (heard && free) await (await desk(env, name, { job: "audio", field, language, country, from, part: 1, isWarmUp: true })).body?.cancel();
+    } catch {
+      // The first listener makes it instead.
+    }
+  }
 }
 
 const youtubeEnabled = (env: Env) => env.YOUTUBE_ENABLED !== "false";
@@ -240,7 +269,9 @@ export default {
         case "POST /v1/flashcards":
           return await flashcards(request, env);
         case "POST /v1/brief":
-          return await brief(request, env);
+          return await brief(request, env, false);
+        case "POST /v1/brief/live":
+          return await brief(request, env, true);
         case "GET /v1/news":
           return await news(request, env, url, "edition");
         case "GET /v1/news/audio":
@@ -255,5 +286,9 @@ export default {
       console.log(`unhandled ${error instanceof Error ? error.name : "error"}`);
       return json({ error: "server_error" }, 500);
     }
+  },
+
+  async scheduled(_event: ScheduledController, env: Env, context: ExecutionContext): Promise<void> {
+    context.waitUntil(warmUp(env));
   },
 };

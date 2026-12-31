@@ -86,7 +86,9 @@ final class ScreenshotTests: XCTestCase {
         topic.waitAndTap()
         topic.typeText("Photosynthesis")
         app.buttons["briefs.send"].waitAndTap()
+        // The page opens on the first lines; its buttons come with the finished brief.
         XCTAssertTrue(app.element("brief.title").waitForExistence(timeout: 20))
+        XCTAssertTrue(app.element("brief.listen").waitForExistence(timeout: 20))
         snap(app, "\(language)-10-brief-quick")
         app.buttons["brief.depth.full"].waitAndTap()
         // Just far enough for the sections to start under the bar.
@@ -95,13 +97,46 @@ final class ScreenshotTests: XCTestCase {
                      withVelocity: .slow, thenHoldForDuration: 0.3)
         snap(app, "\(language)-11-brief-exam")
 
+        app.element("brief.sources").tapIfThere()
+        snap(app, "\(language)-16-sources")
+
+        // A story, from its beginning to its newest event, and the bulletin to read.
+        app.terminate()
+        app.launch()
+        app.buttons["tab.briefs"].waitAndTap()
+        app.element("news.read").waitAndTap()
+        snap(app, "\(language)-17-transcript")
+        app.terminate()
+        app.launch()
+        app.buttons["tab.briefs"].waitAndTap()
+        let story = app.element("briefs.topic")
+        story.waitAndTap()
+        story.typeText("Moon")
+        app.buttons["briefs.send"].waitAndTap()
+        XCTAssertTrue(app.element("brief.listen").waitForExistence(timeout: 30))
+        app.buttons["brief.depth.full"].waitAndTap()
+        let low = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+        low.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.36)),
+                  withVelocity: .slow, thenHoldForDuration: 0.3)
+        snap(app, "\(language)-15-story")
+
         // What's New, as someone updating from the last version sees it.
         app.terminate()
-        app.launchArguments.append("-showWhatsNew")
+        app.launchArguments += ["-showWhatsNew", "-showTour"]
         app.launch()
         XCTAssertTrue(app.buttons["whatsnew.continue"].waitForExistence(timeout: 15))
         snap(app, "\(language)-8-whatsnew")
         app.buttons["whatsnew.continue"].tap()
+
+        // The tour follows, one short scene a page.
+        for page in 12...14 {
+            let next = app.buttons["tour.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 20))
+            _ = app.element("screenshot.settle").waitForExistence(timeout: 7)
+            snap(app, "\(language)-\(page)-tour")
+            next.tap()
+        }
+        XCTAssertTrue(app.element("briefs.topic").waitForExistence(timeout: 15), "The tour ends on the Briefs page")
     }
 
     @MainActor
@@ -112,5 +147,13 @@ final class ScreenshotTests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+}
+
+private extension XCUIElement {
+    /// For a detail that isn't worth failing a whole capture for.
+    @MainActor
+    func tapIfThere() {
+        if waitForExistence(timeout: 5), isHittable { tap() }
     }
 }

@@ -14,20 +14,36 @@ public struct BriefService: Sendable {
         identity = settings.identity
     }
 
-    public func brief(topic: String, kind: BriefKind, language: String) async throws -> Brief {
+    /// The brief, with what is known of it so far while it is written.
+    public func brief(topic: String, kind: BriefKind, language: String,
+                      progress: @escaping @Sendable @MainActor (BriefEvent) -> Void) async throws -> Brief {
         let request = CloudBriefRequest(topic: topic, kind: kind, language: language,
                                         installId: identity.installId, appUserId: identity.appUserId)
-        let response: CloudBriefResponse
         do {
-            response = try await client.post("v1/brief", body: request)
+            return try await live(request, progress: progress)
         } catch AppError.network {
             // iOS cuts the connection when the app is left. The server goes on writing, so asking
             // again usually finds the brief ready.
-            response = try await client.post("v1/brief", body: request)
+            return try await live(request, progress: progress)
         }
-        var brief = response.brief
-        brief.language = language
+    }
+
+    private func live(_ request: CloudBriefRequest, progress: @escaping @Sendable @MainActor (BriefEvent) -> Void) async throws -> Brief {
+        let finished = Finished()
+        try await client.lines("v1/brief/live", body: request, as: BriefEvent.self) { event in
+            if let code = event.error { throw CloudErrorMapper.map(status: 502, code: code) }
+            var event = event
+            event.brief?.language = request.language
+            if event.done == true { await finished.set(event.brief) } else { await progress(event) }
+        }
+        // A connection that closes before the end is a broken one.
+        guard let brief = await finished.brief else { throw AppError.network }
         return brief
+    }
+
+    private actor Finished {
+        var brief: Brief?
+        func set(_ value: Brief?) { brief = value }
     }
 
     public func edition(field: NewsField, language: String, country: String) async throws -> NewsEdition {
@@ -36,8 +52,9 @@ public struct BriefService: Sendable {
     }
 
     /// The newsreader's recording, as MP3.
-    public func recording(field: NewsField, language: String, country: String) async throws -> Data {
-        try await client.data("v1/news/audio", query: query(field, language, country))
+    /// - Parameter part: 1 for the opening, 2 for what follows it.
+    public func recording(field: NewsField, language: String, country: String, part: Int) async throws -> Data {
+        try await client.data("v1/news/audio", query: query(field, language, country) + [URLQueryItem(name: "part", value: String(part))])
     }
 
     private func query(_ field: NewsField, _ language: String, _ country: String) -> [URLQueryItem] {

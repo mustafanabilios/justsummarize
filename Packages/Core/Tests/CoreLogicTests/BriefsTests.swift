@@ -62,6 +62,25 @@ final class BriefsTests: XCTestCase {
         XCTAssertNil(timeline.story(at: 1))
     }
 
+    func testRecordingParts() {
+        var news = edition
+        XCTAssertEqual(news.recordingParts, [0..<4])
+        news.opening = 1
+        XCTAssertEqual(news.recordingParts, [0..<2, 2..<4])
+        news.intro = ""
+        XCTAssertEqual(news.recordingParts, [0..<1, 1..<3])
+        news.opening = 2
+        XCTAssertEqual(news.recordingParts, [0..<3], "all the stories are in the opening")
+    }
+
+    func testDecodesTheEventsOfALiveBrief() throws {
+        let decoder = JSONDecoder()
+        let reading = try decoder.decode(BriefEvent.self, from: Data(#"{"reading":[{"title":"Tide","publisher":"Wikipedia"}]}"#.utf8))
+        XCTAssertEqual(reading.reading?.first?.publisher, "Wikipedia")
+        XCTAssertNil(reading.brief)
+        XCTAssertEqual(try decoder.decode(BriefEvent.self, from: Data(#"{"error":"no_sources"}"#.utf8)).error, "no_sources")
+    }
+
     func testBarsAreStableAndInRange() {
         let bars = NewsTimeline.bars(for: edition, count: 40)
         XCTAssertEqual(bars.count, 40)

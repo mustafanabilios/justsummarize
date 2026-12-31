@@ -18,6 +18,8 @@ export interface Edition {
   stories: { title: string; text: string; sources: { title: string; url: string; publisher: string }[] }[];
   close: string;
   createdAt: string;
+  /** How many stories the first part of the recording holds. It is made on its own, so listening starts sooner. */
+  opening: number;
   /** Whether the studio voice can read this edition here. */
   studio: boolean;
   engine?: string;
@@ -139,7 +141,7 @@ export async function makeEdition(env: Env, field: Field, language: string, coun
   return {
     id: editionKey(env, field, language, country, from), field, language, title: !dropped && title && check.supports(title) ? title : stories[0]!.title,
     intro: check.supports(intro) ? intro : "", stories, close: tidy(raw?.close), createdAt: new Date().toISOString(),
-    studio: allowsGeminiFree(env, from), engine: writer.used,
+    opening: openingStories(stories), studio: allowsGeminiFree(env, from), engine: writer.used,
   };
 }
 
@@ -147,5 +149,20 @@ export async function makeEdition(env: Env, field: Field, language: string, coun
 export const editionKey = (env: Env, field: Field, language: string, country: string, from: string | undefined) =>
   ["news", editionDay(), allowsGeminiFree(env, from) ? "g" : "c", field, language, ...(field === "country" ? [country] : [])].join(":");
 
-/** What the newsreader says, in order. */
-export const script = (e: Edition) => [e.intro, ...e.stories.map((s) => s.text), e.close].filter(Boolean).join("\n\n");
+/** Enough to listen to while the rest is recorded: at least half a minute of speech. */
+export function openingStories(stories: Edition["stories"]): number {
+  let length = 0;
+  for (let i = 0; i < stories.length - 1; i++) {
+    length += stories[i]!.text.length;
+    if (length >= 380) return i + 1;
+  }
+  return stories.length;
+}
+
+/** What the newsreader says, in order: all of it, the opening (1), or what follows it (2). */
+export function script(e: Edition, part?: 1 | 2): string {
+  const split = e.opening ?? e.stories.length;
+  const stories = part === 1 ? e.stories.slice(0, split) : part === 2 ? e.stories.slice(split) : e.stories;
+  return [part === 2 ? "" : e.intro, ...stories.map((s) => s.text), part === 1 && split < e.stories.length ? "" : stories.length ? e.close : ""]
+    .filter(Boolean).join("\n\n");
+}

@@ -1,5 +1,6 @@
 import { ApiError } from "./env.ts";
-import { inLanguage } from "./language.ts";
+import { inLanguage, isInLanguage, texts } from "./language.ts";
+import { partialJSON } from "./partial.ts";
 import { languageName } from "./prompts.ts";
 import type { Provider } from "./provider.ts";
 import { events, research, settle, wikipedia, type EventItem, type Item } from "./sources.ts";
@@ -130,8 +131,12 @@ export const hasStrayLetters = (s: string, language: string) => /^(ar|en|es|fr|d
 
 const clean = (s: unknown) => String(s ?? "").replace(/\s*\[[\d\s,،;-]+\]/g, "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 
-/** Turns raw model output into a brief that only holds supported lines, and renumbers the sources it uses. */
-export function assemble(raw: any, kind: BriefKind, isHealth: boolean, items: Item[], language = "en"): Brief {
+/**
+ * Turns raw model output into a brief that only holds supported lines, and numbers the sources in
+ * the order they are first used, so numbers stay put while more of the brief is written.
+ * @param isDraft the brief is still being written: what is missing is not an error yet.
+ */
+export function assemble(raw: any, kind: BriefKind, isHealth: boolean, items: Item[], language = "en", isDraft = false): Brief {
   const base = verifier(items);
   const check = { sources: base.sources, supports: (s: string) => base.supports(s) && !hasStrayLetters(s, language) };
   const line = (l: any): Line | null => {
@@ -158,10 +163,11 @@ export function assemble(raw: any, kind: BriefKind, isHealth: boolean, items: It
     latest: lines(raw?.latest, 8),
     sources: [],
   };
-  if (!brief.takeaway || !check.supports(brief.takeaway) || (!brief.sections.length && !brief.timeline.length)) throw new ApiError(502, "bad_response");
+  if (!brief.takeaway || !check.supports(brief.takeaway) || (!isDraft && !brief.sections.length && !brief.timeline.length)) throw new ApiError(502, "bad_response");
 
-  const cites = [...brief.quick, ...brief.sections.flatMap((s) => s.points), ...brief.traps, ...brief.questions, ...brief.timeline, ...brief.latest];
-  const used = [...new Set(cites.flatMap((c) => c.sources))].sort((a, b) => a - b);
+  // In the order the model writes them.
+  const cites = [...brief.quick, ...brief.timeline, ...brief.sections.flatMap((s) => s.points), ...brief.traps, ...brief.questions, ...brief.latest];
+  const used = [...new Set(cites.flatMap((c) => c.sources))];
   const renumber = new Map(used.map((n, i) => [n, i + 1]));
   for (const c of cites) c.sources = c.sources.map((n) => renumber.get(n)!).sort((a, b) => a - b);
   brief.sources = used.map((n) => {
@@ -214,8 +220,45 @@ export const subjectKey = (p: Plan, language: string) => {
   return ["brief", language.toLowerCase(), p.kind, [...new Set(words.map(canonical))].sort().join("-").slice(0, 160)].join(":");
 };
 
+/** What people can be shown before the brief is finished. */
+export interface Progress {
+  /** The sources, once found. */
+  reading?: (items: { title: string; publisher: string }[]) => void;
+  /** The brief so far, with every line already checked like the finished ones. */
+  draft?: (brief: Brief) => void;
+}
+
+/** Turns the text so far into drafts, one for each new line. */
+function drafts(progress: Progress, language: string, build: (raw: any) => Brief) {
+  let shown = 0;
+  let next = 0;
+  return (soFar: string) => {
+    // Models send many small pieces; a line is seldom shorter than this.
+    if (soFar.length < next) return;
+    next = soFar.length + 60;
+    const raw = partialJSON(soFar);
+    if (!raw?.takeaway || !isInLanguage(texts(raw), language)) return;
+    let brief: Brief;
+    try {
+      brief = build(raw);
+    } catch {
+      return;
+    }
+    const size = brief.quick.length + brief.timeline.length + brief.latest.length + brief.traps.length + brief.questions.length
+      + brief.sections.reduce((n, s) => n + s.points.length, 0);
+    if (size === shown || brief.quick.length < 2) return;
+    shown = size;
+    progress.draft?.(brief);
+  };
+}
+
+const named = (items: Item[]) => {
+  const seen = new Set<string>();
+  return items.filter((i) => !seen.has(i.publisher) && seen.add(i.publisher)).slice(0, 8).map(({ title, publisher }) => ({ title, publisher }));
+};
+
 /** Writes the brief from open sources. */
-export async function write(ai: Provider, p: Plan, language: string): Promise<Brief> {
+export async function write(ai: Provider, p: Plan, language: string, progress: Progress = {}): Promise<Brief> {
   const { english, kind, field } = p;
   const isHealth = field === "health";
 
@@ -227,6 +270,16 @@ export async function write(ai: Provider, p: Plan, language: string): Promise<Br
     const today = new Date().toISOString().slice(0, 10);
     // The events page fills up over a day, so "the last 24 hours" can sit on either side of midnight.
     const since = new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10);
+    progress.reading?.(named(items));
+    const build = (value: any, isDraft = false) => {
+      const brief = assemble(value, "story", false, items, language, isDraft);
+      // The model can't be trusted with dates: each line takes the date of its own source.
+      brief.latest = brief.latest
+        .map((l) => ({ ...l, date: l.sources.map((n) => brief.sources[n - 1]?.date ?? "").sort().at(-1) }))
+        .filter((l) => (l.date ?? "") >= since)
+        .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+      return brief;
+    };
     const raw = await inLanguage(ai, language, {
       system: [
         `You are a senior correspondent explaining an ongoing story to someone who missed it. Today is ${today}.`,
@@ -238,13 +291,8 @@ export async function write(ai: Provider, p: Plan, language: string): Promise<Br
         `Rules:\n- ${RULES(language)}`,
       ].join("\n"),
       user: `<source>\n${block(items)}\n</source>\nSubject: ${english}`,
-    }, STORY, 5000);
-    const brief = assemble(raw, "story", false, items, language);
-    // The model can't be trusted with dates: each line takes the date of its own source.
-    brief.latest = brief.latest
-      .map((l) => ({ ...l, date: l.sources.map((n) => brief.sources[n - 1]?.date ?? "").sort().at(-1) }))
-      .filter((l) => (l.date ?? "") >= since)
-      .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+    }, STORY, 5000, undefined, progress.draft && drafts(progress, language, (value) => build(value, true)));
+    const brief = build(raw);
     brief.engine = ai.used;
     return brief;
   }
@@ -252,6 +300,7 @@ export async function write(ai: Provider, p: Plan, language: string): Promise<Br
   const scholarly = isHealth || field === "science";
   const items = await settle([wikipedia(english, scholarly ? 13_000 : 18_000), ...(scholarly ? [research(p.core, `${p.scope} ${english}`)] : [])]);
   if (!items.length) throw new ApiError(404, "no_sources");
+  progress.reading?.(named(items));
   const raw = await inLanguage(ai, language, {
     system: [
       "You write the brief a strong student wants the night before an exam: every side of the subject, something about everything, in the fewest words.",
@@ -261,7 +310,7 @@ export async function write(ai: Provider, p: Plan, language: string): Promise<Br
       `Rules:\n- ${RULES(language)}`,
     ].join("\n"),
     user: `<source>\n${block(items)}\n</source>\nSubject: ${english}`,
-  }, TOPIC, 7000);
+  }, TOPIC, 7000, undefined, progress.draft && drafts(progress, language, (value) => assemble(value, "topic", isHealth, items, language, true)));
   const brief = assemble(raw, "topic", isHealth, items, language);
   brief.engine = ai.used;
   return brief;

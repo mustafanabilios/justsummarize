@@ -227,7 +227,7 @@ struct NewsStudio: View {
             } label: {
                 ZStack {
                     Circle().fill(Theme.goldFill)
-                    if desk.isPreparing {
+                    if desk.isPreparing || (isOn && player.isWaiting) {
                         ProgressView().tint(Theme.navy)
                     } else {
                         Image(systemName: isOn && player.state == .playing ? "pause.fill" : "play.fill")

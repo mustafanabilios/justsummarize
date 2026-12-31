@@ -53,6 +53,7 @@ final class AppModel {
     var activeJob: SummaryJob?
     /// The brief being written, kept here so leaving the page doesn't stop it.
     private(set) var briefJob: BriefJob?
+    @ObservationIgnored private var openedDraft: UUID?
     /// A subject typed on Home, waiting for the Briefs page to pick it up.
     var briefTopic: String?
     /// Bumped whenever the library or balance may have changed, so counts are read again.
@@ -100,6 +101,29 @@ final class AppModel {
     func finishWhatsNew() {
         pendingWhatsNew = []
         settings.whatsNewSeenVersion = AppConfig.appVersion
+        offerTour()
+    }
+
+    /// The Briefs tour is on screen.
+    var showsTour = false
+
+    /// Shows the tour once: after What's New for people who update, and with the first visit to
+    /// Briefs for everyone else. Test runs see it only with -showTour.
+    func offerTour() {
+        guard !settings.hasSeenTour, !LaunchArguments.has("-skipOnboarding") || LaunchArguments.has("-showTour") else { return }
+        Task {
+            // One sheet leaves before the next one comes.
+            try? await Task.sleep(for: .milliseconds(450))
+            if !settings.hasSeenTour, activeJob == nil { showsTour = true }
+        }
+    }
+
+    func finishTour(startsBrief: Bool) {
+        settings.hasSeenTour = true
+        showsTour = false
+        guard startsBrief else { return }
+        briefsPath = []
+        tab = .briefs
     }
 
     /// Work deferred until after the first frame.
@@ -137,10 +161,20 @@ final class AppModel {
         briefJob = nil
     }
 
+    /// The first lines are here: they open at once, if the Briefs page is in front.
+    func openDraft() {
+        guard let job = briefJob, tab == .briefs, briefsPath.isEmpty else { return }
+        openedDraft = job.id
+        briefsPath = [job.id]
+    }
+
     /// The brief is saved: open it if its page is in front, otherwise leave it in the list.
     func finishBrief(_ id: UUID) {
+        let wasOpened = openedDraft == id
         briefJob = nil
         refreshUsage()
+        // Already on its page, or read and left before the end.
+        guard !wasOpened else { return }
         Task {
             // The card leaves and the new row lands first: the page grows out of that row, and a push
             // during those changes can leave the transition unfinished.

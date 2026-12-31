@@ -42,7 +42,11 @@ struct RootView: View {
                 .environment(model)
                 .navigationTransition(.zoom(sourceID: SummarizeSource.id, in: summarizing))
         }
-        .task { await model.bootstrap(context: context) }
+        .task {
+            await model.bootstrap(context: context)
+            model.news.refresh()
+            if LaunchArguments.has("-showTour"), model.pendingWhatsNew.isEmpty { model.offerTour() }
+        }
         // After an update, What's New rises once the first page has made its entrance.
         .task(id: "\(isSplashing)-\(model.pendingWhatsNew.count)") {
             guard !isSplashing, !model.pendingWhatsNew.isEmpty, model.settings.hasOnboarded else { return }
@@ -53,9 +57,15 @@ struct RootView: View {
         .sheet(item: $whatsNew, onDismiss: { model.finishWhatsNew() }) { page in
             WhatsNewView(version: page.version, notes: page.notes)
         }
+        .fullScreenCover(isPresented: $model.showsTour) {
+            FeatureTour { startsBrief in model.finishTour(startsBrief: startsBrief) }
+        }
         .onOpenURL { model.handle($0, context: context) }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { model.refreshUsage() }
+            guard phase == .active else { return }
+            model.refreshUsage()
+            // Today's bulletin is fetched before the page is opened.
+            model.news.refresh()
         }
         .onChange(of: links.openNews, initial: true) { _, requested in
             guard requested else { return }

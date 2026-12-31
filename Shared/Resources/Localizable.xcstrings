@@ -2789,6 +2789,40 @@
         }
       }
     },
+    "Encyclopedia": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موسوعة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lexikon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enciclopedia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encyclopédie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enciclopédia"
+          }
+        }
+      }
+    },
     "Error code: %@": {
       "localizations": {
         "ar": {
@@ -3163,6 +3197,40 @@
         }
       }
     },
+    "Finding open sources. The brief opens as soon as its first lines are written.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نبحث عن مصادر مفتوحة. يُفتح الموجز فور كتابة أول أسطره."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offene Quellen werden gesucht. Der Überblick öffnet sich, sobald die ersten Zeilen stehen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando fuentes abiertas. El resumen se abre en cuanto haya primeras líneas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche de sources ouvertes. La synthèse s’ouvre dès ses premières lignes."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando fontes abertas. O resumo abre assim que as primeiras linhas forem escritas."
+          }
+        }
+      }
+    },
     "Finding what matters": {
       "localizations": {
         "ar": {
@@ -3503,6 +3571,40 @@
         }
       }
     },
+    "Get the whole story": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اعرف القصة كاملة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ganze Geschichte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conoce toda la historia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toute l’histoire"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entenda a história toda"
+          }
+        }
+      }
+    },
     "Golden Line": {
       "localizations": {
         "ar": {
@@ -3567,6 +3669,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entendi"
+          }
+        }
+      }
+    },
+    "Guideline": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دليل إرشادي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leitlinie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guía clínica"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommandation"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diretriz"
           }
         }
       }
@@ -3669,6 +3805,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvir o boletim de hoje"
+          }
+        }
+      }
+    },
+    "Hear today’s news": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استمع إلى أخبار اليوم"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hör die Nachrichten von heute"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escucha las noticias de hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écoutez l’actualité du jour"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouça as notícias de hoje"
           }
         }
       }
@@ -3809,6 +3979,40 @@
         }
       }
     },
+    "How Briefs and news work": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيف تعمل الموجزات والأخبار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So funktionieren Überblicke und Nachrichten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo funcionan los temas y las noticias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment marchent synthèses et infos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como funcionam os temas e as notícias"
+          }
+        }
+      }
+    },
     "How Briefs work": {
       "localizations": {
         "ar": {
@@ -3873,6 +4077,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Como aconteceu"
+          }
+        }
+      }
+    },
+    "How it works": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيف تعمل"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So funktioniert es"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo funciona"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment ça marche"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como funciona"
           }
         }
       }
@@ -4897,6 +5135,40 @@
         }
       }
     },
+    "Name anything": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب أي موضوع"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenne irgendein Thema"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombra lo que quieras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nommez un sujet"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diga qualquer tema"
+          }
+        }
+      }
+    },
     "Name anything. Get every side of it, with sources.": {
       "localizations": {
         "ar": {
@@ -5029,6 +5301,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajustes de notícias"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivant"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avançar"
           }
         }
       }
@@ -5713,6 +6019,40 @@
         }
       }
     },
+    "Open Briefs and type a subject. Quick gives you the idea, Exam covers every side of it. Tap a small number to see where a line comes from.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح «الموجزات» واكتب موضوعًا. «سريع» يعطيك الفكرة، و«امتحان» يغطي كل جوانبها. اضغط أي رقم صغير لترى من أين جاء السطر."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Überblicke und gib ein Thema ein. Kurz gibt dir die Idee, Prüfung zeigt alle Seiten. Tippe auf eine kleine Zahl, um die Quelle einer Zeile zu sehen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Resúmenes y escribe un tema. Rápido te da la idea y Examen cubre todos sus lados. Toca un número pequeño para ver de dónde sale cada línea."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Synthèses et saisissez un sujet. Rapide donne l’idée, Examen en couvre tous les aspects. Touchez un petit numéro pour voir d’où vient une ligne."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra Resumos e digite um tema. Rápido dá a ideia e Prova cobre todos os lados. Toque em um número pequeno para ver de onde vem cada linha."
+          }
+        }
+      }
+    },
     "Open JustSummarize and allow cloud processing first.": {
       "localizations": {
         "ar": {
@@ -6321,6 +6661,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Escolha uma área ou seu país e ouça as últimas 24 horas em menos de cinco minutos, grátis. Continua tocando com a tela bloqueada."
+          }
+        }
+      }
+    },
+    "Pick a field or your country and press play. Lock your iPhone and keep listening. It’s free.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر مجالًا أو بلدك واضغط تشغيل. اقفل هاتفك وتابع الاستماع. مجانًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Bereich oder dein Land und drücke auf Wiedergabe. Sperr dein iPhone und hör weiter. Gratis."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un área o tu país y pulsa reproducir. Bloquea el iPhone y sigue escuchando. Es gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un domaine ou votre pays et lancez la lecture. Verrouillez l’iPhone et continuez d’écouter. C’est gratuit."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma área ou seu país e aperte o play. Bloqueie o iPhone e continue ouvindo. É grátis."
           }
         }
       }
@@ -6971,6 +7345,40 @@
         }
       }
     },
+    "Read what’s ready": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقرأ ما جهز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertiges lesen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer lo que ya está"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire ce qui est prêt"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler o que já está pronto"
+          }
+        }
+      }
+    },
     "Reading %lld words": {
       "localizations": {
         "ar": {
@@ -7005,40 +7413,6 @@
         }
       }
     },
-    "Reading open sources and writing. This takes about a minute, and you can use the app meanwhile.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نقرأ المصادر المفتوحة ونكتب. يستغرق ذلك نحو دقيقة، ويمكنك استخدام التطبيق في هذه الأثناء."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Offene Quellen werden gelesen, dann wird geschrieben. Das dauert etwa eine Minute; du kannst die App weiter nutzen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leyendo fuentes abiertas y escribiendo. Tarda cerca de un minuto; mientras, puedes usar la app."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lecture de sources ouvertes et rédaction. Cela prend environ une minute ; l’app reste utilisable entre-temps."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lendo fontes abertas e escrevendo. Leva cerca de um minuto; enquanto isso, use o app à vontade."
-          }
-        }
-      }
-    },
     "Reading the original": {
       "localizations": {
         "ar": {
@@ -7069,6 +7443,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ler o original"
+          }
+        }
+      }
+    },
+    "Reading these sources. The brief opens as soon as its first lines are written.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقرأ هذه المصادر. يُفتح الموجز فور كتابة أول أسطره."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Quellen werden gelesen. Der Überblick öffnet sich, sobald die ersten Zeilen stehen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo estas fuentes. El resumen se abre en cuanto haya primeras líneas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture de ces sources. La synthèse s’ouvre dès ses premières lignes."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lendo estas fontes. O resumo abre assim que as primeiras linhas forem escritas."
           }
         }
       }
@@ -7477,6 +7885,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revisar novamente"
+          }
+        }
+      }
+    },
+    "Review article": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقال مراجعة"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersichtsartikel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artículo de revisión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Article de synthèse"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artigo de revisão"
           }
         }
       }
@@ -9045,6 +9487,40 @@
         }
       }
     },
+    "Still writing. New lines appear here.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما زلنا نكتب، وستظهر الأسطر الجديدة هنا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wird noch geschrieben. Neue Zeilen erscheinen hier."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguimos escribiendo. Las líneas nuevas aparecen aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rédaction en cours. Les nouvelles lignes s’ajoutent ici."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda escrevendo. As novas linhas aparecem aqui."
+          }
+        }
+      }
+    },
     "Stop recording": {
       "localizations": {
         "ar": {
@@ -10099,6 +10575,40 @@
         }
       }
     },
+    "The brief stopped before its end.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقف الموجز قبل أن يكتمل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Überblick brach vor dem Ende ab."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El resumen se detuvo antes de terminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La synthèse s’est arrêtée avant la fin."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O resumo parou antes do fim."
+          }
+        }
+      }
+    },
     "The connection failed. Please try again.": {
       "localizations": {
         "ar": {
@@ -10197,6 +10707,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quem ouve primeiro espera um pouco. Depois é na hora."
+          }
+        }
+      }
+    },
+    "The full version comes next.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخة الكاملة تأتي بعد قليل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ausführliche Fassung folgt gleich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versión completa viene enseguida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La version complète arrive."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A versão completa vem em seguida."
           }
         }
       }
@@ -11659,6 +12203,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Digite um tema e receba-o de fontes abertas, com um número em cada linha que leva à fonte. Rápido para entender, Prova para ver todos os lados."
+          }
+        }
+      }
+    },
+    "Type something in the news. See how it began, what changed it, and what happened in the last days.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب حدثًا في الأخبار، وشاهد كيف بدأ، وما الذي غيّر مساره، وماذا حدث في الأيام الأخيرة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib ein Thema aus den Nachrichten ein. Sieh, wie es begann, was es verändert hat und was in den letzten Tagen geschah."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe algo de la actualidad. Mira cómo empezó, qué lo cambió y qué pasó en los últimos días."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez un sujet d’actualité : ses débuts, ses tournants et ce qui s’est passé ces derniers jours."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite um assunto do noticiário. Veja como começou, o que mudou o rumo e o que aconteceu nos últimos dias."
           }
         }
       }

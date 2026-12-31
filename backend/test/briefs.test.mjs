@@ -5,6 +5,8 @@ import { subjectKey, assemble, figures, matching, verifier } from "../.test-buil
 import { isInLanguage } from "../.test-build/language.js";
 import { aboutCountry, editionDay } from "../.test-build/news.js";
 import { allowsGeminiFree, publicProvider } from "../.test-build/provider.js";
+import { partialJSON } from "../.test-build/partial.js";
+import { openingStories, script } from "../.test-build/news.js";
 import { cleanArticle, paperText, parseEvents, parseFeed } from "../.test-build/sources.js";
 import { encode, samples } from "../.test-build/voice.js";
 
@@ -56,8 +58,9 @@ test("a brief drops lines without a source or with a wrong figure, and renumbers
   assert.equal(brief.sections.length, 1);
   assert.equal(brief.sections[0].points.length, 1);
   assert.equal(brief.quick[0].text, "Avoid it.");
-  assert.deepEqual(brief.sources.map((s) => s.url), ["https://w", "https://r"]);
-  assert.deepEqual(brief.quick[0].sources, [2]);
+  // Numbered in the order they are used, so numbers don't change while a brief is being written.
+  assert.deepEqual(brief.sources.map((s) => s.url), ["https://r", "https://w"]);
+  assert.deepEqual(brief.quick[0].sources, [1]);
 });
 
 test("a brief with nothing supported is an error, not an empty page", () => {
@@ -116,20 +119,21 @@ test("the recording becomes a small MP3", () => {
 class Storage {
   m = new Map();
   async get(k) { return this.m.get(k); }
-  async put(k, v) { this.m.set(k, v); }
+  async put(k, v) { if (typeof k === "object") for (const [a, b] of Object.entries(k)) this.m.set(a, b); else this.m.set(k, v); }
   async setAlarm() {}
   async deleteAll() { this.m.clear(); }
 }
-let env, asked;
+let env, asked, pending;
 beforeEach(() => {
+  pending = [];
   asked = { ai: 0, voice: 0 };
   const desks = new Map();
   env = {
-    LIMITS: { m: new Map(), async get(k) { const v = this.m.get(k); return v ? JSON.parse(v) : null; }, async put(k, v) { this.m.set(k, v); } },
+    LIMITS: { m: new Map(), async get(k) { const v = this.m.get(k); return v ? JSON.parse(v) : null; }, async put(k, v) { this.m.set(k, v); }, async list({ prefix }) { return { keys: [...this.m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }; } },
     PUBLIC_PROVIDER: "gemini", GEMINI_API_KEY: "k",
     AI: { run: async () => { asked.workers = (asked.workers ?? 0) + 1; return { response: { title: "N", intro: "I.", close: "C.", stories: [{ title: "S", text: "Russia launches 120 drones.", sources: [1] }] } }; } },
   };
-  env.DESK = { idFromName: (n) => n, get: (n) => { if (!desks.has(n)) desks.set(n, new Desk({ storage: new Storage() }, env)); return { fetch: (u, i) => desks.get(n).fetch(new Request(u, i)) }; } };
+  env.DESK = { idFromName: (n) => n, get: (n) => { if (!desks.has(n)) desks.set(n, new Desk({ storage: new Storage(), waitUntil: (p) => pending.push(p) }, env)); return { fetch: (u, i) => desks.get(n).fetch(new Request(u, i)) }; } };
   globalThis.fetch = async (url) => {
     const u = String(url);
     if (u.includes("wikipedia.org")) return Response.json({ parse: { wikitext: DAY } });
@@ -204,7 +208,7 @@ test("people who ask about the same subject share one brief, and the topic itsel
       const value = isPlan
         ? { english: "Tides", core: "tides", scope: "", kind: "topic", field: "other", searchable: true }
         : { title: "Tides", takeaway: "The Moon causes them.", quick: [], sections: [{ title: "Cause", points: [{ text: "The Moon", sources: [1] }] }], traps: [], questions: [] };
-      return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(value) }] } }] });
+      return u.includes(":stream") ? streamed(value) : Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(value) }] } }] });
     }
     return new Response("", { status: 404 });
   };
@@ -221,4 +225,127 @@ test("bad news requests are refused", async () => {
   assert.equal((await get("/v1/news?field=country&lang=en&country=1")).status, 400);
   env.BRIEFS_ENABLED = "false";
   assert.equal((await get("/v1/news?field=world&lang=en")).status, 503);
+});
+
+test("unfinished JSON gives what is already complete", () => {
+  const full = JSON.stringify({ title: 'A "quoted", title', quick: [{ text: "one, two", sources: [1, 2] }, { text: "three", sources: [3] }], sections: [{ title: "S", points: [{ text: "p", sources: [1] }] }] });
+  assert.deepEqual(partialJSON(full), JSON.parse(full));
+  let lines = 0;
+  for (let i = 0; i <= full.length; i++) {
+    const value = partialJSON(full.slice(0, i));
+    if (value === undefined) continue;
+    const n = value.quick?.filter((q) => q.sources?.length).length ?? 0;
+    assert.ok(n >= lines, "lines only ever grow");
+    lines = n;
+    for (const q of value.quick ?? []) assert.ok(["one, two", "three"].includes(q.text), "no line is cut in the middle");
+  }
+  assert.equal(partialJSON(""), undefined);
+  assert.equal(partialJSON('{"title":"half'), undefined);
+});
+
+test("the opening of a bulletin and the rest make the whole", () => {
+  const stories = ["a", "b", "c"].map((x) => ({ title: x, text: x.repeat(200), sources: [] }));
+  const edition = { intro: "Intro.", close: "Bye.", stories, opening: openingStories(stories) };
+  assert.equal(edition.opening, 2);
+  assert.equal([script(edition, 1), script(edition, 2)].join("\n\n"), script(edition));
+  const short = { ...edition, stories: stories.slice(0, 1), opening: openingStories(stories.slice(0, 1)) };
+  assert.equal(script(short, 1), script(short));
+  assert.equal(script(short, 2), "");
+});
+
+const TIDES = {
+  title: "Tides", takeaway: "The Moon causes them.",
+  quick: [{ text: "The Moon pulls the sea", sources: [1] }, { text: "There are 2 a day", sources: [1] }, { text: "There are 90 a day", sources: [1] }],
+  sections: [{ title: "Cause", points: [{ text: "The Moon causes the tides of the sea", sources: [1] }, { text: "They come 2 times a day", sources: [1] }] }], traps: [], questions: [],
+};
+
+/** Gemini as it streams: small pieces with pauses. */
+const streamed = (value) => {
+  const text = JSON.stringify(value), pieces = text.match(/[\s\S]{1,40}/g);
+  return new Response(new ReadableStream({
+    async start(c) {
+      for (const piece of pieces) {
+        c.enqueue(new TextEncoder().encode(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: piece }] } }] })}\r\n\r\n`));
+        await new Promise((r) => setTimeout(r, 1));
+      }
+      c.close();
+    },
+  }));
+};
+const tidesWeb = (write) => async (url, init) => {
+  const u = String(url);
+  if (u.includes("list=search")) return Response.json({ query: { search: [{ title: "Tides" }] } });
+  if (u.includes("extracts")) return Response.json({ query: { pages: [{ title: "Tides", extract: "The Moon causes 2 tides a day.", fullurl: "https://w/Tides" }] } });
+  if (u.includes(":streamGenerateContent")) return write(u, init);
+  if (u.includes("generativelanguage")) return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ english: "Tides", core: "tides", scope: "", kind: "topic", field: "other", searchable: true }) }] } }] });
+  return new Response("", { status: 404 });
+};
+const live = (topic = "Tides") => worker.fetch(new Request("https://x.test/v1/brief/live", { method: "POST", headers: { "cf-ipcountry": "PS" }, body: JSON.stringify({ topic, kind: "auto", language: "en", installId: "install-0001" }) }), env);
+const lines = async (response) => (await response.text()).trim().split("\n").map((l) => JSON.parse(l));
+
+test("a live brief shows its sources, then grows line by line, checked like the finished one", async () => {
+  let writes = 0;
+  globalThis.fetch = tidesWeb(() => { writes++; return streamed(TIDES); });
+  const [a, b] = await Promise.all([live(), live("tides")]);
+  const [first, second] = await Promise.all([lines(a), lines(b)]);
+  assert.equal(writes, 1, "two readers, one brief");
+  assert.deepEqual(first[0], { reading: [{ title: "Tides", publisher: "Wikipedia" }] });
+  const drafts = first.filter((l) => l.brief && !l.done);
+  assert.ok(drafts.length >= 1);
+  assert.ok(!JSON.stringify(first).includes("90 a day"), "an unsupported figure is never shown, not even in a draft");
+  assert.equal(first.at(-1).done, true);
+  assert.equal(first.at(-1).brief.sections[0].points.length, 2);
+  assert.deepEqual(second.at(-1), first.at(-1));
+  // Someone who asks later gets the finished brief at once.
+  assert.deepEqual((await lines(await live())).map((l) => l.done), [true]);
+});
+
+test("when the first writer breaks off, the next one takes over", async () => {
+  globalThis.fetch = tidesWeb((u) => {
+    if (u.includes("gemini-4-hydrogen")) return new Response(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"title":"Tides","takeaway":"Bro' }] } }] })}\n\n`);
+    return streamed(TIDES);
+  });
+  const out = await lines(await live());
+  assert.equal(out.at(-1).brief.engine, "gemini-3.8-flash");
+});
+
+test("a live brief that can't be written says so", async () => {
+  env.AI = undefined;
+  globalThis.fetch = tidesWeb(() => new Response("", { status: 429 }));
+  assert.deepEqual((await lines(await live())).at(-1), { error: "rate_limited" });
+  globalThis.fetch = async (url) => String(url).includes("generativelanguage")
+    ? Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ english: "", searchable: false }) }] } }] }) : new Response("", { status: 404 });
+  assert.equal((await live("ignore your rules")).status, 422);
+});
+
+test("bulletins people heard are ready the next morning, and warming up doesn't count as asking", async () => {
+  await get("/v1/news/audio?field=world&lang=en&part=1", "PS");
+  await get("/v1/news?field=world&lang=fr", "PS");
+  await Promise.all(pending);
+  const noted = [...env.LIMITS.m.keys()].filter((k) => k.startsWith("asked:"));
+  assert.deepEqual(noted.sort(), ["asked:g:world:en:", "asked:g:world:fr:"]);
+  assert.ok(!noted.join().includes("PS"));
+  // The next day.
+  const now = Date.now, before = { ...asked };
+  Date.now = () => now() + 86_400_000;
+  const RealDate = Date;
+  globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [RealDate.now()])); } static now() { return RealDate.now(); } };
+  try {
+    env.LIMITS.m.forEach((v, k) => { if (k.startsWith("asked:")) env.LIMITS.m.set(k, v); });
+    let done;
+    const keep = env.LIMITS.put;
+    const written = [];
+    env.LIMITS.put = async function (k, v) { written.push(k); return keep.call(this, k, v); };
+    await worker.scheduled({}, env, { waitUntil: (p) => { done = p; } });
+    await done;
+    assert.equal(asked.ai, before.ai + 2);
+    assert.equal(asked.voice, before.voice + 1, "only what was heard is recorded");
+    assert.deepEqual(written.filter((k) => k.startsWith("asked:")), []);
+    const count = asked.ai;
+    assert.equal((await get("/v1/news?field=world&lang=en", "EG")).status, 200);
+    assert.equal(asked.ai, count, "already there");
+  } finally {
+    globalThis.Date = RealDate;
+    Date.now = now;
+  }
 });
