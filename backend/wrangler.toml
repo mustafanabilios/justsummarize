@@ -14,7 +14,9 @@ crons = ["6 3 * * *"]
 PROVIDER = "workers-ai"                  # what people send us: "workers-ai", "gemini" (paid key only) or "openai"
 WORKERS_AI_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
 PUBLIC_PROVIDER = "gemini"               # news and topic briefs, outside the EEA, UK and Switzerland; "" = Workers AI everywhere
-GEMINI_BEST_MODELS = "gemini-4-hydrogen,gemini-3.8-flash"   # 20 free requests a day each, then the small model
+GEMINI_BEST_MODELS = "gemini-4-hydrogen,gemini-3.8-flash"   # news: 20 free requests a day each, then the small model
+GEMINI_LIVE_MODELS = "gemini-3.8-flash,gemini-4-hydrogen"   # briefs, where someone is waiting: the quicker one first
+GEMINI_THINKING = "low"                  # measured 31 Dec 2026: first line in 5 s instead of 56, same depth in Arabic
 BRIEFS_ENABLED = "true"                  # remote kill switch for Briefs
 BRIEF_DAILY = "20"
 WARM_UP = "10"                           # bulletins made each morning before anyone asks

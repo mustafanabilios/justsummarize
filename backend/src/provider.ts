@@ -226,13 +226,14 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
     return own;
   }
   // Each free model has its own daily allowance: the good writers first, then the one that is always there.
-  const names = best ? (env.GEMINI_BEST_MODELS || "gemini-4-hydrogen,gemini-3.8-flash").split(",").map((n) => n.trim()).filter(Boolean) : [];
-  // A good writer needs up to 50 seconds; the small one takes five, so it steps in last.
-  const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : [45_000, 15_000];
-  const chain: { name: string; provider: Provider }[] = [
-    ...names.map((name) => ({ name, provider: gemini(env, name) })),
+  // Someone waits for a brief, so it starts with the quicker good writer; bulletins start with the other one.
+  const writers = (list: string) => [
+    ...(best ? list.split(",").map((n) => n.trim()).filter(Boolean) : []).map((name) => ({ name, provider: gemini(env, name) })),
     { name: "gemini-lite", provider: gemini(env) },
   ];
+  // A good writer needs up to 50 seconds; the small one takes five, so it steps in last.
+  const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : [45_000, 15_000];
+  const chain: { name: string; provider: Provider }[] = writers(env.GEMINI_BEST_MODELS || "gemini-4-hydrogen,gemini-3.8-flash");
   const reserveWriter = env.AI ? sharedWorkersAI(env) : undefined;
   const result: Provider = {
     // Free models are sometimes slow or refuse. The next one starts when one fails, or alongside
@@ -274,10 +275,11 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
     },
   };
   if (best) {
-    // The first model to put words down keeps the page; the others stop. A model gets time to think
-    // before the next one joins it, and the small one joins last.
+    // The first model to put words down keeps the page; the others stop. Told to think briefly, a good
+    // writer starts within about five seconds; the small one, whose Arabic is weaker, joins last.
+    const chain = writers(env.GEMINI_LIVE_MODELS || "gemini-3.8-flash,gemini-4-hydrogen");
     result.stream = (prompt, schema, maxTokens, onText) => new Promise((resolve, reject) => {
-      const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : [25_000, 25_000];
+      const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : [9_000, 6_000];
       const stops = chain.map(() => new AbortController());
       let next = 0;
       let running = 0;

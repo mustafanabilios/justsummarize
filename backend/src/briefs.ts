@@ -126,8 +126,11 @@ export function verifier(items: Item[]) {
 }
 
 const SCRIPTS = /[\p{Script=Hebrew}\p{Script=Armenian}\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hangul}\p{Script=Thai}\p{Script=Georgian}\p{Script=Devanagari}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+/** A Greek letter alone is a symbol (α, μ); inside an Arabic word it is a slip. */
+const MIXED = /\p{Script=Arabic}\p{Script=Greek}|\p{Script=Greek}\p{Script=Arabic}/u;
 /** Small models slip letters of another alphabet into a word. Such a line is dropped, not repaired. */
-export const hasStrayLetters = (s: string, language: string) => /^(ar|en|es|fr|de|pt|it|nl|tr|pl|sv|id|ms)/.test(language) && SCRIPTS.test(s);
+export const hasStrayLetters = (s: string, language: string) =>
+  /^(ar|en|es|fr|de|pt|it|nl|tr|pl|sv|id|ms)/.test(language) && (SCRIPTS.test(s) || MIXED.test(s));
 
 const clean = (s: unknown) => String(s ?? "").replace(/\s*\[[\d\s,،;-]+\]/g, "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 

@@ -302,11 +302,11 @@ test("a live brief shows its sources, then grows line by line, checked like the 
 
 test("when the first writer breaks off, the next one takes over", async () => {
   globalThis.fetch = tidesWeb((u) => {
-    if (u.includes("gemini-4-hydrogen")) return new Response(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"title":"Tides","takeaway":"Bro' }] } }] })}\n\n`);
+    if (u.includes("gemini-3.8-flash")) return new Response(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"title":"Tides","takeaway":"Bro' }] } }] })}\n\n`);
     return streamed(TIDES);
   });
   const out = await lines(await live());
-  assert.equal(out.at(-1).brief.engine, "gemini-3.8-flash");
+  assert.equal(out.at(-1).brief.engine, "gemini-4-hydrogen");
 });
 
 test("a live brief that can't be written says so", async () => {

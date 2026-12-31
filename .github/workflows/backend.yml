@@ -12,6 +12,12 @@ on:
       bench:
         description: "true = only compare the writing models (time and content); nothing is deployed"
         default: "false"
+      runs:
+        description: "bench: brief models, model:thinking,…"
+        default: ""
+      news:
+        description: "bench: news models, model:thinking,…"
+        default: ""
 
 concurrency:
   group: backend
@@ -30,6 +36,8 @@ jobs:
       - name: Compare
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RUNS: ${{ inputs.runs }}
+          NEWS: ${{ inputs.news }}
         run: node --experimental-transform-types tools/ci/bench.mjs
   deploy:
     if: ${{ inputs.bench != 'true' }}

@@ -25,3 +25,13 @@ for (const [language, plan] of Object.entries(plans)) {
     } catch (error) { console.log(`\n=== ${name}: failed after ${at()}s (sources ${sources}s): ${error.code ?? error.message}`); }
   }));
 }
+
+// The bulletin, written by one model at a time.
+const { makeEdition } = await import("../../backend/src/news.ts");
+for (const [model, thinking] of (process.env.NEWS || "gemini-4-hydrogen:low,gemini-3.8-flash:low,gemini-3.8-flash:").split(",").map((r) => r.split(":"))) {
+  const began = Date.now();
+  try {
+    const e = await makeEdition({ ...env(thinking), PUBLIC_PROVIDER: "gemini", GEMINI_BEST_MODELS: model, HEDGE_MS: "85000" }, "world", "ar", "", "PS");
+    console.log(`\n=== news ar ${model} ${thinking || "own choice"}: ${((Date.now() - began) / 1000).toFixed(1)}s, ${e.engine}, ${e.stories.length} stories, opening ${e.opening}\n${e.title}\n${e.intro}\n${e.stories.map((s) => `- ${s.title}: ${s.text}`).join("\n")}\n${e.close}`);
+  } catch (error) { console.log(`\n=== news ar ${model} ${thinking || "own choice"}: failed after ${((Date.now() - began) / 1000).toFixed(1)}s: ${error.code ?? error.message}`); }
+}

@@ -37,6 +37,8 @@ export interface Env {
   SITE_URL?: string;
   /** How long the better free models may think before they write: "low", "medium", "high"; empty = their own choice. */
   GEMINI_THINKING?: string;
+  /** The order for briefs that are read while they are written. */
+  GEMINI_LIVE_MODELS?: string;
   /** The same for the small model; empty = "minimal". */
   GEMINI_LITE_THINKING?: string;
 }
