@@ -1,0 +1,44 @@
+{
+ "referenceName": "Briefs and news launch 3.2",
+ "deepLink": "justsummarize://briefs",
+ "publishStart": "2027-01-08T09:00:00Z",
+ "eventStart": "2027-01-09T09:00:00Z",
+ "eventEnd": "2027-02-08T09:00:00Z",
+ "localizations": {
+  "en-US": {
+   "name": "Briefs and Audio News",
+   "shortDescription": "Any subject, every side. Today’s news, read aloud.",
+   "longDescription": "Name a subject and read every side of it, with sources. Then hear the last 24 hours in under five minutes."
+  },
+  "ar-SA": {
+   "name": "الموجزات ونشرات الأخبار",
+   "shortDescription": "أي موضوع بكل جوانبه، وأخبار اليوم مقروءة لك.",
+   "longDescription": "اكتب موضوعًا واقرأ كل جوانبه مع مصادره، ثم استمع إلى أخبار آخر 24 ساعة في أقل من خمس دقائق."
+  },
+  "es-ES": {
+   "name": "Temas y Noticias en Audio",
+   "shortDescription": "Cualquier tema al completo y las noticias en voz.",
+   "longDescription": "Nombra un tema y míralo por todos sus lados, con fuentes. Después, escucha las últimas 24 horas en cinco minutos."
+  },
+  "fr-FR": {
+   "name": "Synthèses et Infos Audio",
+   "shortDescription": "Un sujet en entier, et l’actualité lue pour vous.",
+   "longDescription": "Nommez un sujet, lisez-en tous les aspects avec leurs sources, puis écoutez les dernières 24 h en cinq minutes."
+  },
+  "de-DE": {
+   "name": "Überblicke und Audio-News",
+   "shortDescription": "Jedes Thema ganz, und Nachrichten zum Hören.",
+   "longDescription": "Nenne ein Thema und lies alle Seiten, mit Quellen. Dann hör die letzten 24 Stunden in unter fünf Minuten."
+  },
+  "pt-BR": {
+   "name": "Temas e Notícias em Áudio",
+   "shortDescription": "Qualquer tema por inteiro e as notícias em áudio.",
+   "longDescription": "Diga um tema e leia todos os lados, com fontes. Depois ouça as últimas 24 horas em menos de cinco minutos."
+  },
+  "en-GB": {
+   "name": "Briefs and Audio News",
+   "shortDescription": "Any subject, every side. Today’s news, read aloud.",
+   "longDescription": "Name a subject and read every side of it, with sources. Then hear the last 24 hours in under five minutes."
+  }
+ }
+}

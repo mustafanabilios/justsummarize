@@ -67,6 +67,16 @@ for (const page of await all(`/v1/apps/${APP_ID}/appCustomProductPages`)) {
     } catch (e) { say(`product page "${page.attributes.name}": ${e.message}`); }
   }
 }
+// So do finished in-app events, unless their day has passed.
+for (const event of await all(`/v1/apps/${APP_ID}/appEvents`)) {
+  if (event.attributes.eventState !== "READY_FOR_REVIEW" && event.attributes.eventState !== "DRAFT") continue;
+  try {
+    await api("POST", "/v1/reviewSubmissionItems", { data: { type: "reviewSubmissionItems", relationships: {
+      reviewSubmission: { data: { type: "reviewSubmissions", id: submission.id } },
+      appEvent: { data: { type: "appEvents", id: event.id } } } } });
+    say(`event "${event.attributes.referenceName}" added`);
+  } catch (e) { say(`event "${event.attributes.referenceName}": ${e.message}`); }
+}
 const items = await all(`/v1/reviewSubmissions/${submission.id}/items`);
 if (!items.length) {
   for (const p of await all(`/v1/apps/${APP_ID}/inAppPurchasesV2`)) say(`IAP ${p.attributes.productId}: ${p.attributes.state}`);

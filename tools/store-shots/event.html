@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- The film of the App Store event about Briefs and the news, drawn frame by frame by event.js.
+     Apple asks for no words or logos in it. One golden line is a subject underlined, a story's timeline
+     and the newsreader's voice, then the underline again, so that it repeats without a seam. -->
+<meta charset="utf-8">
+<style>body { margin: 0; background: #000 } canvas { display: block }</style>
+<canvas id="c"></canvas>
+<script>
+const canvas = document.getElementById("c"), g = canvas.getContext("2d");
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const span = (t, from, to) => ease((t - from) / (to - from));
+/** Up, over a little, and back to 1. */
+const pop = (t, from, length = 0.5) => { const x = clamp((t - from) / length); return x <= 0 ? 0 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; };
+const GOLD = "#FFC56B", NAVY = "#0A1A3F", SKY = "#CFE3FF";
+const climb = (x) => -0.8 + 1.6 * (x * x * (3 - 2 * x)) + 0.12 * Math.sin(x * Math.PI * 4);
+
+function pill(x, y, w, h, fill, alpha = 1) {
+  if (w <= 0 || h <= 0 || alpha <= 0) return;
+  g.globalAlpha = alpha; g.fillStyle = fill;
+  g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill(); g.globalAlpha = 1;
+}
+function dot(x, y, r, fill, alpha = 1, ring) {
+  if (r <= 0 || alpha <= 0) return;
+  g.globalAlpha = alpha; g.fillStyle = fill;
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  if (ring) { g.lineWidth = ring; g.strokeStyle = NAVY; g.stroke(); }
+  g.globalAlpha = 1;
+}
+
+window.draw = (t, W, H) => {
+  if (canvas.width !== W) { canvas.width = W; canvas.height = H; }
+  const tall = H > W;
+  const back = g.createLinearGradient(0, 0, W * 0.25, H);
+  back.addColorStop(0, "#0A1738"); back.addColorStop(1, "#0A3FA8");
+  g.fillStyle = back; g.fillRect(0, 0, W, H);
+
+  // The store writes over the lower part, so everything happens above it.
+  const width = tall ? W * 0.84 : W * 0.62, left = (W - width) / 2, u = width / 100;
+  const top = tall ? H * 0.17 : H * 0.17;
+  const ask = 1 - span(t, 3.1, 3.7), story = span(t, 3.3, 3.9) * (1 - span(t, 6.3, 6.9)), news = span(t, 6.6, 7.2) * (1 - span(t, 9.3, 9.8));
+  const flat = top + 13 * u, middle = top + (tall ? 34 : 24) * u;
+  const toStory = span(t, 3.1, 4.0), toNews = span(t, 6.3, 7.2), toFlat = span(t, 9.2, 10);
+  const lineY = flat + (middle - flat) * toStory * (1 - toFlat);
+  const tallness = (tall ? 22 : 17) * u;
+
+  // The subject, typed letter by letter.
+  const words = [17, 26, 13];
+  let x = left, typed = clamp((t - 0.35) / 1.1) * 62;
+  for (const w of words) {
+    const shown = Math.min(w, Math.max(0, typed)); typed -= w + 3;
+    pill(x, top + 1 * u, shown * u, 7 * u, "#fff", ask);
+    x += (w + 3) * u;
+  }
+
+  // Sources come together into the page.
+  const from = tall ? [[12, 74, -0.16], [66, 58, 0.12], [40, 92, -0.08]] : [[6, 44, -0.16], [76, 28, 0.12], [44, 50, -0.08]];
+  from.forEach(([fx, fy, turn], i) => {
+    const inn = pop(t, 1.35 + i * 0.12), go = span(t, 1.95 + i * 0.06, 2.45 + i * 0.06);
+    const w = 21 * u * inn * (1 - 0.7 * go), h = 8 * u * inn * (1 - 0.7 * go);
+    const cx = left + fx * u + (left + 12 * u - left - fx * u) * go, cy = top + fy * u + (flat + 9 * u - top - fy * u) * go;
+    g.save(); g.translate(cx, cy); g.rotate(turn * (1 - go));
+    pill(-w / 2, -h / 2, w, h, SKY, (1 - go * go) * ask);
+    pill(-w / 2 + w * 0.18, -h * 0.09, w * 0.64, h * 0.18, NAVY, 0.55 * (1 - go) * ask * clamp(inn));
+    g.restore();
+  });
+  // Every line of the page ends in the number of its source: here a golden dot.
+  const rows = tall ? [82, 70, 78, 58, 80, 66] : [82, 70, 78, 58];
+  rows.forEach((w, i) => {
+    const on = span(t, 2.25 + i * 0.1, 2.6 + i * 0.1), y = flat + (9 + i * 7.4) * u;
+    pill(left, y, w * u * on, 2.6 * u, "#fff", (i ? 0.62 : 0.95) * ask);
+    dot(left + (w + 3.4) * u, y + 1.3 * u, 1.5 * u * pop(t, 2.5 + i * 0.1, 0.35), GOLD, ask);
+  });
+
+  // The line itself.
+  const y = (p) => {
+    const path = climb(p) * toStory * (1 - toNews);
+    const voice = Math.sin(p * Math.PI * 34 + t * 5) * Math.sin(p * Math.PI) * (0.42 + 0.4 * Math.abs(Math.sin(p * 9.3 + t * 2.6)));
+    return lineY - tallness * (path + voice * toNews * (1 - toFlat));
+  };
+  g.strokeStyle = GOLD; g.lineWidth = 1.05 * u; g.lineCap = g.lineJoin = "round";
+  g.shadowColor = "rgba(255,197,107,.55)"; g.shadowBlur = 2.6 * u;
+  g.beginPath();
+  for (let i = 0; i <= 400; i++) { const p = i / 400; i ? g.lineTo(left + width * p, y(p)) : g.moveTo(left, y(0)); }
+  g.stroke(); g.shadowBlur = 0;
+
+  // A story: its turning points light up until today.
+  [0.03, 0.27, 0.51, 0.75, 0.97].forEach((p, i, all) => {
+    const last = i === all.length - 1, r = (last ? 3.1 : 1.9) * u * pop(t, 3.95 + i * 0.28, 0.45);
+    if (last) dot(left + width * p, y(p), 3.1 * u * (1 + 1.6 * span(t, 5.2, 6.2)), GOLD, 0.35 * (1 - span(t, 5.2, 6.2)) * story * (t > 5.2 ? 1 : 0));
+    dot(left + width * p, y(p), r, last ? GOLD : "#fff", story, 0.6 * u);
+    const w = [15, 18, 13, 16, 0][i] * u * span(t, 4.1 + i * 0.28, 4.4 + i * 0.28);
+    pill(left + width * p - (i ? w / 2 : 1.5 * u), y(p) - 7.5 * u, w, 2.2 * u, "#fff", 0.7 * story);
+  });
+  const card = span(t, 5.25, 5.7), cw = 40 * u, ch = 17 * u, cx = left + width - cw, cy = lineY + (tall ? 8 : 5) * u + (1 - card) * 4 * u;
+  g.globalAlpha = card * story; g.fillStyle = "#fff"; g.beginPath(); g.roundRect(cx, cy, cw, ch, 3 * u); g.fill(); g.globalAlpha = 1;
+  pill(cx + 3.5 * u, cy + 3.4 * u, 10 * u, 2.2 * u, GOLD, card * story);
+  pill(cx + 3.5 * u, cy + 7.8 * u, 32 * u, 2 * u, NAVY, 0.85 * card * story);
+  pill(cx + 3.5 * u, cy + 11.8 * u, 23 * u, 2 * u, NAVY, 0.45 * card * story);
+
+  // The bulletin: the place in the reading, and its button.
+  const play = 0.04 + 0.92 * clamp((t - 7.1) / 2.3);
+  pill(left + width * play - 0.55 * u, lineY - tallness * 1.05, 1.1 * u, tallness * 2.1, "#fff", news);
+  const by = lineY + tallness + (tall ? 12 : 9) * u, br = 6.2 * u * (news > 0 ? 0.8 + 0.2 * news : 0);
+  dot(W / 2, by, br, GOLD, news);
+  pill(W / 2 - 2.5 * u, by - 2.6 * u, 1.7 * u, 5.2 * u, NAVY, news); pill(W / 2 + 0.8 * u, by - 2.6 * u, 1.7 * u, 5.2 * u, NAVY, news);
+};
+</script>
