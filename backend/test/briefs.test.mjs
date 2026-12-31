@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import worker, { Desk } from "../.test-build/index.js";
-import { subjectKey, assemble, figures, isInLanguage, matching, verifier } from "../.test-build/briefs.js";
+import { subjectKey, assemble, figures, matching, verifier } from "../.test-build/briefs.js";
+import { isInLanguage } from "../.test-build/language.js";
 import { aboutCountry, editionDay } from "../.test-build/news.js";
 import { allowsGeminiFree, publicProvider } from "../.test-build/provider.js";
 import { cleanArticle, paperText, parseEvents, parseFeed } from "../.test-build/sources.js";
@@ -67,6 +68,8 @@ test("language check", () => {
   assert.ok(isInLanguage("يبدأ العلاج بمحلول ORS", "ar"));
   assert.ok(!isInLanguage("Treatment starts with ORS", "ar"));
   assert.ok(isInLanguage("anything", "fr"));
+  assert.ok(isInLanguage("Le conseil a approuvé un plan pour étendre le réseau de bus de la ville", "fr"));
+  assert.ok(!isInLanguage("The city council approved a plan to expand the bus network by twelve routes", "fr"));
 });
 
 test("Gemini's free service is never used for Europe, the UK, Switzerland or unknown places", () => {

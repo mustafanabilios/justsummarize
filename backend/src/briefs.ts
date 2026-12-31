@@ -1,4 +1,5 @@
 import { ApiError } from "./env.ts";
+import { inLanguage } from "./language.ts";
 import { languageName } from "./prompts.ts";
 import type { Provider } from "./provider.ts";
 import { events, research, settle, wikipedia, type EventItem, type Item } from "./sources.ts";
@@ -168,26 +169,6 @@ export function assemble(raw: any, kind: BriefKind, isHealth: boolean, items: It
     return { title, url, publisher, ...(date ? { date } : {}) };
   });
   return brief;
-}
-
-/** Whether text is in the script of the language that was asked for. */
-export function isInLanguage(sample: string, language: string): boolean {
-  const scripts: Record<string, RegExp> = {
-    ar: /\p{Script=Arabic}/gu, fa: /\p{Script=Arabic}/gu, ur: /\p{Script=Arabic}/gu, he: /\p{Script=Hebrew}/gu, ru: /\p{Script=Cyrillic}/gu,
-    uk: /\p{Script=Cyrillic}/gu, zh: /\p{Script=Han}/gu, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu,
-    ko: /\p{Script=Hangul}/gu, hi: /\p{Script=Devanagari}/gu, bn: /\p{Script=Bengali}/gu,
-  };
-  const script = scripts[language.split("-")[0]!];
-  if (!script) return true;
-  const letters = sample.match(/\p{L}/gu)?.length ?? 0;
-  return letters === 0 || (sample.match(script)?.length ?? 0) / letters > 0.4;
-}
-
-/** Asks once more when a model answers in the language of the sources. */
-async function inLanguage(ai: Provider, language: string, prompt: { system: string; user: string }, schema: object, tokens: number): Promise<any> {
-  const first = (await ai.generate(prompt, schema, tokens)) as any;
-  if (isInLanguage(JSON.stringify(first?.sections ?? first).replace(/"\w+":/g, ""), language)) return first;
-  return ai.generate({ ...prompt, user: `${prompt.user}\n\nAnswer in ${languageName(language)}, not in English.` }, schema, tokens);
 }
 
 export interface Plan {

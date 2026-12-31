@@ -2,6 +2,7 @@
 // Privacy: request bodies are processed in memory and never stored or logged.
 
 import { ApiError, type Env } from "./env.ts";
+import { inLanguage } from "./language.ts";
 import { isPro, number, reserve, type Bucket } from "./limits.ts";
 import { askPrompt, flashcardPrompt, LENGTHS, MODES, partPrompt, SCHEMAS, summaryPrompt, type Length, type Mode } from "./prompts.ts";
 import { provider } from "./provider.ts";
@@ -97,11 +98,11 @@ async function summarize(request: Request, env: Env): Promise<Response> {
       if (!Number.isInteger(part) || !Number.isInteger(total) || part < 0 || total > MAX_PARTS || part >= total) {
         throw new ApiError(400, "invalid_request");
       }
-      const out = (await provider(env).generate(partPrompt(mode, output, text, part, total), SCHEMAS.notes, 2048)) as { notes?: string };
+      const out = (await inLanguage(provider(env), output, partPrompt(mode, output, text, part, total), SCHEMAS.notes, 2048)) as { notes?: string };
       return json({ notes: out.notes ?? "" });
     }
     const prompt = summaryPrompt(mode, length, output, title, text, stage === "reduce");
-    const result = (await provider(env).generate(prompt, SCHEMAS.summary, 4096)) as Record<string, unknown>;
+    const result = (await inLanguage(provider(env), output, prompt, SCHEMAS.summary, 4096)) as Record<string, unknown>;
     if (typeof result?.goldenLine !== "string" || typeof result?.summary !== "string") throw new ApiError(502, "bad_response");
     result.worthScore = Math.max(0, Math.min(10, Math.round(Number(result.worthScore) || 0)));
     return json({ result });
@@ -121,7 +122,7 @@ async function ask(request: Request, env: Env): Promise<Response> {
   const who = await caller(request, env, body.installId, body.appUserId);
   const limit = who.pro ? number(env.PRO_ASK_DAILY, 200) : number(env.FREE_ASK_DAILY, 100);
   return metered(env, who, "ask", limit, undefined, async () => {
-    const out = (await provider(env).generate(askPrompt(output, passages, history, question), SCHEMAS.answer, 1500)) as {
+    const out = (await inLanguage(provider(env), output, askPrompt(output, passages, history, question), SCHEMAS.answer, 1500, (x) => x?.answer)) as {
       answer?: string;
       quotes?: unknown;
     };
@@ -139,7 +140,7 @@ async function flashcards(request: Request, env: Env): Promise<Response> {
   const who = await caller(request, env, body.installId, body.appUserId);
   const limit = who.pro ? number(env.PRO_ASK_DAILY, 200) : number(env.FREE_ASK_DAILY, 100);
   return metered(env, who, "ask", limit, undefined, async () => {
-    const out = (await provider(env).generate(flashcardPrompt(count, output, text), SCHEMAS.cards, 3000)) as { cards?: any[] };
+    const out = (await inLanguage(provider(env), output, flashcardPrompt(count, output, text), SCHEMAS.cards, 3000)) as { cards?: any[] };
     const cards = (out.cards ?? [])
       .filter((c) => typeof c?.question === "string" && typeof c?.answer === "string")
       .slice(0, count);
@@ -157,8 +158,8 @@ const country = (request: Request): string | undefined =>
 async function desk(env: Env, name: string, work: DeskRequest): Promise<Response> {
   const response = await env.DESK.get(env.DESK.idFromName(name)).fetch("https://desk/", { method: "POST", body: JSON.stringify(work) });
   if (response.ok) return response;
-  const { error } = (await response.json().catch(() => ({}))) as { error?: string };
-  throw new ApiError(response.status, error ?? "server_error");
+  const { error, upstream } = (await response.json().catch(() => ({}))) as { error?: string; upstream?: string };
+  throw new ApiError(response.status, error ?? "server_error", upstream);
 }
 
 /** A brief on a named subject, written only from open sources. */
@@ -250,7 +251,7 @@ export default {
           return json({ error: "not_found" }, 404);
       }
     } catch (error) {
-      if (error instanceof ApiError) return json({ error: error.code }, error.status);
+      if (error instanceof ApiError) return json({ error: error.code, upstream: error.upstream }, error.status);
       console.log(`unhandled ${error instanceof Error ? error.name : "error"}`);
       return json({ error: "server_error" }, 500);
     }

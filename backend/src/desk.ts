@@ -19,7 +19,7 @@ export type DeskRequest =
   | { job: "edition" | "audio"; field: Field; language: string; country: string; from?: string };
 
 const fail = (error: unknown) => {
-  if (error instanceof ApiError) return Response.json({ error: error.code }, { status: error.status });
+  if (error instanceof ApiError) return Response.json({ error: error.code, upstream: error.upstream }, { status: error.status });
   console.log(`desk ${error instanceof Error ? error.name : "error"}`);
   return Response.json({ error: "server_error" }, { status: 500 });
 };

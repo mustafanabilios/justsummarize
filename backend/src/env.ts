@@ -35,7 +35,8 @@ export interface Env {
 
 /** An error whose `code` the app understands (see CloudErrorMapper in CloudContract.swift). */
 export class ApiError extends Error {
-  constructor(readonly status: number, readonly code: string) {
+  /** @param upstream what the service behind us answered, for the logs and the deploy check; never any content. */
+  constructor(readonly status: number, readonly code: string, readonly upstream?: string) {
     super(code);
   }
 }

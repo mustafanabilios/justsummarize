@@ -1,5 +1,6 @@
 import { ApiError, type Env } from "./env.ts";
-import { hasStrayLetters, isInLanguage, verifier } from "./briefs.ts";
+import { hasStrayLetters, verifier } from "./briefs.ts";
+import { isInLanguage } from "./language.ts";
 import { languageName } from "./prompts.ts";
 import { allowsGeminiFree, publicProvider } from "./provider.ts";
 import { earthquakes, events, healthAndScience, techHeadlines, type EventItem, type Item } from "./sources.ts";

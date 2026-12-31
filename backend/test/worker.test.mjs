@@ -54,6 +54,16 @@ test("summarize returns a clamped result and the engine header", async () => {
   assert.equal(sent.contents[0].parts[0].text.match(/<\/source>/g).length, 1, "source text cannot close its fence");
 });
 
+test("a summary in the language of the source is asked for once more", async () => {
+  const arabic = { ...SUMMARY, goldenLine: "سطر واحد يلخص النص كله.", worthReason: "سبب", summary: "ملخص قصير للنص.", keyPoints: ["نقطة"] };
+  let n = 0;
+  reply = () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(n++ ? arabic : SUMMARY) }] } }] });
+  const { result } = await (await post("v1/summarize", body())).json();
+  assert.equal(result.goldenLine, arabic.goldenLine);
+  assert.equal(n, 2);
+  assert.equal(JSON.parse(calls.at(-1).init.body).contents[0].parts[0].text.match(/<\/source>/g).length, 1);
+});
+
 test("each install has a daily cap", async () => {
   env.FREE_DAILY = "3";
   for (let i = 0; i < 3; i++) assert.equal((await post("v1/summarize", body())).status, 200);

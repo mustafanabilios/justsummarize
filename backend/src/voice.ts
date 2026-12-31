@@ -4,7 +4,7 @@ import { ApiError, type Env } from "./env.ts";
 /** Reads a script in one take and returns a small MP3. Only for public bulletins. */
 export async function studioVoice(env: Env, text: string): Promise<Uint8Array> {
   const models = [env.GEMINI_TTS_MODEL || "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
-  let status = 0;
+  const statuses: number[] = [];
   for (const model of models) {
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
@@ -16,8 +16,7 @@ export async function studioVoice(env: Env, text: string): Promise<Uint8Array> {
       signal: AbortSignal.timeout(170_000),
     });
     if (!response.ok) {
-      status = response.status;
-      console.log(`voice status ${status}`);
+      statuses.push(response.status);
       continue;
     }
     const data = (await response.json()) as any;
@@ -25,7 +24,9 @@ export async function studioVoice(env: Env, text: string): Promise<Uint8Array> {
     const audio = parts.map((p) => p?.inlineData?.data).filter((d): d is string => typeof d === "string");
     if (audio.length) return encode(audio.map(bytes));
   }
-  throw new ApiError(status === 429 ? 429 : 502, status === 429 ? "rate_limited" : "provider_error");
+  const isBusy = statuses.includes(429);
+  console.log(`voice ${statuses}`);
+  throw new ApiError(isBusy ? 429 : 502, isBusy ? "rate_limited" : "provider_error", `voice ${statuses}`);
 }
 
 function bytes(base64: string): Uint8Array {

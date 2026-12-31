@@ -50,6 +50,8 @@ for (const language of ["en", "ar"]) {
   try {
     const result = JSON.parse(r.body).result;
     ok = r.status === 200 && result.goldenLine && result.summary && result.keyPoints?.length > 0;
+    // An answer in the language of the source is the mistake customers would see first.
+    if (ok && language === "ar" && (result.goldenLine + result.summary).match(/[\u0600-\u06FF]/g)?.length < 60) ok = false;
     if (ok) detail = `golden line: ${result.goldenLine.slice(0, 90)}`;
   } catch {}
   report(ok, `summarize (${language})`, detail);
@@ -68,7 +70,7 @@ report(news.status === 200 && edition?.stories?.length > 1, "news", `${news.stat
 if (edition?.studio) {
   const audio = await call("v1/news/audio?field=world&lang=en");
   // The app falls back to the device voice, so a refused recording is not fatal.
-  report(audio.status === 200 && audio.type.includes("audio/mpeg"), "news recording", `${audio.status} ${audio.type}, ${audio.body.length} characters`, false);
+  report(audio.status === 200 && audio.type.includes("audio/mpeg"), "news recording", `${audio.status} ${audio.type}, ${audio.body.length} characters ${audio.status === 200 ? "" : audio.body.slice(0, 120)}`, false);
 }
 const brief = await post("v1/brief", { topic: "How tides work", kind: "auto", language: "en", installId });
 let made;
