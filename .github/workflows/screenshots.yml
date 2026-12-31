@@ -62,11 +62,28 @@ jobs:
           set -o pipefail
           tests=()
           IFS=, read -ra names <<< "$ONLY"
-          for name in "${names[@]}"; do tests+=("-only-testing:JustSummarizeUITests/ScreenshotTests/$name"); done
+          for name in "${names[@]}"; do tests+=("-only-testing:JustSummarizeUITests/$([[ $name == */* ]] || echo ScreenshotTests/)$name"); done
           [ ${#tests[@]} -gt 0 ] || tests=(-only-testing:JustSummarizeUITests/ScreenshotTests)
+          if [ -n "$ONLY" ]; then
+            # Where the main thread is, every few seconds: shows a hang that a screenshot can't explain.
+            (n=0; while sleep 6; do
+              pid=$(pgrep -f 'JustSummarize\.app/JustSummarize' | head -1); [ -n "$pid" ] || continue
+              n=$((n+1)); sample "$pid" 1 -mayDie -file "build/sample-$(printf %03d $n).txt" >/dev/null 2>&1 || true
+            done) & SAMPLER=$!
+          fi
           xcodebuild test-without-building -project JustSummarize.xcodeproj -scheme JustSummarize \
             -destination "id=$UDID" -derivedDataPath build/dd \
-            "${tests[@]}" -resultBundlePath build/screenshots.xcresult 2>&1 | tail -30 || true
+            "${tests[@]}" -resultBundlePath build/screenshots.xcresult 2>&1 | grep -vE "^    t = .*(Find|Checking|Synthesize)" | tail -60 || true
+          if [ -n "$ONLY" ]; then
+            kill $SAMPLER || true
+            for f in build/sample-*.txt; do
+              # Samples of a busy or blocked main thread only; an idle one waits in its run loop.
+              if ! grep -A14 "com.apple.main-thread" "$f" | grep -q "CFRunLoopServiceMachPort"; then
+                echo "=== $f"; grep -A70 "com.apple.main-thread" "$f" | cut -c1-200
+              fi
+            done | head -700
+            mkdir -p screenshots/samples; cp build/sample-*.txt screenshots/samples/ || true
+          fi
           xcrun xcresulttool export attachments --path build/screenshots.xcresult --output-path screenshots
           python3 - <<'PY'
           import json, pathlib
