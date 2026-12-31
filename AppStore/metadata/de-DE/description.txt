@@ -1,6 +1,21 @@
 Weniger lesen. Mehr wissen.
 
-Füge einen Link ein, öffne ein PDF oder wähle ein YouTube-Video und erhalte den Satz, auf den es ankommt, einen Wert, der zeigt, ob sich das Original lohnt, und eine klare Zusammenfassung, die du befragen, lernen und teilen kannst. Starte mit 10 kostenlosen Zusammenfassungen. Kein Abo. Ohne Konto nutzbar; die Anmeldung mit Apple ist optional.
+Nenne ein Thema und sieh es von allen Seiten, mit Quellen. Hör die Nachrichten von heute in unter fünf Minuten, gratis. Oder bring deins mit: Füge einen Link ein, öffne ein PDF oder wähle ein YouTube-Video und erhalte den Satz, auf den es ankommt, einen Wert, der zeigt, ob es sich lohnt, und eine klare Zusammenfassung. Starte mit 10 kostenlosen Credits. Kein Abo. Ohne Konto nutzbar; die Anmeldung mit Apple ist optional.
+
+ÜBERBLICKE: NENNE EIN THEMA
+Gib ein Thema ein und lies los, während der Rest geschrieben wird.
+• Kurz: die Idee in einer halben Minute
+• Prüfung: alle Seiten, typische Fehler und Fragen zum Testen
+• Geschichten: Nenne ein Thema aus den Nachrichten und lies Anfang, Wendepunkte und was in den letzten Tagen geschah
+• Eine Zahl in jeder Zeile öffnet ihre Quelle
+• Anhören, exportieren oder in Lernkarten verwandeln
+
+NACHRICHTEN VON HEUTE, VORGELESEN
+Die letzten 24 Stunden in unter fünf Minuten. Gratis, jeden Tag.
+• Welt, Politik, Technik und KI, Gesundheit und Wissenschaft, Planet oder dein Land
+• Sperr dein iPhone und hör weiter
+• Lies den Text mit und öffne die Quellen jeder Meldung
+• Von KI geschrieben und gesprochen
 
 ZUSAMMENFASSEN
 • Webartikel und Links
@@ -15,12 +30,6 @@ DAS WICHTIGSTE ZUERST
 • Lohnt-sich-Wert: 0 bis 10, ob sich die ganze Quelle lohnt, mit Begründung
 • Modi: Kurzfassung, Kernpunkte, Lernnotizen, Forschungsartikel, Leitlinien, Meeting und Vorlesung
 • Kurz, mittel oder ausführlich
-
-ÜBERBLICKE: NENNE EIN THEMA
-Gib ein Thema ein und erhalte es aus offenen Quellen, mit einer Zahl in jeder Zeile, die ihre Quelle öffnet. Kurz gibt dir die Idee in einer halben Minute. Prüfung zeigt alle Seiten, typische Fehler und Fragen zum Testen. Nenne ein Thema aus den Nachrichten und lies Anfang, Wendepunkte und das Neueste.
-
-NACHRICHTEN VON HEUTE, VORGELESEN
-Wähle einen Bereich oder dein Land und höre die letzten 24 Stunden in unter fünf Minuten, gratis, mit Text und Quellen. Von KI geschrieben und gesprochen.
 
 DEINEN LESESTAPEL SICHTEN
 Füge bis zu 20 Links auf einmal ein. Jeder wird zusammengefasst und nach Lohnt-sich-Wert sortiert: ganz lesen, Zusammenfassung reicht oder überspringen.
@@ -37,7 +46,7 @@ Wenn Apple Intelligence dein iPhone und deine Sprache unterstützt, entsteht die
 ARABISCH UND MEHR ALS 20 SPRACHEN
 
 CREDITS STATT ABO
-Zum Start schenken wir dir 10 Credits, alles ist freigeschaltet. Ein Credit ist eine Zusammenfassung; Fragen, Lernkarten und Export sind enthalten, und eine fehlgeschlagene kostet nichts. Brauchst du mehr, kaufst du einmalig ein Paket mit 50, 100 oder 200 Credits. Credits verfallen nie und bleiben auf deinem iPhone. Bestehende Abos bleiben unbegrenzt (faire Nutzung).
+Zum Start schenken wir dir 10 Credits, alles ist freigeschaltet. Ein Credit ist eine Zusammenfassung oder ein Überblick; Fragen, Lernkarten und Export sind enthalten, und eine fehlgeschlagene kostet nichts. Brauchst du mehr, kaufst du einmalig ein Paket mit 50, 100 oder 200 Credits. Credits verfallen nie und bleiben auf deinem iPhone. Bestehende Abos bleiben unbegrenzt (faire Nutzung).
 
 Zusammenfassungen können Fehler enthalten. Keine medizinische Beratung. Prüfe die Quelle.
 

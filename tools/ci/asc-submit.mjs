@@ -55,6 +55,18 @@ try {
     relationships: { reviewSubmission: { data: { type: "reviewSubmissions", id: submission.id } }, appStoreVersion: { data: { type: "appStoreVersions", id: v.id } } } } });
   say("version added to the submission");
 } catch (e) { say(`add version: ${e.message}`); }
+// Custom product pages that are ready go along with it. A page that can't doesn't hold the version back.
+for (const page of await all(`/v1/apps/${APP_ID}/appCustomProductPages`)) {
+  for (const pv of await all(`/v1/appCustomProductPages/${page.id}/appCustomProductPageVersions`)) {
+    if (pv.attributes.state !== "PREPARE_FOR_SUBMISSION") continue;
+    try {
+      await api("POST", "/v1/reviewSubmissionItems", { data: { type: "reviewSubmissionItems", relationships: {
+        reviewSubmission: { data: { type: "reviewSubmissions", id: submission.id } },
+        appCustomProductPageVersion: { data: { type: "appCustomProductPageVersions", id: pv.id } } } } });
+      say(`product page "${page.attributes.name}" added`);
+    } catch (e) { say(`product page "${page.attributes.name}": ${e.message}`); }
+  }
+}
 const items = await all(`/v1/reviewSubmissions/${submission.id}/items`);
 if (!items.length) {
   for (const p of await all(`/v1/apps/${APP_ID}/inAppPurchasesV2`)) say(`IAP ${p.attributes.productId}: ${p.attributes.state}`);

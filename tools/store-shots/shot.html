@@ -82,7 +82,7 @@ sub.textContent = q.get("sub") || "";
 
 // Phone layouts, different on every screen.
 const L = {
-  1: { left: 420, top: 1320, rot: 9, w: 1090 },
+  1: { left: 115, top: 1180, rot: 0, w: 1090 },
   2: { left: 115, top: 1120, rot: 0, w: 1090 },
   3: { left: 115, top: 1120, rot: 0, w: 1090 },
   4: { left: 115, top: 1120, rot: 0, w: 1090 },
@@ -90,7 +90,14 @@ const L = {
   6: { left: 115, top: 1120, rot: 0, w: 1090 },
   7: { left: 115, top: 1120, rot: 0, w: 1090 },
 }[n] || { left: 115, top: 1120, rot: 0, w: 1090 };
-if (n === 1) { cap.style.fontSize = (rtl ? 170 : 180) + "px"; cap.style.top = "250px"; }
+if (n === 1) { cap.style.fontSize = (rtl ? 170 : 180) + "px"; }
+// A headline broken by hand keeps its lines: it gets smaller instead of breaking again.
+const fitCaption = () => {
+  if (!cap.textContent.includes("\n")) return;
+  cap.style.whiteSpace = "pre"; cap.style.right = "auto";
+  while (cap.offsetWidth > W - 200) cap.style.fontSize = parseFloat(getComputedStyle(cap).fontSize) - 2 + "px";
+  cap.style.right = "100px";
+};
 const phone = document.createElement("div");
 phone.className = "phone";
 const left = rtl ? W - L.left - L.w : L.left;
@@ -118,8 +125,9 @@ for (const spec of (q.get("calls") || "").split(";").filter(Boolean)) {
   s.appendChild(el);
 }
 im.onload = () => document.fonts.ready.then(() => {
+  fitCaption();
   let size = parseFloat(getComputedStyle(cap).fontSize);
-  const maxH = n === 1 ? 640 : 420;
+  const maxH = 440;
   while (cap.scrollHeight > maxH && size > 60) { size -= 4; cap.style.fontSize = size + "px"; }
   sub.style.top = cap.offsetTop + cap.offsetHeight + 36 + "px";
   document.body.dataset.ready = "1";

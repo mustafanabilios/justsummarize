@@ -41,7 +41,7 @@ const mediaFor = (kind, locale, ext) => {
 const screenshotFiles = (locale) => {
   for (const lang of [mediaLanguage(locale), "en"]) {
     const dir = join(MEDIA, "screenshots", lang);
-    if (existsSync(dir)) return readdirSync(dir).filter((f) => f.endsWith(".png")).sort().map((f) => join(dir, f));
+    if (existsSync(dir)) return readdirSync(dir).filter((f) => f.endsWith(".png")).sort((a, b) => parseInt(a) - parseInt(b)).map((f) => join(dir, f));
   }
   return [];
 };

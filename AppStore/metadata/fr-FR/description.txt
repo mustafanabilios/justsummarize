@@ -1,6 +1,21 @@
 Lisez moins. Sachez plus.
 
-Collez un lien, ouvrez un PDF ou choisissez une vidéo YouTube, et obtenez la phrase qui compte, une note qui indique si l’original vaut votre temps, et un résumé clair à interroger, réviser et partager. Commencez avec 10 résumés offerts. Sans abonnement. Sans compte obligatoire ; la connexion avec Apple est facultative.
+Nommez un sujet et voyez-en tous les aspects, avec les sources. Écoutez l’actualité du jour en moins de cinq minutes, gratuitement. Ou apportez le vôtre : collez un lien, ouvrez un PDF ou choisissez une vidéo YouTube, et obtenez la phrase qui compte, une note qui dit si l’original vaut votre temps, et un résumé clair. Commencez avec 10 crédits offerts. Sans abonnement. Sans compte obligatoire ; la connexion avec Apple est facultative.
+
+SYNTHÈSES : NOMMEZ UN SUJET
+Saisissez un sujet et commencez à lire pendant que la suite s’écrit.
+• Rapide : l’idée en trente secondes
+• Examen : tous les aspects, les pièges fréquents et des questions pour vous tester
+• Récits : nommez un sujet d’actualité et lisez ses débuts, ses tournants et ce qui s’est passé ces derniers jours
+• Le numéro de chaque ligne ouvre sa source
+• Écoutez, exportez ou transformez en fiches
+
+L’ACTUALITÉ DU JOUR, LUE POUR VOUS
+Les dernières 24 heures en moins de cinq minutes. Gratuit, chaque jour.
+• Monde, politique, tech et IA, santé et sciences, planète, ou votre pays
+• Verrouillez l’iPhone et continuez d’écouter
+• Suivez le texte et ouvrez les sources de chaque sujet
+• Écrit et lu par une IA
 
 RÉSUMEZ
 • Articles et liens web
@@ -15,12 +30,6 @@ L’ESSENTIEL D’ABORD
 • Note d’intérêt : de 0 à 10, faut-il lire la source en entier, et pourquoi
 • Modes : en bref, points clés, notes d’étude, article scientifique, recommandations, réunion et cours
 • Court, moyen ou détaillé
-
-SYNTHÈSES : NOMMEZ UN SUJET
-Saisissez un sujet : la synthèse est rédigée à partir de sources ouvertes, et le numéro de chaque ligne ouvre la sienne. Rapide donne l’idée en trente secondes. Examen couvre tous les aspects, les pièges fréquents et des questions pour vous tester. Nommez un sujet d’actualité et lisez ses débuts, ses tournants et les derniers événements.
-
-L’ACTUALITÉ DU JOUR, LUE POUR VOUS
-Choisissez un domaine ou votre pays et écoutez ses dernières 24 heures en moins de cinq minutes, gratuitement, avec le texte et les sources. Écrit et lu par une IA.
 
 TRIEZ VOTRE PILE DE LECTURE
 Collez jusqu’à 20 liens d’un coup. Chacun est résumé et classé par Note d’intérêt : mérite une lecture complète, le résumé suffit, ou vous pouvez passer.
@@ -37,7 +46,7 @@ Quand Apple Intelligence prend en charge votre iPhone et votre langue, le résum
 ARABE ET PLUS DE 20 LANGUES
 
 DES CRÉDITS, SANS ABONNEMENT
-Vous démarrez avec 10 crédits offerts et tout débloqué. Un crédit, un résumé ; questions, fiches et export sont inclus, et un résumé qui échoue ne coûte rien. Besoin de plus ? Achetez en une fois un pack de 50, 100 ou 200 crédits. Les crédits n’expirent jamais et restent sur votre iPhone. Les abonnés actuels gardent l’usage illimité (usage raisonnable).
+Vous démarrez avec 10 crédits offerts et tout débloqué. Un crédit, un résumé ou une synthèse ; questions, fiches et export sont inclus, et un résumé qui échoue ne coûte rien. Besoin de plus ? Achetez en une fois un pack de 50, 100 ou 200 crédits. Les crédits n’expirent jamais et restent sur votre iPhone. Les abonnés actuels gardent l’usage illimité (usage raisonnable).
 
 Les résumés peuvent contenir des erreurs. Ce n’est pas un avis médical. Vérifiez la source.
 

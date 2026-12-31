@@ -37,6 +37,10 @@ on:
         description: "Support URL, age rating answers, review notes and the newest build (no submission)"
         type: boolean
         default: false
+      product_page:
+        description: "The custom product page about Briefs and the news"
+        type: boolean
+        default: false
       build:
         description: "Build number to attach (empty = newest valid)"
         default: ""
@@ -79,3 +83,12 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
         run: node tools/ci/asc-prepare.mjs
+      - name: Custom product page
+        if: ${{ inputs.product_page }}
+        env:
+          APPLY: ${{ inputs.mode == 'apply' && '1' || '0' }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: node tools/ci/asc-product-page.mjs
