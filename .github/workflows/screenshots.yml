@@ -67,8 +67,9 @@ jobs:
           if [ -n "$ONLY" ]; then
             # Where the main thread is, every few seconds: shows a hang that a screenshot can't explain.
             (n=0; while sleep 6; do
-              pid=$(pgrep -f 'JustSummarize\.app/JustSummarize' | head -1); [ -n "$pid" ] || continue
-              n=$((n+1)); sample "$pid" 1 -mayDie -file "build/sample-$(printf %03d $n).txt" >/dev/null 2>&1 || true
+              for pid in $(ps -axo pid=,command= | awk '/JustSummarize.app\/JustSummarize/ && !/awk/ {print $1}'); do
+                n=$((n+1)); sudo sample "$pid" 1 -mayDie -file "$PWD/build/sample-$(printf %03d $n).txt" >> build/sampler.log 2>&1 || true
+              done
             done) & SAMPLER=$!
           fi
           xcodebuild test-without-building -project JustSummarize.xcodeproj -scheme JustSummarize \
@@ -76,6 +77,7 @@ jobs:
             "${tests[@]}" -resultBundlePath build/screenshots.xcresult 2>&1 | grep -vE "^    t = .*(Find|Checking|Synthesize)" | tail -60 || true
           if [ -n "$ONLY" ]; then
             kill $SAMPLER || true
+            sudo chmod -R a+r build; tail -3 build/sampler.log || true; ls build | grep -c sample- || true
             for f in build/sample-*.txt; do
               # Samples of a busy or blocked main thread only; an idle one waits in its run loop.
               if ! grep -A14 "com.apple.main-thread" "$f" | grep -q "CFRunLoopServiceMachPort"; then
