@@ -18,6 +18,12 @@ on:
       news:
         description: "bench: news models, model:thinking,…"
         default: ""
+      topic:
+        description: "Subject of the live brief (empty = one of the day)"
+        default: ""
+      topic_language:
+        description: "Its language"
+        default: "en"
 
 concurrency:
   group: backend
@@ -113,4 +119,7 @@ jobs:
           echo "### Worker: $url" >> "$GITHUB_STEP_SUMMARY"
           echo "WORKER_URL $url"
       - name: Live smoke test
+        env:
+          TOPIC: ${{ inputs.topic }}
+          TOPIC_LANGUAGE: ${{ inputs.topic_language }}
         run: node ../tools/ci/smoke.mjs "$WORKER_URL"

@@ -79,7 +79,8 @@ if (edition?.studio) {
 }
 // A subject of the day, so that it is written now and not found ready.
 const subjects = ["Volcanic ash", "Photosynthesis", "Plate tectonics", "Vitamin D", "Black holes", "Inflation", "Coral reefs", "The Silk Road", "Antibiotic resistance", "Jet streams", "Migraine", "The Renaissance", "Solar cells", "Tidal power"];
-const topic = subjects[Math.floor(Date.now() / 86_400_000) % subjects.length];
+const topic = process.env.TOPIC || subjects[Math.floor(Date.now() / 86_400_000) % subjects.length];
+const topicLanguage = process.env.TOPIC_LANGUAGE || "en";
 const began = Date.now();
 const since = () => `${((Date.now() - began) / 1000).toFixed(1)}s`;
 const marks = [];
@@ -88,7 +89,7 @@ let problem = "";
 try {
   const response = await fetch(`${base}/v1/brief/live`, {
     method: "POST", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(180_000),
-    body: JSON.stringify({ topic, kind: "auto", language: "en", installId }),
+    body: JSON.stringify({ topic, kind: "auto", language: topicLanguage, installId }),
   });
   if (!response.ok) problem = `${response.status} ${(await response.text()).slice(0, 120)}`;
   else {
