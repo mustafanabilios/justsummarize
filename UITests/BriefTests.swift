@@ -24,7 +24,14 @@ final class BriefTests: XCTestCase {
             topic.waitAndTap()
             topic.typeText("Photosynthesis")
             app.buttons["briefs.send"].waitAndTap()
-            XCTAssertTrue(app.element("brief.title").waitForExistence(timeout: 45), "Brief \(round) did not open")
+            continueAfterFailure = true
+            guard app.element("brief.title").waitForExistence(timeout: 45) else {
+                XCTFail("Brief \(round) did not open")
+                // Leaves the frozen app running long enough to be sampled.
+                Thread.sleep(forTimeInterval: 150)
+                return
+            }
+            continueAfterFailure = false
             app.navigationBars.buttons.firstMatch.waitAndTap()
         }
     }
