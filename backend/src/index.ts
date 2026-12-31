@@ -229,6 +229,13 @@ async function warmUp(env: Env): Promise<void> {
 const youtubeEnabled = (env: Env) => env.YOUTUBE_ENABLED !== "false";
 
 /** The privacy policy and support page the app and the App Store link to. */
+/** Both pages live on the developer's site now. Older versions of the app still open them here. */
+function page(name: "privacy" | "support", template: string, request: Request, env: Env): Response {
+  if (!env.SITE_URL) return document(template, env);
+  const arabic = /^ar\b/i.test(request.headers.get("accept-language") ?? "");
+  return Response.redirect(`${env.SITE_URL}/${arabic ? "ar/" : ""}justsummarize/${name}`, 302);
+}
+
 function document(template: string, env: Env): Response {
   const email = (env.SUPPORT_EMAIL ?? "").trim();
   const contact = /^[^\s@<>"]+@[^\s@<>"]+$/.test(email) ? `<a href="mailto:${email}">${email}</a>` : "the developer through the App Store page";
@@ -257,9 +264,9 @@ export default {
       switch (route) {
         case "GET ":
         case "GET /support":
-          return document(SUPPORT_HTML, env);
+          return page("support", SUPPORT_HTML, request, env);
         case "GET /privacy":
-          return document(PRIVACY_HTML, env);
+          return page("privacy", PRIVACY_HTML, request, env);
         case "GET /v1/config":
           return json({ youtubeEnabled: youtubeEnabled(env), briefsEnabled: briefsEnabled(env) });
         case "POST /v1/summarize":

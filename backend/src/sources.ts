@@ -10,7 +10,7 @@ export interface Item {
   date?: string;
 }
 
-const UA = { "user-agent": "JustSummarize/3.2 (https://justsummarize-api.mustafanabilinvesting.workers.dev/support)" };
+const UA = { "user-agent": "JustSummarize/3.2 (https://mnapp.pages.dev/justsummarize/support)" };
 
 async function fetchText(url: string): Promise<string> {
   const response = await fetch(url, { headers: UA, signal: AbortSignal.timeout(9_000) });

@@ -27,14 +27,14 @@ public enum AppConfig {
     public static var revenueCatAPIKey: String? { value("REVENUECAT_API_KEY") }
 
     public static var supportEmail: String? { value("SUPPORT_EMAIL") }
-    /// The privacy policy. The Worker serves it at /privacy, so it exists wherever the service does.
-    public static var privacyURL: URL? {
-        value("PRIVACY_POLICY_URL").flatMap { URL(string: $0) } ?? cloudBaseURL?.appending(path: "privacy")
-    }
+    /// The developer's site, which holds the privacy and support pages of every app of his.
+    /// Its text for this app must say the same as privacy-policy.md and support.md.
+    public static var privacyURL: URL? { page("privacy") }
+    public static var supportURL: URL? { page("support") }
 
-    /// The support page, also served by the Worker.
-    public static var supportURL: URL? {
-        value("SUPPORT_URL").flatMap { URL(string: $0) } ?? cloudBaseURL?.appending(path: "support")
+    private static func page(_ name: String) -> URL? {
+        let isArabic = Bundle.main.preferredLocalizations.first?.hasPrefix("ar") == true
+        return URL(string: "https://mnapp.pages.dev/\(isArabic ? "ar/" : "")justsummarize/\(name)")
     }
 
     public static var appVersion: String {

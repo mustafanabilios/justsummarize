@@ -4,7 +4,7 @@
 // TEXT, SCREENSHOTS, PREVIEW, CREATIVE. Media lives in AppStore/media (see README there).
 import { appendFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
-import { api, all, uploadParts, md5, read, sleep } from "./asc-lib.mjs";
+import { api, all, uploadParts, md5, read, sleep, sitePage } from "./asc-lib.mjs";
 
 const APP_ID = "6758664118";
 const VERSION = process.env.VERSION_STRING || "3.0";
@@ -12,7 +12,6 @@ const APPLY = process.env.APPLY === "1";
 const on = (name) => process.env[name] === "1";
 const META = "AppStore/metadata";
 const MEDIA = "AppStore/media";
-const PRIVACY_URL = process.env.PRIVACY_URL || "";
 
 const lines = [];
 const say = (line) => { lines.push(line); console.log(line); };
@@ -97,18 +96,17 @@ if (on("TEXT")) {
   else {
     const infoLocs = await all(`/v1/appInfos/${info.id}/appInfoLocalizations`);
     for (const locale of metadataLocales) {
-      const attributes = { name: text(locale, "name"), subtitle: text(locale, "subtitle"), ...(PRIVACY_URL ? { privacyPolicyUrl: PRIVACY_URL } : {}) };
+      const attributes = { name: text(locale, "name"), subtitle: text(locale, "subtitle"), privacyPolicyUrl: await sitePage("privacy", locale) };
       const existing = infoLocs.find((l) => l.attributes.locale === locale);
-      await step(`${locale}: name and subtitle${PRIVACY_URL ? ", privacy policy URL" : ""}`, () => existing
+      await step(`${locale}: name, subtitle and privacy policy URL`, () => existing
         ? api("PATCH", `/v1/appInfoLocalizations/${existing.id}`, { data: { type: "appInfoLocalizations", id: existing.id, attributes } })
         : api("POST", "/v1/appInfoLocalizations", { data: { type: "appInfoLocalizations", attributes: { locale, ...attributes },
             relationships: { appInfo: { data: { type: "appInfos", id: info.id } } } } }));
     }
-    if (PRIVACY_URL) {
-      for (const l of infoLocs.filter((l) => !metadataLocales.includes(l.attributes.locale))) {
-        await step(`${l.attributes.locale}: privacy policy URL`, () => api("PATCH", `/v1/appInfoLocalizations/${l.id}`,
-          { data: { type: "appInfoLocalizations", id: l.id, attributes: { privacyPolicyUrl: PRIVACY_URL } } }));
-      }
+    for (const l of infoLocs.filter((l) => !metadataLocales.includes(l.attributes.locale))) {
+      const privacyPolicyUrl = await sitePage("privacy", l.attributes.locale);
+      await step(`${l.attributes.locale}: privacy policy URL`, () => api("PATCH", `/v1/appInfoLocalizations/${l.id}`,
+        { data: { type: "appInfoLocalizations", id: l.id, attributes: { privacyPolicyUrl } } }));
     }
   }
 }

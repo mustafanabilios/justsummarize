@@ -9,5 +9,3 @@ REVENUECAT_API_KEY = REPLACE_ME
 
 SUPPORT_EMAIL = REPLACE_ME
 // Optional: by default the app links to the Worker's /privacy and /support pages.
-// PRIVACY_POLICY_URL = https:/$()/example.com/privacy
-// SUPPORT_URL = https:/$()/example.com/support

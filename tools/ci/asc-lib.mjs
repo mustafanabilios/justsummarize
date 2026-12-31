@@ -58,3 +58,16 @@ export const uploadParts = async (operations, file) => {
 export const md5 = (file) => createHash("md5").update(file).digest("hex");
 export const read = (path) => readFileSync(path);
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** The app's page on the developer's site, in the locale's language. Fails for a page that isn't there. */
+const SITE = process.env.SITE || "https://mnapp.pages.dev";
+const pages = new Map();
+export async function sitePage(name, locale) {
+  const url = `${SITE}/${locale.startsWith("ar") ? "ar/" : ""}justsummarize/${name}`;
+  if (!pages.has(url)) {
+    const response = await fetch(url);
+    pages.set(url, response.ok && (await response.text()).includes("JustSummarize"));
+  }
+  if (!pages.get(url)) throw new Error(`${url} isn't online yet`);
+  return url;
+}

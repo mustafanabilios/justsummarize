@@ -40,9 +40,6 @@ on:
       build:
         description: "Build number to attach (empty = newest valid)"
         default: ""
-      privacy_url:
-        description: "Privacy policy URL (empty = leave as is)"
-        default: ""
 
 jobs:
   listing:
@@ -64,7 +61,7 @@ jobs:
           PREVIEW: ${{ inputs.preview && '1' || '0' }}
           PREVIEW_DELETE: ${{ inputs.remove_previews && '1' || '0' }}
           CREATIVE: ${{ inputs.creative && '1' || '0' }}
-          PRIVACY_URL: ${{ inputs.privacy_url }}
+          SITE: https://mnapp.pages.dev
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
@@ -76,7 +73,7 @@ jobs:
           APPLY: ${{ inputs.mode == 'apply' && '1' || '0' }}
           VERSION_STRING: ${{ inputs.version }}
           BUILD_VERSION: ${{ inputs.build }}
-          SUPPORT_URL: https://justsummarize-api.mustafanabilinvesting.workers.dev/support
+          SITE: https://mnapp.pages.dev
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}

@@ -121,8 +121,7 @@ to App Store Connect under the **same bundle ID as the old app: `com.vibecode.gi
 | `ASC_KEY_P8` | The whole text of `AuthKey_XXXX.p8` (or its base64) | yes |
 | `CLOUD_BASE_URL` | Worker URL, normal form `https://name.subdomain.workers.dev` | no: without it cloud summaries and YouTube are off |
 | `REVENUECAT_API_KEY` | Public Apple key `appl_…` | no: without it purchases are off |
-| `SUPPORT_EMAIL` | Support address, shown in the app and on the Worker's /privacy and /support pages | recommended |
-| `PRIVACY_POLICY_URL` / `SUPPORT_URL` | Only to override the Worker's own /privacy and /support pages | no |
+| `SUPPORT_EMAIL` | Support address, shown in the app | recommended |
 
 The Worker address normally lives in `Config/Base.xcconfig` (it is public, not a secret); the `CLOUD_BASE_URL`
 secret only overrides it.
@@ -221,14 +220,13 @@ Local purchase testing: the scheme already points at `Config/Products.storekit`.
 | `CLOUD_BASE_URL` | Your Worker URL, written `https:/$()/name.subdomain.workers.dev` |
 | `REVENUECAT_API_KEY` | Public Apple SDK key |
 | `SUPPORT_EMAIL` | The address shown under Contact support |
-| `PRIVACY_POLICY_URL` | Where you published the privacy policy, written with `https:/$()/` |
 
 The file is git-ignored. No secret belongs in the app.
 
 ## 7. Server: Cloudflare Worker and Gemini (from a phone)
 
 The Worker does cloud summaries, questions and flashcards, the YouTube fallback, and serves the privacy policy and
-support page (`/privacy`, `/support`) that the app and App Store Connect link to.
+support page addresses that older app versions open; both now lead to the developer site (`SITE_URL`), which the app and App Store Connect link to.
 
 1. **Gemini key**: Google AI Studio > Get API key, the free tier. It is used only for public material (news and named topics, never people's
    documents) and only outside the EEA, UK and Switzerland, as Google's free terms require. Never set PROVIDER to "gemini" with it.

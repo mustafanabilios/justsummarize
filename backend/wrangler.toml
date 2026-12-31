@@ -24,6 +24,7 @@ OPENAI_BASE_URL = ""                     # e.g. https://api.groq.com/openai/v1
 OPENAI_MODEL = ""
 YOUTUBE_ENABLED = "true"                 # remote kill switch for YouTube
 TRANSCRIPT_PROVIDER_URL = ""             # optional paid fallback when YouTube blocks the Worker
+SITE_URL = "https://mnapp.pages.dev"     # has the privacy and support pages; "" = serve them from here
 # Credits are counted in the app; these are per-install daily caps against abuse.
 FREE_DAILY = "30"
 PRO_DAILY = "60"

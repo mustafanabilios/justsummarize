@@ -160,6 +160,14 @@ test("serves the privacy policy and support page with the contact address", asyn
   assert.doesNotMatch(await (await get("privacy")).text(), /SUPPORT_EMAIL/);
 });
 
+test("the pages lead to the developer's site, in the reader's language", async () => {
+  env.SITE_URL = "https://site.example";
+  const ask = (path, language) => worker.fetch(new Request(`https://api.example/${path}`, { headers: { "accept-language": language } }), env);
+  assert.equal((await ask("privacy", "en-US")).headers.get("location"), "https://site.example/justsummarize/privacy");
+  assert.equal((await ask("support", "ar-SA,en")).headers.get("location"), "https://site.example/ar/justsummarize/support");
+  delete env.SITE_URL;
+});
+
 test("a KV outage doesn't take summaries down", async () => {
   env.LIMITS = { get: async () => { throw new Error("down"); }, put: async () => { throw new Error("quota"); } };
   assert.equal((await post("v1/summarize", body())).status, 200);

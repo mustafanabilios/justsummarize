@@ -1,9 +1,9 @@
 // Final preparation of a version for review: support URL in every localization, the newer age
 // rating questions, App Review notes, and the build. Nothing is submitted. APPLY=1 to change.
 import { readFileSync, appendFileSync } from "node:fs";
-import { api, all } from "./asc-lib.mjs";
+import { api, all, sitePage } from "./asc-lib.mjs";
 const APP_ID = "6758664118", VERSION = process.env.VERSION_STRING || "3.0", APPLY = process.env.APPLY === "1";
-const SUPPORT = process.env.SUPPORT_URL, BUILD = process.env.BUILD_VERSION || "";
+const BUILD = process.env.BUILD_VERSION || "";
 const out = []; const say = (l) => { out.push(l); console.log(l); };
 let failures = 0;
 const step = async (label, fn) => {
@@ -12,10 +12,11 @@ const step = async (label, fn) => {
 };
 const v = (await all(`/v1/apps/${APP_ID}/appStoreVersions?filter[versionString]=${VERSION}&filter[platform]=IOS`))[0];
 
-if (SUPPORT) for (const l of await all(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)) {
-  if (l.attributes.supportUrl === SUPPORT) continue;
+for (const l of await all(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)) {
+  const supportUrl = await sitePage("support", l.attributes.locale);
+  if (l.attributes.supportUrl === supportUrl) continue;
   await step(`${l.attributes.locale}: support URL`, () => api("PATCH", `/v1/appStoreVersionLocalizations/${l.id}`,
-    { data: { type: "appStoreVersionLocalizations", id: l.id, attributes: { supportUrl: SUPPORT } } }));
+    { data: { type: "appStoreVersionLocalizations", id: l.id, attributes: { supportUrl } } }));
 }
 
 // Age rating: the editable app info's declaration. Unanswered newer questions get "no".

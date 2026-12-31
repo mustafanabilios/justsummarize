@@ -59,14 +59,12 @@ jobs:
           CLOUD_BASE_URL: ${{ secrets.CLOUD_BASE_URL }}
           REVENUECAT_API_KEY: ${{ secrets.REVENUECAT_API_KEY }}
           SUPPORT_EMAIL: ${{ secrets.SUPPORT_EMAIL }}
-          PRIVACY_POLICY_URL: ${{ secrets.PRIVACY_POLICY_URL }}
-          SUPPORT_URL: ${{ secrets.SUPPORT_URL }}
         run: |
           # Only values that are set are written, so the defaults in Base.xcconfig (such as the
           # Worker address) stay in force. In xcconfig "//" starts a comment: https:/$()/
           esc() { printf '%s' "$1" | sed 's#://#:/$()/#'; }
           : > Config/Config.xcconfig
-          for name in CLOUD_BASE_URL REVENUECAT_API_KEY SUPPORT_EMAIL PRIVACY_POLICY_URL SUPPORT_URL; do
+          for name in CLOUD_BASE_URL REVENUECAT_API_KEY SUPPORT_EMAIL; do
             value="${!name}"
             if [ -n "$value" ]; then echo "$name = $(esc "$value")" >> Config/Config.xcconfig; fi
           done

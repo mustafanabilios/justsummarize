@@ -33,6 +33,8 @@ export interface Env {
   IP_DAILY?: string;
   GLOBAL_DAILY?: string;
   SUPPORT_EMAIL?: string;
+  /** The developer's site, with this app's privacy and support pages. Empty = they are served from here. */
+  SITE_URL?: string;
 }
 
 /** An error whose `code` the app understands (see CloudErrorMapper in CloudContract.swift). */
