@@ -15,6 +15,10 @@ const EDITABLE = ["DRAFT", "READY_FOR_REVIEW", "REJECTED"];
 let found = (await all(`/v1/apps/${APP_ID}/appEvents`)).find((e) => e.attributes.referenceName === event.referenceName);
 say(found ? `event ${found.id}: ${found.attributes.eventState}` : `no event "${event.referenceName}" yet`);
 if (found && !EDITABLE.includes(found.attributes.eventState)) { say("It can't be changed in this state."); process.exit(0); }
+if (!APPLY && found) for (const l of await all(`/v1/appEvents/${found.id}/localizations`)) {
+  const films = await all(`/v1/appEventLocalizations/${l.id}/appEventVideoClips`);
+  say(`${l.attributes.locale}: ${films.map((f) => `${f.attributes.appEventAssetType} ${(f.attributes.videoDeliveryState ?? f.attributes.assetDeliveryState)?.state}`).join(", ")}`);
+}
 if (!APPLY) say(`would set it: ${event.eventStart} to ${event.eventEnd}, shown from ${event.publishStart}, ${Object.keys(event.localizations).length} languages`);
 else {
   const territories = (await all("/v1/territories")).map((t) => t.id);
