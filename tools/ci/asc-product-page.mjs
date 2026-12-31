@@ -20,8 +20,7 @@ for (const locale of locales) if (texts[locale].length > 170) throw new Error(`$
 const create = async () => {
   const included = [{ type: "appCustomProductPageVersions", id: "${version}",
     relationships: { appCustomProductPageLocalizations: { data: locales.map((l) => ({ type: "appCustomProductPageLocalizations", id: `\${${l}}` })) } } },
-    ...locales.map((l) => ({ type: "appCustomProductPageLocalizations", id: `\${${l}}`, attributes: { locale: l, promotionalText: texts[l] },
-      relationships: { appCustomProductPageVersion: ref("appCustomProductPageVersions", "${version}") } }))];
+    ...locales.map((l) => ({ type: "appCustomProductPageLocalizations", id: `\${${l}}`, attributes: { locale: l, promotionalText: texts[l] } }))];
   return (await api("POST", "/v1/appCustomProductPages", { data: { type: "appCustomProductPages", attributes: { name: NAME },
     relationships: { app: ref("apps", APP_ID), appCustomProductPageVersions: { data: [{ type: "appCustomProductPageVersions", id: "${version}" }] } } }, included })).data;
 };
