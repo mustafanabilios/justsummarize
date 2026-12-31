@@ -2,14 +2,13 @@
 // Uses a few of the day's free requests and touches nothing that is live.
 import { gemini } from "../../backend/src/provider.ts";
 import { write } from "../../backend/src/briefs.ts";
-const env = (thinking) => ({ GEMINI_API_KEY: process.env.GEMINI_API_KEY, GEMINI_THINKING: thinking });
+const env = (thinking) => ({ GEMINI_API_KEY: process.env.GEMINI_API_KEY, GEMINI_THINKING: thinking, GEMINI_LITE_THINKING: thinking });
 const plans = {
-  en: { kind: "topic", english: "Acute gastroenteritis in children", core: "acute gastroenteritis", scope: "children", field: "health" },
+  "ar-SA": { kind: "topic", english: "Acute gastroenteritis in children", core: "acute gastroenteritis", scope: "children", field: "health" },
   ar: { kind: "topic", english: "Volcanic ash", core: "volcanic ash", scope: "", field: "science" },
 };
-const runs = [
-  ["gemini-4-hydrogen", "low"], ["gemini-4-hydrogen", ""], ["gemini-3.8-flash", "low"], ["gemini-3.8-flash", ""], ["gemini-3.5-flash-lite", ""],
-];
+const runs = (process.env.RUNS || "gemini-3.5-flash-lite:,gemini-3.5-flash-lite:low,gemini-3.5-flash-lite:medium,gemini-3.8-flash:low")
+  .split(",").map((r) => r.split(":"));
 for (const [language, plan] of Object.entries(plans)) {
   await Promise.all(runs.map(async ([model, thinking]) => {
     const name = `${language} ${model} ${thinking || "own choice"}`;

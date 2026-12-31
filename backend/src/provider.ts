@@ -61,7 +61,7 @@ export function gemini(env: Env, modelName?: string): Provider {
       responseMimeType: "application/json",
       responseJsonSchema: schema,
       // The small model answers at once; the better ones may think first, which counts as output.
-      ...(/lite/.test(model) ? { maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: "minimal" } } : { maxOutputTokens: maxTokens * 3, ...(env.GEMINI_THINKING ? { thinkingConfig: { thinkingLevel: env.GEMINI_THINKING } } : {}) }),
+      ...(/lite/.test(model) ? { maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: env.GEMINI_LITE_THINKING || "minimal" } } : { maxOutputTokens: maxTokens * 3, ...(env.GEMINI_THINKING ? { thinkingConfig: { thinkingLevel: env.GEMINI_THINKING } } : {}) }),
     },
   });
   const written = (data: any): string => {
