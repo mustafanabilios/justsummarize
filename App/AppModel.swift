@@ -141,7 +141,12 @@ final class AppModel {
     func finishBrief(_ id: UUID) {
         briefJob = nil
         refreshUsage()
-        if tab == .briefs, briefsPath.isEmpty { briefsPath = [id] }
+        Task {
+            // The card leaves and the new row lands first: the page grows out of that row, and a push
+            // during those changes can leave the transition unfinished.
+            try? await Task.sleep(for: .milliseconds(450))
+            if tab == .briefs, briefsPath.isEmpty, briefJob == nil { briefsPath = [id] }
+        }
     }
 
     func openBriefs(topic: String) {

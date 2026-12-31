@@ -49,6 +49,8 @@ struct BriefsView: View {
                     if !saved.isEmpty { savedSection }
                 }
                 .padding(Theme.spacing)
+                // On the page's content only: around the navigation stack it would also animate the push.
+                .animation(reduceMotion ? nil : Motion.bouncy, value: model.briefJob?.id)
             }
             .scrollDismissesKeyboard(.interactively)
             .dockClearance()
@@ -81,7 +83,6 @@ struct BriefsView: View {
                 send()
             }
         }
-        .animation(reduceMotion ? nil : Motion.bouncy, value: model.briefJob?.id)
     }
 
     // MARK: Ask
