@@ -247,33 +247,49 @@ function drafts(progress: Progress, language: string, build: (raw: any) => Brief
     } catch {
       return;
     }
-    const size = brief.quick.length + brief.timeline.length + brief.latest.length + brief.traps.length + brief.questions.length
-      + brief.sections.reduce((n, s) => n + s.points.length, 0);
+    const size = linesIn(brief);
     if (size === shown || brief.quick.length < 2) return;
     shown = size;
     progress.draft?.(brief);
   };
 }
 
+/** How much a brief says. */
+export const linesIn = (brief: Brief) =>
+  brief.quick.length + brief.timeline.length + brief.latest.length + brief.traps.length + brief.questions.length
+  + brief.sections.reduce((n, s) => n + s.points.length, 0);
+
 const named = (items: Item[]) => {
   const seen = new Set<string>();
   return items.filter((i) => !seen.has(i.publisher) && seen.add(i.publisher)).slice(0, 8).map(({ title, publisher }) => ({ title, publisher }));
 };
 
-/** Writes the brief from open sources. */
-export async function write(ai: Provider, p: Plan, language: string, progress: Progress = {}): Promise<Brief> {
+/** What a brief is written from. */
+export async function gather(p: Plan): Promise<Item[]> {
   const { english, kind, field } = p;
-  const isHealth = field === "health";
-
   if (kind === "story") {
     const [articles, recent] = await Promise.all([wikipedia(english, 14_000).catch(() => []), events(8)]);
     const about = matching(recent, english);
-    const items: Item[] = [...articles.slice(0, 2), ...about.slice(0, 22)];
     if (!articles.length) throw new ApiError(404, "no_sources");
+    return [...articles.slice(0, 2), ...about.slice(0, 22)];
+  }
+  const scholarly = field === "health" || field === "science";
+  const items = await settle([wikipedia(english, scholarly ? 13_000 : 18_000), ...(scholarly ? [research(p.core, `${p.scope} ${english}`)] : [])]);
+  if (!items.length) throw new ApiError(404, "no_sources");
+  return items;
+}
+
+/** Writes the brief from open sources. */
+export async function write(ai: Provider, p: Plan, language: string, progress: Progress = {}, given?: Item[]): Promise<Brief> {
+  const { english, kind, field } = p;
+  const isHealth = field === "health";
+  const items = given ?? await gather(p);
+  progress.reading?.(named(items));
+
+  if (kind === "story") {
     const today = new Date().toISOString().slice(0, 10);
     // The events page fills up over a day, so "the last 24 hours" can sit on either side of midnight.
     const since = new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10);
-    progress.reading?.(named(items));
     const build = (value: any, isDraft = false) => {
       const brief = assemble(value, "story", false, items, language, isDraft);
       // The model can't be trusted with dates: each line takes the date of its own source.
@@ -300,10 +316,6 @@ export async function write(ai: Provider, p: Plan, language: string, progress: P
     return brief;
   }
 
-  const scholarly = isHealth || field === "science";
-  const items = await settle([wikipedia(english, scholarly ? 13_000 : 18_000), ...(scholarly ? [research(p.core, `${p.scope} ${english}`)] : [])]);
-  if (!items.length) throw new ApiError(404, "no_sources");
-  progress.reading?.(named(items));
   const raw = await inLanguage(ai, language, {
     system: [
       "You write the brief a strong student wants the night before an exam: every side of the subject, something about everything, in the fewest words.",

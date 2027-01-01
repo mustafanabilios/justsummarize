@@ -1,7 +1,8 @@
 import { ApiError, type Env } from "./env.ts";
-import { plan, subjectKey, write, type Brief, type BriefKind, type Plan } from "./briefs.ts";
+import { gather, linesIn, plan, subjectKey, write, type Brief, type BriefKind, type Plan } from "./briefs.ts";
 import { makeEdition, script, type Edition, type Field } from "./news.ts";
-import { allowsGeminiFree, publicProvider } from "./provider.ts";
+import { allowsGeminiFree, patientWriters, publicProvider } from "./provider.ts";
+import type { Item } from "./sources.ts";
 import { studioVoice } from "./voice.ts";
 
 // A Durable Object, because it has the time to read sources and encode audio, and because one
@@ -72,18 +73,37 @@ export class Desk {
         this.sent[kind] = line;
         for (const listener of this.listeners) listener(line);
       };
+      const items = await gather(subject);
       const made = await write(publicProvider(this.env, from, true), subject, language, {
         reading: (reading) => send("reading", { reading }),
         draft: (brief) => send("draft", { brief }),
-      });
-      await this.state.storage.put("brief", made);
-      // Settled subjects keep; a story goes stale, and a brief from the small model gets another chance soon.
-      const small = made.engine === "gemini-lite" || (made.engine === "Cloudflare" && allowsGeminiFree(this.env, from));
-      const hours = small ? 2 : made.kind === "story" ? 5 : 24 * 30;
-      await this.state.storage.setAlarm(Date.now() + hours * HOUR);
+      }, items);
+      // A brief from a quick writer gets another chance soon, and a second edition right away.
+      const isQuick = made.engine === "gemini-lite" || (made.engine === "Cloudflare" && allowsGeminiFree(this.env, from));
+      await this.keep(made, isQuick);
+      if (isQuick) this.state.waitUntil(this.secondEdition(made, subject, language, items, from));
       return made;
     })().finally(() => { this.writing = undefined; this.sent = {}; });
     return this.writing;
+  }
+
+  /** Settled subjects keep; a story goes stale. */
+  private async keep(brief: Brief, isQuick = false): Promise<void> {
+    await this.state.storage.put("brief", brief);
+    await this.state.storage.setAlarm(Date.now() + (isQuick ? 2 : brief.kind === "story" ? 5 : 24 * 30) * HOUR);
+  }
+
+  /** The same sources, written again by a better and slower model, for whoever asks about the subject next. */
+  private async secondEdition(first: Brief, subject: Plan, language: string, items: Item[], from?: string): Promise<void> {
+    for (const writer of patientWriters(this.env, from)) {
+      try {
+        const better = await write(writer, subject, language, {}, items);
+        if (linesIn(better) < linesIn(first) * 0.8) continue;
+        return await this.keep(better);
+      } catch {
+        // Overloaded or used up for today: the next one, or the first edition stays.
+      }
+    }
   }
 
   /** The brief as it is written, one JSON object a line: the sources, drafts, then the finished brief or an error. */

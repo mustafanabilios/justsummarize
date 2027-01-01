@@ -60,9 +60,11 @@ export function gemini(env: Env, modelName?: string): Provider {
     generationConfig: {
       responseMimeType: "application/json",
       responseJsonSchema: schema,
-      ...(env.GEMINI_TEMPERATURE ? { temperature: Number(env.GEMINI_TEMPERATURE) } : {}),
       // The small model answers at once; the better ones may think first, which counts as output.
-      ...(/lite/.test(model) ? { maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: env.GEMINI_LITE_THINKING || "minimal" } } : { maxOutputTokens: maxTokens * 3, ...(env.GEMINI_THINKING ? { thinkingConfig: { thinkingLevel: env.GEMINI_THINKING } } : {}) }),
+      ...(/lite/.test(model) ? {
+        maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: env.GEMINI_LITE_THINKING || "minimal" },
+        ...(env.GEMINI_LITE_TEMPERATURE ? { temperature: Number(env.GEMINI_LITE_TEMPERATURE) } : {}),
+      } : { maxOutputTokens: maxTokens * 3, ...(env.GEMINI_THINKING ? { thinkingConfig: { thinkingLevel: env.GEMINI_THINKING } } : {}) }),
     },
   });
   const written = (data: any): string => {
@@ -230,7 +232,6 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
     return own;
   }
   // Each free model has its own daily allowance: the good writers first, then the one that is always there.
-  // Someone waits for a brief, so it starts with the quicker good writer; bulletins start with the other one.
   const writers = (list: string) => [
     ...(best ? list.split(",").map((n) => n.trim()).filter(Boolean) : []).map((name) => ({ name, provider: gemini(env, name) })),
     { name: "gemini-lite", provider: gemini(env) },
@@ -279,11 +280,13 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
     },
   };
   if (best) {
-    // The first model to put words down keeps the page; the others stop. Told to think briefly, a good
-    // writer starts within about five seconds; the small one, whose Arabic is weaker, joins last.
-    const chain = writers(env.GEMINI_LIVE_MODELS || "gemini-3.8-flash,gemini-4-hydrogen");
+    // Someone is reading along, so the small model starts: it writes within a second or two, while the good
+    // ones, free of charge, refuse or think for a minute most of the day (measured 1 Jan 2027). One of them
+    // joins only when it says nothing. The first to put words down keeps the page; the others stop.
+    const names = (env.GEMINI_LIVE_MODELS || "gemini-3.8-flash").split(",").map((n) => n.trim()).filter(Boolean);
+    const chain = [{ name: "gemini-lite", provider: gemini(env) }, ...names.map((name) => ({ name, provider: gemini(env, name) }))];
     result.stream = (prompt, schema, maxTokens, onText) => new Promise((resolve, reject) => {
-      const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : [9_000, 6_000];
+      const waits = env.HEDGE_MS ? [Number(env.HEDGE_MS)] : [10_000, 10_000];
       const stops = chain.map(() => new AbortController());
       let next = 0;
       let running = 0;
@@ -330,4 +333,11 @@ export function publicProvider(env: Env, country: string | undefined, best = fal
     });
   }
   return result;
+}
+
+/** The good free writers, one after the other, for work nobody waits for. Nothing when none may be used. */
+export function patientWriters(env: Env, country: string | undefined): Provider[] {
+  if (!allowsGeminiFree(env, country)) return [];
+  return (env.GEMINI_LIVE_MODELS || "gemini-3.8-flash").split(",").map((n) => n.trim()).filter(Boolean)
+    .map((name) => Object.assign(gemini(env, name), { used: name, stream: undefined }));
 }

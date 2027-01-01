@@ -204,7 +204,8 @@ test("people who ask about the same subject share one brief, and the topic itsel
     if (u.includes("extracts")) return Response.json({ query: { pages: [{ title: "Tides", extract: "The Moon causes 2 tides a day.", fullurl: "https://w/Tides" }] } });
     if (u.includes("generativelanguage")) {
       const isPlan = JSON.parse(init.body).systemInstruction.parts[0].text.includes("Prepare the search");
-      replies.push(isPlan ? "plan" : "write");
+      // The second edition by a better writer comes later and isn't counted here.
+      if (isPlan || u.includes("lite")) replies.push(isPlan ? "plan" : "write");
       const value = isPlan
         ? { english: "Tides", core: "tides", scope: "", kind: "topic", field: "other", searchable: true }
         : { title: "Tides", takeaway: "The Moon causes them.", quick: [], sections: [{ title: "Cause", points: [{ text: "The Moon", sources: [1] }] }], traps: [], questions: [] };
@@ -302,11 +303,40 @@ test("a live brief shows its sources, then grows line by line, checked like the 
 
 test("when the first writer breaks off, the next one takes over", async () => {
   globalThis.fetch = tidesWeb((u) => {
-    if (u.includes("gemini-3.8-flash")) return new Response(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"title":"Tides","takeaway":"Bro' }] } }] })}\n\n`);
+    if (u.includes("flash-lite")) return new Response(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"title":"Tides","takeaway":"Bro' }] } }] })}\n\n`);
     return streamed(TIDES);
   });
   const out = await lines(await live());
-  assert.equal(out.at(-1).brief.engine, "gemini-4-hydrogen");
+  assert.equal(out.at(-1).brief.engine, "gemini-3.8-flash");
+});
+
+/** The small model streams the first edition; the good ones answer with this. */
+const goodWriters = (value, asked) => async (url, init) => {
+  const model = String(url).match(/models\/([^:]+)/)?.[1];
+  if (!model || model.includes("lite")) return tidesWeb(() => streamed(TIDES))(url, init);
+  asked.push(model);
+  return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(value) }] } }] });
+};
+
+test("a better writer makes a second edition for whoever asks next", async () => {
+  const asked = [];
+  globalThis.fetch = goodWriters({ ...TIDES, takeaway: "The Moon and the sea make the tides." }, asked);
+  assert.equal((await lines(await live())).at(-1).brief.engine, "gemini-lite");
+  await Promise.all(pending);
+  const next = (await lines(await live())).at(-1).brief;
+  assert.equal(next.engine, "gemini-3.8-flash");
+  assert.match(next.takeaway, /Moon and the sea/);
+  assert.deepEqual(asked, ["gemini-3.8-flash"]);
+});
+
+test("a second edition that says less doesn't replace the first", async () => {
+  env.GEMINI_LIVE_MODELS = "gemini-3.8-flash,gemini-4-hydrogen";
+  const asked = [];
+  globalThis.fetch = goodWriters({ ...TIDES, quick: TIDES.quick.slice(0, 1), sections: [{ title: "Cause", points: TIDES.sections[0].points.slice(0, 1) }] }, asked);
+  await lines(await live());
+  await Promise.all(pending);
+  assert.deepEqual(asked, ["gemini-3.8-flash", "gemini-4-hydrogen"]);
+  assert.equal((await lines(await live())).at(-1).brief.engine, "gemini-lite");
 });
 
 test("a live brief that can't be written says so", async () => {

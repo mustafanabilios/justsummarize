@@ -15,8 +15,10 @@ PROVIDER = "workers-ai"                  # what people send us: "workers-ai", "g
 WORKERS_AI_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
 PUBLIC_PROVIDER = "gemini"               # news and topic briefs, outside the EEA, UK and Switzerland; "" = Workers AI everywhere
 GEMINI_BEST_MODELS = "gemini-4-hydrogen,gemini-3.8-flash"   # news: 20 free requests a day each, then the small model
-GEMINI_LIVE_MODELS = "gemini-3.8-flash,gemini-4-hydrogen"   # briefs, where someone is waiting: the quicker one first
-GEMINI_THINKING = "low"                  # measured 31 Dec 2026: first line in 5 s instead of 56, same depth in Arabic
+GEMINI_LIVE_MODELS = "gemini-3.8-flash,gemini-4-hydrogen"   # they write a brief again, unhurried, for whoever asks next
+GEMINI_THINKING = "low"                  # the good writers: same depth in Arabic, far sooner
+GEMINI_LITE_THINKING = "low"             # the small one: with 0.3, the fewest slips in Arabic and still a second to start
+GEMINI_LITE_TEMPERATURE = "0.3"
 BRIEFS_ENABLED = "true"                  # remote kill switch for Briefs
 BRIEF_DAILY = "20"
 WARM_UP = "10"                           # bulletins made each morning before anyone asks

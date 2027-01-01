@@ -37,12 +37,12 @@ export interface Env {
   SITE_URL?: string;
   /** How long the better free models may think before they write: "low", "medium", "high"; empty = their own choice. */
   GEMINI_THINKING?: string;
-  /** The order for briefs that are read while they are written. */
+  /** The good writers of briefs, in order. They write a second edition after the small model's. */
   GEMINI_LIVE_MODELS?: string;
   /** The same for the small model; empty = "minimal". */
   GEMINI_LITE_THINKING?: string;
-  /** Empty = the models' own. */
-  GEMINI_TEMPERATURE?: string;
+  /** How freely the small model picks its words; empty = its own choice. */
+  GEMINI_LITE_TEMPERATURE?: string;
 }
 
 /** An error whose `code` the app understands (see CloudErrorMapper in CloudContract.swift). */

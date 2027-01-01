@@ -12,8 +12,8 @@ export interface Item {
 
 const UA = { "user-agent": "JustSummarize/3.2 (https://mnapp.pages.dev/justsummarize/support)" };
 
-async function fetchText(url: string): Promise<string> {
-  const response = await fetch(url, { headers: UA, signal: AbortSignal.timeout(9_000) });
+async function fetchText(url: string, limit = 9_000): Promise<string> {
+  const response = await fetch(url, { headers: UA, signal: AbortSignal.timeout(limit) });
   if (!response.ok) throw new Error(`source ${response.status}`);
   return response.text();
 }
@@ -136,6 +136,8 @@ const PEOPLE: [RegExp, string][] = [
   [/adult/i, "adult*"],
 ];
 
+const PAPER_MS = 3_500;
+
 type Paper = Item & { open?: string };
 
 /** Guidelines and reviews on a subject ("acute gastroenteritis") for some people ("children"). One open paper is read whole. */
@@ -169,10 +171,20 @@ export async function research(core: string, scope: string): Promise<Item[]> {
   const found = [...guidelines, ...open, ...reviews].filter((x) => x.text.length > 200);
   const unique = found.filter((x, i) => found.findIndex((y) => y.url === x.url) === i).slice(0, 7);
   // The figures an exam asks for (doses, thresholds) are in the body, not the abstract.
-  const bodies = await Promise.all(unique.filter((x) => x.open).slice(0, 3).map(async (paper) => ({
-    paper, body: await fetchText(`https://www.ebi.ac.uk/europepmc/webservices/rest/${paper.open}/fullTextXML`).then((x) => paperText(x)).catch(() => ""),
-  })));
-  for (const { paper, body } of bodies.filter((x) => x.body.length > 2000).slice(0, 2)) paper.text = body;
+  // Most whole papers come in half a second and some never do, so the first two to arrive are used.
+  const bodies: { paper: Paper; body: string }[] = [];
+  await new Promise<void>((resolve) => {
+    const open = unique.filter((x) => x.open).slice(0, 4);
+    let waiting = open.length;
+    if (!waiting) resolve();
+    for (const paper of open) {
+      fetchText(`https://www.ebi.ac.uk/europepmc/webservices/rest/${paper.open}/fullTextXML`, PAPER_MS).then((x) => {
+        const body = paperText(x);
+        if (body.length > 2000) bodies.push({ paper, body });
+      }).catch(() => undefined).finally(() => { if (--waiting === 0 || bodies.length >= 2) resolve(); });
+    }
+  });
+  for (const { paper, body } of bodies.slice(0, 2)) paper.text = body;
   return unique.map(({ open: _, ...item }) => item);
 }
 
