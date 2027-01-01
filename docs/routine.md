@@ -16,6 +16,9 @@ bulletins) until he says otherwise. The big feature of a round comes from here t
   Measured 1 January 2027: the good free models mostly refuse or take over a minute, so the small one writes at once
   and a good one writes a second edition for the next reader. Next: offer that fuller edition to the reader who is
   already in the brief ("A fuller version is ready"), without moving the text under their eyes.
+  Live after the change: first lines in 3 to 7 s, whole brief in 7 to 11 s. The quick writer titled bronchiolitis
+  "التهاب القصبات" (bronchitis) and the second edition put it right: check medical names in Arabic, perhaps by
+  keeping the term the reader typed.
 - **Notifications**: a daily "your bulletin is ready" at an hour the person picks, a brief that finished while they
   were elsewhere, news in a story they follow. Asked for at the moment it helps, off by default, zero cost, and
   nothing that breaks the rules in CLAUDE.md (no tracking, no background polling).
