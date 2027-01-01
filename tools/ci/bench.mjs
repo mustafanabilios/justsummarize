@@ -2,21 +2,39 @@
 // Uses a few of the day's free requests and touches nothing that is live.
 import { gemini } from "../../backend/src/provider.ts";
 import { write } from "../../backend/src/briefs.ts";
-const env = (thinking) => ({ GEMINI_API_KEY: process.env.GEMINI_API_KEY, GEMINI_THINKING: thinking, GEMINI_LITE_THINKING: thinking });
+const env = (thinking, heat) => ({ ...(heat ? { GEMINI_TEMPERATURE: heat } : {}), GEMINI_API_KEY: process.env.GEMINI_API_KEY, GEMINI_THINKING: thinking, GEMINI_LITE_THINKING: thinking });
 const plans = {
   "ar-SA": { kind: "topic", english: "Acute gastroenteritis in children", core: "acute gastroenteritis", scope: "children", field: "health" },
   ar: { kind: "topic", english: "Volcanic ash", core: "volcanic ash", scope: "", field: "science" },
 };
 const runs = (process.env.RUNS || "gemini-3.5-flash-lite:,gemini-3.5-flash-lite:low,gemini-3.5-flash-lite:medium,gemini-3.8-flash:low")
   .split(",").map((r) => r.split(":"));
+// Where the time goes before anyone writes: each address, as it is fetched.
+if (process.env.SOURCES) {
+  const real = globalThis.fetch, zero = Date.now();
+  globalThis.fetch = async (url, init) => {
+    const began = Date.now();
+    const done = (what) => console.log(`  ${((began - zero) / 1000).toFixed(1)}s +${((Date.now() - began) / 1000).toFixed(1)}s ${what} ${decodeURIComponent(String(url)).slice(8, 150)}`);
+    try { const r = await real(url, init); const text = await r.text(); done(`${r.status} ${text.length}`); return new Response(text, { status: r.status }); }
+    catch (e) { done(e.name); throw e; }
+  };
+  const { research, wikipedia } = await import("../../backend/src/sources.ts");
+  for (const [core, scope] of [["sickle cell disease", ""], ["asthma", "children"]]) {
+    const began = Date.now();
+    const items = await research(core, scope);
+    console.log(`=== research ${core}: ${((Date.now() - began) / 1000).toFixed(1)}s, ${items.map((x) => x.text.length)}`);
+  }
+  await wikipedia("sickle cell disease", 13000);
+  globalThis.fetch = real;
+}
 for (const [language, plan] of Object.entries(plans)) {
-  await Promise.all(runs.map(async ([model, thinking]) => {
-    const name = `${language} ${model} ${thinking || "own choice"}`;
+  await Promise.all(runs.map(async ([model, thinking, heat]) => {
+    const name = `${language} ${model} ${thinking || "own choice"}${heat ? ` heat ${heat}` : ""}`;
     const began = Date.now();
     const at = () => ((Date.now() - began) / 1000).toFixed(1);
     let sources, first;
     try {
-      const brief = await write(gemini(env(thinking), model), plan, language, { reading: () => { sources ??= at(); }, draft: () => { first ??= at(); } });
+      const brief = await write(gemini(env(thinking, heat), model), plan, language, { reading: () => { sources ??= at(); }, draft: () => { first ??= at(); } });
       const points = brief.sections.flatMap((s) => s.points);
       console.log(`\n=== ${name}: sources ${sources}s, first lines ${first}s, finished ${at()}s; quick ${brief.quick.length}, sections ${brief.sections.length}, points ${points.length}, traps ${brief.traps.length}, questions ${brief.questions.length}, sources ${brief.sources.length}\n`
         + `* ${brief.takeaway}\n${brief.quick.map((l) => `- ${l.text} ${l.sources}`).join("\n")}\n`

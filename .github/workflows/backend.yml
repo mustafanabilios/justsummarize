@@ -44,6 +44,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           RUNS: ${{ inputs.runs }}
           NEWS: ${{ inputs.news }}
+          SOURCES: "1"
         run: node --experimental-transform-types tools/ci/bench.mjs
   deploy:
     if: ${{ inputs.bench != 'true' }}

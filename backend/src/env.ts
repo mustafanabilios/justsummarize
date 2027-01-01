@@ -41,6 +41,8 @@ export interface Env {
   GEMINI_LIVE_MODELS?: string;
   /** The same for the small model; empty = "minimal". */
   GEMINI_LITE_THINKING?: string;
+  /** Empty = the models' own. */
+  GEMINI_TEMPERATURE?: string;
 }
 
 /** An error whose `code` the app understands (see CloudErrorMapper in CloudContract.swift). */
