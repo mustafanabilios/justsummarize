@@ -13,6 +13,9 @@ MustafaNabil, 31 December 2026: every update after 3.2 is about **perfecting the
 bulletins) until he says otherwise. The big feature of a round comes from here too. He named four sides:
 - **Time**: measure first (the live check prints seconds to sources, first line, whole brief and first sound), then
   cut the slowest step. Never by taking quality away.
+  Measured 1 January 2027: the good free models mostly refuse or take over a minute, so the small one writes at once
+  and a good one writes a second edition for the next reader. Next: offer that fuller edition to the reader who is
+  already in the brief ("A fuller version is ready"), without moving the text under their eyes.
 - **Notifications**: a daily "your bulletin is ready" at an hour the person picks, a brief that finished while they
   were elsewhere, news in a story they follow. Asked for at the moment it helps, off by default, zero cost, and
   nothing that breaks the rules in CLAUDE.md (no tracking, no background polling).

@@ -93,11 +93,16 @@ export class Desk {
     await this.state.storage.setAlarm(Date.now() + (isQuick ? 2 : brief.kind === "story" ? 5 : 24 * 30) * HOUR);
   }
 
-  /** The same sources, written again by a better and slower model, for whoever asks about the subject next. */
+  /** Written again by a better and slower model, for whoever asks about the subject next. */
   private async secondEdition(first: Brief, subject: Plan, language: string, items: Item[], from?: string): Promise<void> {
-    for (const writer of patientWriters(this.env, from)) {
+    const writers = patientWriters(this.env, from);
+    if (!writers.length) return;
+    // Health and science also read the whole papers that were too slow for the first edition.
+    const sources = subject.kind === "topic" && (subject.field === "health" || subject.field === "science")
+      ? await gather(subject, true).catch(() => items) : items;
+    for (const writer of writers) {
       try {
-        const better = await write(writer, subject, language, {}, items);
+        const better = await write(writer, subject, language, {}, sources);
         if (linesIn(better) < linesIn(first) * 0.8) continue;
         return await this.keep(better);
       } catch {

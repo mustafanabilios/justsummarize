@@ -141,7 +141,7 @@ const PAPER_MS = 3_500;
 type Paper = Item & { open?: string };
 
 /** Guidelines and reviews on a subject ("acute gastroenteritis") for some people ("children"). One open paper is read whole. */
-export async function research(core: string, scope: string): Promise<Item[]> {
+export async function research(core: string, scope: string, isPatient = false): Promise<Item[]> {
   const words = core.split(/[^\p{L}\p{N}-]+/u).filter((w) => w.length > 2 && !/^(the|and|for|with|from|into)$/i.test(w)).slice(0, 5);
   if (!words.length) return [];
   const year = new Date().getUTCFullYear();
@@ -178,7 +178,7 @@ export async function research(core: string, scope: string): Promise<Item[]> {
     let waiting = open.length;
     if (!waiting) resolve();
     for (const paper of open) {
-      fetchText(`https://www.ebi.ac.uk/europepmc/webservices/rest/${paper.open}/fullTextXML`, PAPER_MS).then((x) => {
+      fetchText(`https://www.ebi.ac.uk/europepmc/webservices/rest/${paper.open}/fullTextXML`, isPatient ? 20_000 : PAPER_MS).then((x) => {
         const body = paperText(x);
         if (body.length > 2000) bodies.push({ paper, body });
       }).catch(() => undefined).finally(() => { if (--waiting === 0 || bodies.length >= 2) resolve(); });

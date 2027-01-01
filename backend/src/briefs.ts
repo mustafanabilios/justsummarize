@@ -264,8 +264,8 @@ const named = (items: Item[]) => {
   return items.filter((i) => !seen.has(i.publisher) && seen.add(i.publisher)).slice(0, 8).map(({ title, publisher }) => ({ title, publisher }));
 };
 
-/** What a brief is written from. */
-export async function gather(p: Plan): Promise<Item[]> {
+/** What a brief is written from. With nobody waiting, slow papers get their time too. */
+export async function gather(p: Plan, isPatient = false): Promise<Item[]> {
   const { english, kind, field } = p;
   if (kind === "story") {
     const [articles, recent] = await Promise.all([wikipedia(english, 14_000).catch(() => []), events(8)]);
@@ -274,7 +274,7 @@ export async function gather(p: Plan): Promise<Item[]> {
     return [...articles.slice(0, 2), ...about.slice(0, 22)];
   }
   const scholarly = field === "health" || field === "science";
-  const items = await settle([wikipedia(english, scholarly ? 13_000 : 18_000), ...(scholarly ? [research(p.core, `${p.scope} ${english}`)] : [])]);
+  const items = await settle([wikipedia(english, scholarly ? 13_000 : 18_000), ...(scholarly ? [research(p.core, `${p.scope} ${english}`, isPatient)] : [])]);
   if (!items.length) throw new ApiError(404, "no_sources");
   return items;
 }
